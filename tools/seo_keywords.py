@@ -1,8 +1,8 @@
 # Mots-clés par page (16/11/2026) : titre (balise <title>), description Google, et H1 « mot-clé »
 # qui remplace la petite ligne au-dessus du grand titre (le slogan reste affiché en grand, en <p>).
 TITLES = {
- ('fr','Main'): 'Gestion de villa à Bali et location de villas avec piscine | Unaya',
- ('en','Main'): 'Bali Villa Management & Private Pool Villa Rentals | Unaya Bali',
+ ('fr','Main'): 'Gestion de villa à Bali et location de villas | Unaya Villa Management',
+ ('en','Main'): 'Villa Management Bali & Pool Villa Rentals | Unaya Villa Management',
  ('fr','Villas'): 'Location villa Bali avec piscine privée : Uluwatu, Tanah Lot | Unaya',
  ('en','Villas'): 'Bali Villa Rentals with Private Pool: Uluwatu & Tanah Lot | Unaya',
  ('fr','VillaSuma'): 'SUMA Bali – Modern Tropical Villa, Uluwatu : location 5 chambres avec piscine',

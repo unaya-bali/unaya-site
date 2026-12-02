@@ -17,7 +17,7 @@ BOOKING_MODE = 'beds24'
 WHATSAPP = {'VillaSuma': '6285190211324', 'VillaYuga': '6281330617077', 'VillaRumahJambu': '6285190211324'}
 # Cloudflare Turnstile (case anti-robot) : clé PUBLIQUE du widget (la clé secrète va dans Cloudflare, variable TURNSTILE_SECRET)
 TURNSTILE_SITEKEY = '0x4AAAAAAFl92qPSywb2bEJt'
-SOCIAL = {'instagram': 'https://www.instagram.com/unayabali/', 'linktree': 'https://linktr.ee/Unaya_Management'}
+SOCIAL = {'instagram': 'https://www.instagram.com/unayabali/', 'linktree': 'https://linktr.ee/Unaya_Management', 'facebook': 'https://www.facebook.com/61596220109877/', 'expat': 'https://www.expat.com/en/business/144786_unaya-bali-grup.html'}
 OWNER_PAGES = ['Proprietaires', 'ProprietairesServices', 'ProprietairesTarifs', 'ConfierMaVilla']
 INVEST_PAGES = ['Investir', 'Terrains', 'TerrainMelasti', 'TerrainMelasti795', 'VillasAVendre', 'ArawaVillas', 'ArawaVillaB', 'ArawaVillaD', 'VillaYugaVente']
 INVEST_SUB = {'fr': [('Investir', 'Le guide pour investir'), ('VillasAVendre', 'Villas à vendre'), ('Terrains', 'Terrains disponibles')], 'en': [('Investir', 'Investment guide'), ('VillasAVendre', 'Villas for sale'), ('Terrains', 'Available land')]}
@@ -157,7 +157,7 @@ def footer(lang, page):
 <div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 18px;">
 <img src="/assets/logos/unaya-management-vertical-fonce.svg" alt="Unaya Management" style="width: 170px; height: auto; display: block;" loading="lazy">
 <span style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22px; color: #D2A48C;">Uniquely cared for.</span>
-<div class="f-social"><a href="{SOCIAL['instagram']}" target="_blank" rel="noopener" aria-label="Instagram Unaya"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg><span>@unayabali</span></a><a href="{SOCIAL['linktree']}" target="_blank" rel="noopener" aria-label="Linktree Unaya"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v18M5 8l7-5 7 5M5 14h14M7 19h10"/></svg><span>Linktree</span></a></div>
+<div class="f-social"><a href="{SOCIAL['instagram']}" target="_blank" rel="noopener" aria-label="Instagram Unaya"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg><span>@unayabali</span></a><a href="{SOCIAL['facebook']}" target="_blank" rel="noopener" aria-label="Facebook Unaya"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8a0 0 0 0 1 0 0z"/></svg><span>Facebook</span></a><a href="{SOCIAL['linktree']}" target="_blank" rel="noopener" aria-label="Linktree Unaya"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v18M5 8l7-5 7 5M5 14h14M7 19h10"/></svg><span>Linktree</span></a></div>
 </div>
 <div style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 10px;">
 <div style="{H}">{t['f_nav']}</div>
@@ -539,11 +539,11 @@ PARENT = {'VillaYugaVente':'VillasAVendre','VillaSuma':'Villas','VillaYuga':'Vil
 
 def jsonld(lang, page, title, body):
     canon = SITE + url(page, lang)
-    org = {'@type': ['Organization', 'LocalBusiness', 'RealEstateAgent'], '@id': ORG_ID, 'knowsAbout': ['Villa management in Bali', 'Holiday villa rentals in Bali', 'Villas for sale in Bali', 'Land for sale in Bali', 'Gestion de villa à Bali', 'Location de villa à Bali'], 'priceRange': '$$', 'name': 'Unaya Management', 'alternateName': ['Unaya Bali Grup', 'PT Unaya Bali Grup', 'Unaya Bali', 'Unaya'],
+    org = {'@type': ['Organization', 'LocalBusiness', 'RealEstateAgent'], '@id': ORG_ID, 'knowsAbout': ['Villa management in Bali', 'Holiday villa rentals in Bali', 'Villas for sale in Bali', 'Land for sale in Bali', 'Gestion de villa à Bali', 'Location de villa à Bali'], 'priceRange': '$$', 'name': 'Unaya Villa Management', 'alternateName': ['Unaya Management', 'Unaya Bali', 'Unaya Bali Grup', 'PT Unaya Bali Grup', 'Unaya'],
            'url': SITE + '/', 'logo': SITE + '/assets/images/og-unaya.jpg', 'email': 'info@unayabali.com', 'telephone': '+62 851 9021 1324',
            'address': {'@type': 'PostalAddress', 'streetAddress': 'Jalan Balangan Hijau VI No. 15', 'addressLocality': 'Jimbaran, Kuta Selatan', 'addressRegion': 'Bali', 'addressCountry': 'ID'},
-           'areaServed': [{'@type': 'Place', 'name': n} for n in ('Uluwatu', 'Jimbaran', 'Canggu', 'Seminyak', 'Tanah Lot', 'Bali, Indonesia')], 'sameAs': [SOCIAL['instagram'], SOCIAL['linktree'], 'https://www.instagram.com/yuga_nyanyi_bali/', 'https://www.instagram.com/suma_bali_/']}
-    graph = [org, {'@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/', 'name': 'Unaya Bali', 'alternateName': 'Unaya Management', 'publisher': {'@id': ORG_ID}, 'inLanguage': ['fr', 'en']}]
+           'areaServed': [{'@type': 'Place', 'name': n} for n in ('Uluwatu', 'Jimbaran', 'Canggu', 'Seminyak', 'Tanah Lot', 'Bali, Indonesia')], 'sameAs': [SOCIAL['instagram'], SOCIAL['facebook'], SOCIAL['expat'], SOCIAL['linktree'], 'https://www.instagram.com/yuga_nyanyi_bali/', 'https://www.instagram.com/suma_bali_/']}
+    graph = [org, {'@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/', 'name': 'Unaya Villa Management', 'alternateName': ['Unaya Bali', 'Unaya Management'], 'publisher': {'@id': ORG_ID}, 'inLanguage': ['fr', 'en']}]
     if page in LODGING:
         v = LODGING[page]
         graph.append({'@type': 'LodgingBusiness', '@id': canon + '#villa', 'name': v['name'], 'url': canon, 'image': SITE + '/assets/images/' + v['img'],
