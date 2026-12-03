@@ -2,7 +2,7 @@
 //   URL = https://unayabali.com/api/pay/xendit   ; le « Verification token » va dans la variable XENDIT_CALLBACK_TOKEN.
 // On vérifie le jeton, on redemande la facture à Xendit (double contrôle), puis on informe Beds24.
 // Une fois le jeton vérifié, on répond TOUJOURS 200 (sinon Xendit réessaie) ; les erreurs partent par e-mail.
-import { xenAuth, beds24Paid, payFail, getBooking, paidSoFar } from '../../../lib/pay.js';
+import { xenAuth, beds24Paid, payFail, getBooking, paidSoFar, stayTotal } from '../../../lib/pay.js';
 
 export async function onRequestPost({ request, env }) {
   if (!env.XENDIT_SECRET_KEY || !env.XENDIT_CALLBACK_TOKEN) return new Response('not configured', { status: 500 });
@@ -64,7 +64,7 @@ async function send(env, msg) {
 }
 async function paidEmails(env, inv, bookId, amount, b, err) {
   const en = /booking #/i.test(String(inv.description || '')) || String(b?.lang || '').toLowerCase().startsWith('en');
-  const total = b ? Number(b.price) || 0 : 0;
+  const total = b ? stayTotal(b) : 0;
   const before = b ? paidSoFar(b) : 0;
   const left = b ? Math.max(0, total - before - amount) : null;
   const villa = VILLA[b?.propertyId] || 'Unaya';
