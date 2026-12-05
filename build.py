@@ -211,7 +211,7 @@ def fix_forms(body, lang, page):
             inner = inner[:k] + ts + inner[k:] if k >= 0 else inner + ts
         fname = f'{page.lower()}-{lang}' + (f'-{n[0]}' if n[0] > 1 else '')
         return (f'<form name="{fname}" method="POST" action="/api/form"{m.group(1)}>'
-                f'<input type="hidden" name="form-name" value="{fname}"><input type="hidden" name="lang" value="{lang}"><p class="hp"><label>Site web <input name="site_web" tabindex="-1" autocomplete="off"></label></p>' + inner + '</form>')
+                f'<input type="hidden" name="form-name" value="{fname}"><input type="hidden" name="lang" value="{lang}"><p class="hp" aria-hidden="true"><label>Site web <input name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true"></label></p>' + inner + '</form>')
     return re.sub(r'<form([^>]*)>(.*?)</form>', one, body, flags=re.S)
 
 def fix_booking(body, lang, page):

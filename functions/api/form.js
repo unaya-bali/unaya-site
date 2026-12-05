@@ -4,16 +4,18 @@
 //   FORM_TO         (destinataire, ex. info@unayabali.com)
 //   FORM_FROM       (expéditeur vérifié dans Resend, ex. "Site Unaya <site@unayabali.com>")
 import { signOrder, describe } from '../../lib/svc.js';
+import { formTokenAge } from '../../lib/formtoken.js';
 
 export async function onRequestPost({ request, env }) {
   const data = await request.formData();
   const lang = data.get('lang') === 'en' ? 'en' : 'fr';
   const thanks = lang === 'en' ? '/thank-you/' : '/fr/merci/';
   // Anti-spam : champ caché rempli = robot
-  if (data.get('site_web')) return Response.redirect(new URL(thanks, request.url), 303);
-  // Anti-spam 2 : le formulaire doit avoir été rempli dans un vrai navigateur (jeton posé par site.js, au moins 3 s)
-  const t0 = Number(data.get('t_ok') || 0);
-  if (!t0 || Date.now() - t0 < 3000) return Response.redirect(new URL(thanks, request.url), 303);
+  if (String(data.get('site_web') || '').trim()) return Response.redirect(new URL(thanks, request.url), 303);
+  // Anti-spam 2 : jeton signé par le serveur (/api/form-token, posé par site.js à l'ouverture de la page).
+  // Absent, faux, envoyé moins de 3 s après l'ouverture ou vieux de plus de 2 jours = robot (refus silencieux).
+  const age = await formTokenAge(env, data.get('t_ok'));
+  if (age < 3000 || age > 2 * 86400000) return Response.redirect(new URL(thanks, request.url), 303);
   // Anti-spam 3 : fausse adresse imitant notre domaine (ex. search-unayabali.com) = arnaque
   const mail = String(data.get('e_mail') || data.get('email') || '').toLowerCase();
   const dom = mail.split('@')[1] || '';

@@ -100,7 +100,12 @@
   });
 })();
 (function(){var a=document.querySelector('.subnav a[aria-current="page"]');if(a&&a.parentElement.scrollWidth>a.parentElement.clientWidth){a.parentElement.scrollLeft=a.offsetLeft-16;}})();
-(function(){var t=String(Date.now());document.querySelectorAll('form[action="/api/form"]').forEach(function(f){var i=document.createElement('input');i.type='hidden';i.name='t_ok';i.value=t;f.appendChild(i);});})();
+(function(){var fs=document.querySelectorAll('form[action="/api/form"]');if(!fs.length)return;
+fs.forEach(function(f){var i=document.createElement('input');i.type='hidden';i.name='t_ok';f.appendChild(i);});
+function get(){return fetch('/api/form-token',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){fs.forEach(function(f){f.elements.t_ok.value=j.t;});return j.t;});}
+var p=get().catch(function(){return null;});
+fs.forEach(function(f){f.addEventListener('submit',function(e){if(f.elements.t_ok.value)return;e.preventDefault();
+p.then(function(t){return t||get();}).then(function(){setTimeout(function(){f.submit();},3100);}).catch(function(){f.submit();});});});})();
 (function(){var f=document.querySelector('.vl-filters');if(!f)return;var cards=document.querySelectorAll('.vl-card'),none=document.querySelector('.vl-none');
 f.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var z=b.getAttribute('data-zone'),n=0;
 f.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
