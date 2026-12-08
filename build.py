@@ -19,7 +19,7 @@ WHATSAPP = {'VillaSuma': '6285190211324', 'VillaYuga': '6281330617077', 'VillaRu
 TURNSTILE_SITEKEY = '0x4AAAAAAFl92qPSywb2bEJt'
 SOCIAL = {'instagram': 'https://www.instagram.com/unayabali/', 'linktree': 'https://linktr.ee/Unaya_Management', 'facebook': 'https://www.facebook.com/61596220109877/', 'expat': 'https://www.expat.com/en/business/144786_unaya-bali-grup.html'}
 OWNER_PAGES = ['Proprietaires', 'ProprietairesServices', 'ProprietairesTarifs', 'ConfierMaVilla']
-INVEST_PAGES = ['Investir', 'Terrains', 'TerrainMelasti', 'TerrainMelasti795', 'VillasAVendre', 'ArawaVillas', 'ArawaVillaB', 'ArawaVillaD', 'VillaYugaVente']
+INVEST_PAGES = ['Investir', 'Terrains', 'TerrainMelasti', 'TerrainMelasti795', 'VillasAVendre', 'ArawaVillas', 'ArawaVillaB', 'ArawaVillaD', 'VillaYugaVente', 'SenaraOasisVente']
 INVEST_SUB = {'fr': [('Investir', 'Le guide pour investir'), ('VillasAVendre', 'Villas à vendre'), ('Terrains', 'Terrains disponibles')], 'en': [('Investir', 'Investment guide'), ('VillasAVendre', 'Villas for sale'), ('Terrains', 'Available land')]}
 BEDS24 = {'VillaSuma': '359817', 'VillaYuga': '359816', 'VillaRumahJambu': '359818'}  # propriétés Unaya
 
@@ -47,6 +47,8 @@ DESC = {
 ('en','Terrains'):"Land in Bali selected and checked by Unaya Build: land title, zoning, access. Leasehold or PT PMA, construction and renting out.",
 ('fr','VillasAVendre'):"Villas à vendre à Bali choisies par Unaya : villas avec piscine à Uluwatu, en bail (leasehold), à habiter ou à louer, gestion locative possible.",
 ('en','VillasAVendre'):"Villas for sale in Bali chosen by Unaya: pool villas in Uluwatu, leasehold, to live in or rent out, with rental management available.",
+('fr','SenaraOasisVente'):"Senara Oasis à Bingin, Uluwatu : villa de 3 chambres avec piscine privée sur 500 m² de terrain, 250 m² bâtis, vendue meublée, bail jusqu'en 2041 + 10 ans, 300 000 USD.",
+('en','SenaraOasisVente'):"Senara Oasis in Bingin, Uluwatu: 3-bedroom villa with private pool on 500 m² of land, 250 m² built, sold furnished, lease to 2041 + 10 years, USD 300,000.",
 ('fr','ArawaVillas'):"Arawa Villas à Balangan, Uluwatu : 2 villas de 2 chambres avec piscine privée, livrées meublées fin décembre 2026, dès 170 000 USD en bail.",
 ('en','ArawaVillas'):"Arawa Villas in Balangan, Uluwatu: two 2-bedroom villas with private pool, handed over furnished end of December 2026, from USD 170,000 leasehold.",
 ('fr','ArawaVillaB'):"Arawa Villas, villa B à Balangan : 2 chambres en suite, piscine privée, parcelle de 91,80 m², livrée meublée fin décembre 2026, dès 170 000 USD.",
@@ -104,7 +106,7 @@ def url(name, lang):
 def subnav(lang, page):
     t = T[lang]
     if page in INVEST_PAGES:
-        cur = {'TerrainMelasti': 'Terrains', 'TerrainMelasti795': 'Terrains', 'ArawaVillas': 'VillasAVendre', 'ArawaVillaB': 'VillasAVendre', 'ArawaVillaD': 'VillasAVendre', 'VillaYugaVente': 'VillasAVendre'}.get(page, page)
+        cur = {'TerrainMelasti': 'Terrains', 'TerrainMelasti795': 'Terrains', 'ArawaVillas': 'VillasAVendre', 'ArawaVillaB': 'VillasAVendre', 'ArawaVillaD': 'VillasAVendre', 'VillaYugaVente': 'VillasAVendre', 'SenaraOasisVente': 'VillasAVendre'}.get(page, page)
         return f'<nav class="subnav" aria-label="{"Investir à Bali" if lang == "fr" else "Invest in Bali"}">' + ''.join(
             f'<a href="{url(n, lang)}"{" aria-current=\"page\"" if n == cur else ""}>{lbl}</a>' for n, lbl in INVEST_SUB[lang]) + '</nav>'
     if page not in OWNER_PAGES: return ''
@@ -266,6 +268,8 @@ def wa_text(lang, page):
         return (f"Bonjour Unaya, je suis intéressé(e) par la villa {v} des Arawa Villas à Balangan." if fr else f"Hello Unaya, I'm interested in villa {v} at Arawa Villas in Balangan.")
     if page == 'VillaYugaVente':
         return ("Bonjour Unaya, je suis intéressé(e) par YUGA Bali à vendre à Nyanyi." if fr else "Hello Unaya, I'm interested in YUGA Bali for sale in Nyanyi.")
+    if page == 'SenaraOasisVente':
+        return ("Bonjour Unaya, je suis intéressé(e) par Senara Oasis à vendre à Bingin." if fr else "Hello Unaya, I'm interested in Senara Oasis for sale in Bingin.")
     if page in ('VillasAVendre', 'ArawaVillas'):
         return ("Bonjour Unaya, je suis intéressé(e) par les Arawa Villas à Balangan." if fr else "Hello Unaya, I'm interested in Arawa Villas in Balangan.")
     if page == 'TerrainMelasti795':
@@ -534,7 +538,7 @@ LODGING = {
  'VillaYuga': dict(name='YUGA Bali', loc='Nyanyi, Tanah Lot', img='yuga-g1.jpg', rooms=4, guests=8),
  'VillaRumahJambu': dict(name='Rumah Jambu', loc='Balangan, Uluwatu', img='rj-g1.jpg', rooms=2, guests=4),
 }
-PARENT = {'VillaYugaVente':'VillasAVendre','VillaSuma':'Villas','VillaYuga':'Villas','VillaRumahJambu':'Villas','TerrainMelasti':'Terrains','TerrainMelasti795':'Terrains','ArawaVillas':'VillasAVendre','ArawaVillaB':'ArawaVillas','ArawaVillaD':'ArawaVillas',
+PARENT = {'VillaYugaVente':'VillasAVendre','SenaraOasisVente':'VillasAVendre','VillaSuma':'Villas','VillaYuga':'Villas','VillaRumahJambu':'Villas','TerrainMelasti':'Terrains','TerrainMelasti795':'Terrains','ArawaVillas':'VillasAVendre','ArawaVillaB':'ArawaVillas','ArawaVillaD':'ArawaVillas',
           'ProprietairesServices':'Proprietaires','ProprietairesTarifs':'Proprietaires','ConfierMaVilla':'Proprietaires','SiteWeb':'Proprietaires','GuideLeasehold':'Guides','GuideRendement':'Guides','GuideGestion':'Guides','GuideOuLoger':'Guides'}
 
 def jsonld(lang, page, title, body):

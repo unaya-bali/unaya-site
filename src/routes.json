@@ -146,5 +146,9 @@
   "VillaYugaVente": {
     "fr": "/fr/villas-a-vendre/yuga-nyanyi/",
     "en": "/villas-for-sale/yuga-nyanyi/"
+  },
+  "SenaraOasisVente": {
+    "fr": "/fr/villas-a-vendre/senara-oasis-bingin/",
+    "en": "/villas-for-sale/senara-oasis-bingin/"
   }
 }
