@@ -1,7 +1,7 @@
 // Étape 1 : Beds24 (Passerelle personnalisée) envoie ici le client après sa réservation.
 // Réglage Beds24 : URL = https://<site>/api/pay/start   Post data = bookid=[BOOKID]&amount=[PAYMENTAMOUNT]
 // On vérifie la réservation, on crée la transaction Midtrans (Snap) et on redirige le client vers la page de paiement.
-import { snapUrl, midAuth, getBooking, isProd, isLive, UNAYA_PROPS, page, provider, xenAuth, amountDue } from '../../../lib/pay.js';
+import { snapUrl, midAuth, getBooking, isProd, isLive, UNAYA_PROPS, page, provider, xenAuth, amountDue, validBookId } from '../../../lib/pay.js';
 
 export async function onRequest({ request, env }) {
   const url = new URL(request.url);
@@ -14,14 +14,16 @@ export async function onRequest({ request, env }) {
   // Code d'erreur affiché en petit (aucune donnée secrète) pour le diagnostic
   const fail = (code, status) => page(lang, T.err, T.msg + `<br><small style="color:#8a7d76">Code : ${String(code).replace(/[<>&"]/g, '')}</small>`, status);
 
-  const bookId = String(form.get('bookid') || '').replace(/\D/g, '');
-  let amount = Math.round(parseFloat(String(form.get('amount') || '0').replace(/[^\d.]/g, '')) || 0);
+  // Numéro de réservation : chiffres uniquement, > 0 (bookid=0, vide, « abc », « 12abc » → refusé, aucune facture).
+  const bookId = String(form.get('bookid') || '').trim();
+  let amount = 0; // le montant vient TOUJOURS de Beds24, jamais du navigateur
   const prov = provider(env);
-  if (!bookId || (prov === 'midtrans' ? !env.MIDTRANS_SERVER_KEY : !env.XENDIT_SECRET_KEY)) return fail('E1', 400);
+  if (!validBookId(bookId) || (prov === 'midtrans' ? !env.MIDTRANS_SERVER_KEY : !env.XENDIT_SECRET_KEY)) return fail('E1', 400);
 
   let guest = {};
   try {
     const b = await getBooking(env, bookId);
+    if (b && String(b.id) !== bookId) return fail('E9', 400); // jamais le montant d'une autre réservation
     if (b) {
       // Beds24 garde la réservation « cancelled » tant que la passerelle n'a pas confirmé le paiement : c'est normal.
       if (!UNAYA_PROPS.has(String(b.propertyId))) return fail('E2-' + b.propertyId + '-' + b.status, 400);
@@ -29,14 +31,13 @@ export async function onRequest({ request, env }) {
       if (dep && dep < new Date().toISOString().slice(0, 10)) return fail('E7', 400); // séjour déjà passé
       // Le montant est calculé ici à partir de Beds24 (acompte, solde ou 100 %), jamais pris tel quel depuis le navigateur.
       const due = amountDue(b, Number(env.DEPOSIT_PERCENT || 30), new Date(), Number(env.NONREF_OFFER_ID || 2)); // offre non remboursable : 100 %
-      if (due.kind !== 'none') {
-        if (due.amount < 1000) return fail('E8', 400); // déjà entièrement payée
-        amount = due.amount;
-      }
+      if (due.kind === 'none') return fail('E10', 400); // aucun total dans Beds24 : on ne devine pas le montant
+      if (due.amount < 1000) return fail('E8', 400); // déjà entièrement payée
+      amount = due.amount;
       guest = { first_name: b.firstName || '', last_name: b.lastName || '', email: b.email || '', phone: b.phone || b.mobile || '' };
-    } else if (isLive(env)) {
-      return fail('E3', 400); // en mode réel, la vérification Beds24 est obligatoire
-    } else if (amount < 1000) {
+    } else if (isLive(env) || env.BEDS24_TOKEN || env.BEDS24_REFRESH_TOKEN) {
+      return fail('E3', 400); // réservation introuvable (ou Beds24 non vérifiable en mode réel) : aucune facture
+    } else {
       amount = Number(env.TEST_AMOUNT || 100000); // mode test sans API Beds24 : montant fictif
     }
   } catch (e) {
