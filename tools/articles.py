@@ -81,7 +81,7 @@ A['GuideLeasehold'] = dict(img='arawa-allee.jpg', min=7, fr=dict(
 
 # ---------------------------------------------------------------- 2. Rendement
 A['GuideRendement'] = dict(img='suma-piscine.jpg', min=6, fr=dict(
- title='Combien rapporte une villa à Bali ? Le calcul honnête, chiffre par chiffre | Unaya',
+ title='Combien rapporte une villa à Bali ? Le calcul honnête | Unaya',
  desc="Combien rapporte vraiment une villa à Bali : revenu brut, commissions, taxe de 10 %, gestion, charges, rendement net. Un exemple chiffré et les pièges à éviter.",
  kick='Investir à Bali', h1='Combien rapporte une villa à Bali ? Le calcul honnête',
  lead="On lit souvent « 15 à 20 % de rendement par an ». La réalité est plus modeste, mais reste intéressante quand la villa est bien placée et bien gérée. Voici le calcul complet, avec un exemple réel de prix, sans rien oublier.",
@@ -140,66 +140,106 @@ A['GuideRendement'] = dict(img='suma-piscine.jpg', min=6, fr=dict(
  src=[('Unaya guide: investing in Bali, yield and net income', '/invest-in-bali/#sources'), ('Unaya yield simulator', '/invest-in-bali/#simulateur')]))
 
 # ---------------------------------------------------------------- 3. Gestion
-A['GuideGestion'] = dict(img='suma-chambre-1.jpg', min=6, fr=dict(
- title='Gestion de villa à Bali : ce que fait une société de gestion, et combien ça coûte',
- desc="Gestion de villa à Bali : ce que fait une société de gestion, les commissions du marché (souvent 15 à 20 %), la base de calcul et les points à vérifier dans le contrat.",
+A['GuideGestion'] = dict(img='suma-chambre-1.jpg', min=9, iso='2026-12-09', date={'fr': '9 décembre 2026', 'en': '9 December 2026'}, fr=dict(
+ title='Gestion de villa à Bali : services, prix et contrat | Unaya',
+ desc="Gestion de villa à Bali : ce que fait une société de gestion, les commissions du marché, la base de calcul, les licences 2026 et les points à vérifier dans le contrat.",
  kick='Propriétaires', h1='Gestion de villa à Bali : ce que fait une société de gestion, et combien ça coûte',
- lead="Louer une villa à Bali depuis l’étranger, c’est un vrai métier : voyageurs à toute heure, équipe à encadrer, taxes, pannes. Une société de gestion s’en occupe à votre place. Voici ce qu’elle fait, ce que ça coûte vraiment et comment comparer les offres.",
+ lead="Louer une villa à Bali depuis l’étranger, c’est un vrai métier : voyageurs à toute heure, équipe à encadrer, taxes, licences, pannes. Une société de gestion s’en occupe à votre place. Voici ce qu’elle fait, ce que ça coûte vraiment, ce qui a changé en 2026 et comment comparer les offres.",
  body=[
-  ('Ce que fait une société de gestion', [
+  ('Ce que fait une société de gestion de villa', [
    "<strong>Le marketing</strong> : les annonces sur Airbnb, Booking, Expedia et le site de la villa, les photos, les textes, et surtout les prix, ajustés chaque jour selon la saison et la demande.",
    "<strong>Les voyageurs</strong> : les réponses avant le séjour, l’arrivée, l’assistance 24h/24, le départ, et les avis.",
    "<strong>La villa</strong> : le personnel (ménage, jardin, piscine), le linge, les courses de base, l’entretien et les réparations.",
    "<strong>Les chiffres</strong> : l’encaissement, le paiement de la taxe sur les nuitées (PBJT), les dépenses avec justificatifs et un rapport chaque mois."]),
+  ('Gestion complète ou marketing seul ?', [
+   "La plupart des sociétés proposent deux niveaux. En <strong>gestion complète</strong>, elles s’occupent de tout, de l’annonce jusqu’au versement de vos revenus : c’est la formule à choisir si vous vivez loin de Bali.",
+   "En <strong>marketing seul</strong> (ou « gestion en ligne »), elles gèrent les annonces, les prix et les messages des voyageurs, et vous gardez la villa en main sur place : ménage, personnel, entretien. C’est moins cher, mais il faut quelqu’un de fiable sur place.",
+   "Chez Unaya, les deux existent : <a href='/fr/proprietaires/services/'>le détail des services</a> montre ce qui est compris dans chaque formule."]),
   ('Combien ça coûte ?', [
    "La plupart des sociétés se paient par une commission sur les revenus locatifs. Pour une gestion complète à Bali, on voit souvent autour de 20 % ; certaines offres en ligne plus légères sont autour de 15 %.",
-   "Chez Unaya : <strong>gestion complète à partir de 18 %</strong>, ou <strong>marketing seul à 11 %</strong> si vous gérez la villa sur place. Aucun frais fixe, aucun frais d’entrée."]),
+   "Chez Unaya : <strong>gestion complète à partir de 18 %</strong>, ou <strong>marketing seul à 11 %</strong> si vous gérez la villa sur place. Aucun frais fixe, aucun frais d’entrée. Les shootings photo et vidéo sont facturés à part."]),
   ('Le piège : la base de calcul', [
    "Deux sociétés à 18 % ne coûtent pas la même chose. Sur IDR 10 000 000 de réservations, une commission calculée sur le brut fait IDR 1 800 000. Calculée après les plateformes (≈ 15 %) et la taxe de 10 %, comme chez Unaya, elle fait environ IDR 1 366 000.",
-   "Demandez toujours : la commission est-elle calculée sur le brut, ou après plateformes et taxe ? Et qu’est-ce qui est facturé en plus (linge, photos, petits travaux) ?"]),
+   "Demandez toujours : la commission est-elle calculée sur le brut, ou après plateformes et taxe ? Et qu’est-ce qui est facturé en plus (linge, photos, petits travaux, frais de dossier) ?"]),
+  ('Les prix et les plateformes : là où se fait le revenu', [
+   "Une villa bien gérée ne se loue pas au même prix toute l’année. Les prix montent en juillet-août et pour les fêtes de fin d’année, baissent en saison des pluies, et changent avec les événements et la concurrence du quartier. Une bonne société revoit ses prix chaque jour et règle les durées minimales pour éviter les nuits isolées impossibles à louer.",
+   "Elle diffuse aussi la villa sur plusieurs plateformes avec un logiciel qui synchronise les calendriers (un « channel manager »), pour ne jamais avoir de double réservation. Les réservations en direct sur le site de la villa évitent la commission des plateformes : chez Unaya, les voyageurs peuvent réserver et payer par carte en ligne.",
+   "Pour voir comment ces chiffres se traduisent en revenu net, lisez notre guide <a href='/fr/guides/combien-rapporte-une-villa-a-bali/'>combien rapporte une villa à Bali</a>."]),
+  ('Licences et taxes : ce qui a changé en 2026', [
+   "Plusieurs règles ont changé en 2026 pour les villas louées aux voyageurs. Ce qui suit est une information générale, pas un avis juridique : pour votre cas, demandez à votre notaire ou à votre comptable.",
+   "<strong>Les plateformes vérifient les licences</strong> : depuis mai 2026, le ministère du Tourisme demande à Airbnb, Booking et aux autres de ne vendre aucun hébergement sans numéro d’entreprise valable (NIB), vérifié avec son code d’activité (KBLI) dans le système officiel OSS. Les annonces sans licence peuvent être retirées.",
+   "<strong>De nouveaux codes d’activité</strong> : depuis le 15 juin 2026, OSS utilise la liste KBLI 2025. Le code « villa » 55193 devient 55203. Les licences existantes passent au nouveau code à la prochaine démarche dans OSS.",
+   "<strong>Les sociétés étrangères (PT PMA)</strong> : depuis mai 2026, à Bali, les nouvelles PT PMA ne peuvent plus demander certains codes d’activité, dont des codes d’hébergement. Avant de créer une société pour louer une villa, vérifiez avec votre notaire quel code elle pourra obtenir ; passer par une société de gestion déjà en règle peut être une solution.",
+   "<strong>La taxe sur les nuitées (PBJT)</strong> : 10 % du prix payé par le voyageur, à déclarer et payer chaque mois à la régence (Badung, Tabanan…). La villa doit avoir son numéro fiscal local (NPWPD)."]),
+  ('Ce que doit montrer votre relevé mensuel', [
+   "Un bon relevé vous permet de tout vérifier sans poser de question : la liste des réservations (dates, plateforme, prix), les commissions des plateformes, la taxe, chaque dépense avec son justificatif, la commission de gestion, et le montant qui vous est versé.",
+   "Demandez aussi un accès en ligne pour suivre les réservations et les revenus en temps réel. Chez Unaya, chaque propriétaire a son <a href='https://owners.unayabali.com'>espace propriétaire</a> et reçoit son relevé et son versement au plus tard le 10 du mois suivant."]),
   ('Les points à vérifier dans le contrat', [
    "<strong>La durée et le préavis</strong> : pouvez-vous arrêter facilement si ça ne vous convient pas ?",
    "<strong>Le rapport mensuel</strong> : réservations, revenus, dépenses avec justificatifs, et l’accès à un espace en ligne.",
    "<strong>Qui fixe les prix</strong>, et votre droit d’utiliser la villa vous-même.",
    "<strong>Les dépenses</strong> : à partir de quel montant la société doit vous demander votre accord.",
-   "<strong>La licence</strong> : qui loue la villa officiellement ? Depuis mai 2026, une nouvelle PT PMA ne peut plus obtenir de licence d’hébergement touristique à Bali, et passer par une société de gestion déjà en règle devient souvent la solution."]),
+   "<strong>La licence</strong> : au nom de qui la villa est louée, et qui s’occupe de la taxe sur les nuitées."]),
+  ('Où trouver une société de gestion à Bali ?', [
+   "Choisissez une société présente près de votre villa : une équipe à 20 minutes intervient vite, une équipe à une heure de route beaucoup moins. Nous gérons des villas dans trois secteurs : <a href='/fr/zones/uluwatu-jimbaran/'>Uluwatu et Jimbaran</a>, <a href='/fr/zones/tanah-lot-canggu/'>Tanah Lot et Canggu</a>, et <a href='/fr/zones/seminyak-kerobokan/'>Seminyak et Kerobokan</a>.",
+   "Avant de signer, demandez à voir des villas déjà gérées, leurs notes sur Airbnb et Booking, et un exemple de relevé mensuel. Les villas gérées par Unaya ont 4,93/5 sur Airbnb et SUMA Bali 9,8/10 sur Booking."]),
   ('Gérer seul, ou avec une société ?', [
    "Gérer seul, c’est garder la commission, mais aussi répondre aux voyageurs la nuit, en plusieurs langues, fixer les prix au jugé, recruter et encadrer l’équipe, payer les taxes et gérer la pompe de piscine en panne un samedi soir. Depuis l’étranger, c’est rarement tenable.",
-   "Une bonne société de gestion se paie en général par de meilleurs revenus : plus de nuits louées, de meilleurs prix et de meilleurs avis."]),
+   "Une bonne société de gestion se paie en général par de meilleurs revenus : plus de nuits louées, de meilleurs prix et de meilleurs avis. Pour voir ce que nous ferions pour votre villa, consultez notre page <a href='/fr/proprietaires/'>gestion de villa à Bali</a> ou <a href='/fr/proprietaires/confier-ma-villa/'>demandez une estimation gratuite</a>."]),
  ],
- key=('À retenir', ['Gestion complète : souvent 15 à 20 % du marché ; Unaya dès 18 %.', 'Vérifiez la base de calcul de la commission.', 'Exigez un rapport mensuel avec justificatifs.', 'En 2026, la licence pour louer est un point essentiel.']),
- links=['ProprietairesServices', 'ProprietairesTarifs', 'GuideRendement'],
- src=[('Own Property Abroad — Property management costs in Indonesia', 'https://ownpropertyabroad.com/indonesia/property-management-cost-and-pricing'), ('Tarifs Unaya', '/fr/proprietaires/tarifs/')]),
+ key=('À retenir', ['Gestion complète : souvent 15 à 20 % du marché ; Unaya dès 18 %.', 'Vérifiez la base de calcul de la commission.', 'Exigez un rapport mensuel avec justificatifs et un accès en ligne.', 'En 2026, la licence (NIB, code KBLI) et la taxe PBJT sont essentielles pour rester sur les plateformes.']),
+ links=['Proprietaires', 'ProprietairesTarifs', 'GuideRendement'],
+ src=[('Own Property Abroad — Property management costs in Indonesia', 'https://ownpropertyabroad.com/indonesia/property-management-cost-and-pricing'), ('Ministère du Tourisme (Kemenpar), communiqué du 26/05/2026 sur les licences des hébergements vendus en ligne', 'https://api.kemenpar.go.id/storage/app/uploads/public/6a1/57b/f0b/6a157bf0b736a912215746.pdf'), ('OSS — conversion du code KBLI 55193', 'https://oss.go.id/en/kbli/konversi/55193'), ('Province de Bali — accès OSS limité pour les PMA (juillet 2026)', 'https://www.baliprov.go.id/web/gubernur-koster-batasi-akses-oss-untuk-pma-di-sejumlah-kbli-lindungi-umkm-lokal-dari-persaingan-tidak-sehat/'), ('Tarifs Unaya', '/fr/proprietaires/tarifs/')]),
  en=dict(
- title='Villa Management in Bali: What a Manager Does and What It Costs | Unaya',
- desc="Villa management in Bali: what a management company does, market commissions (often 15–20%), the calculation base and what to check in the contract.",
+ title='Villa Management in Bali: Services, Costs & Contracts | Unaya',
+ desc="Villa management in Bali: what a management company does, market commissions, the calculation base, 2026 licences and what to check in the contract.",
  kick='Owners', h1='Villa management in Bali: what a manager does, and what it costs',
- lead="Renting out a villa in Bali from abroad is a real job: guests at any hour, staff to supervise, taxes, breakdowns. A management company does it for you. Here is what it does, what it really costs and how to compare offers.",
+ lead="Renting out a villa in Bali from abroad is a real job: guests at any hour, staff to supervise, taxes, licences, breakdowns. A management company does it for you. Here is what it does, what it really costs, what changed in 2026 and how to compare offers.",
  body=[
-  ('What a management company does', [
+  ('What a villa management company does', [
    "<strong>Marketing</strong>: listings on Airbnb, Booking, Expedia and the villa’s website, photos, copy, and above all pricing, adjusted every day to season and demand.",
    "<strong>Guests</strong>: replies before the stay, check-in, 24/7 support, check-out, and reviews.",
    "<strong>The villa</strong>: staff (cleaning, garden, pool), linen, basic supplies, maintenance and repairs.",
    "<strong>The numbers</strong>: collecting payments, paying the tax on nightly stays (PBJT), expenses with receipts and a report every month."]),
+  ('Full management or marketing only?', [
+   "Most companies offer two levels. With <strong>full management</strong> they handle everything, from the listing to paying out your income: the plan to choose if you live far from Bali.",
+   "With <strong>marketing only</strong> (or “online management”) they run the listings, pricing and guest messages, and you keep the villa in hand on site: cleaning, staff, upkeep. It costs less, but you need someone reliable on the ground.",
+   "Unaya offers both: <a href='/owners/services/'>our services page</a> shows what each plan includes."]),
   ('How much does it cost?', [
    "Most companies charge a commission on rental income. For full management in Bali you often see around 20%; some lighter online offers are around 15%.",
-   "At Unaya: <strong>full management from 18%</strong>, or <strong>marketing only at 11%</strong> if you run the villa on site. No fixed fees, no set-up fee."]),
+   "At Unaya: <strong>full management from 18%</strong>, or <strong>marketing only at 11%</strong> if you run the villa on site. No fixed fees, no set-up fee. Photo and video shoots are charged separately."]),
   ('The trap: the calculation base', [
    "Two companies at 18% do not cost the same. On IDR 10,000,000 of bookings, a commission on gross is IDR 1,800,000. Calculated after platforms (≈ 15%) and the 10% tax, as at Unaya, it is about IDR 1,366,000.",
-   "Always ask: is the commission on gross, or after platforms and tax? And what is billed on top (linen, photos, small works)?"]),
+   "Always ask: is the commission on gross, or after platforms and tax? And what is billed on top (linen, photos, small works, admin fees)?"]),
+  ('Pricing and platforms: where the income is made', [
+   "A well-run villa does not rent at the same price all year. Rates go up in July–August and over the year-end holidays, down in the rainy season, and move with events and nearby competition. A good manager reviews prices every day and sets minimum stays to avoid single nights that cannot be sold.",
+   "It also lists the villa on several platforms with software that syncs the calendars (a “channel manager”), so there is never a double booking. Direct bookings on the villa’s own website avoid platform commission: at Unaya, guests can book and pay by card online.",
+   "To see how these figures turn into net income, read our guide <a href='/guides/bali-villa-rental-income/'>how much does a villa in Bali earn</a>."]),
+  ('Licences and taxes: what changed in 2026', [
+   "Several rules changed in 2026 for villas rented to travellers. What follows is general information, not legal advice: for your own case, ask your notary or accountant.",
+   "<strong>Platforms check licences</strong>: since May 2026, Indonesia’s Ministry of Tourism asks Airbnb, Booking and the others not to sell any accommodation without a valid business number (NIB), checked together with its activity code (KBLI) in the government OSS system. Unlicensed listings can be removed.",
+   "<strong>New activity codes</strong>: since 15 June 2026, OSS uses the KBLI 2025 list. The “villa” code 55193 becomes 55203. Existing licences move to the new code at the next OSS procedure.",
+   "<strong>Foreign-owned companies (PT PMA)</strong>: since May 2026, new PT PMA companies in Bali can no longer apply for some activity codes, including accommodation codes. Before setting up a company to rent out a villa, check with your notary which code it can obtain; going through a licensed management company can be the solution.",
+   "<strong>The tax on nightly stays (PBJT)</strong>: 10% of what the guest pays, declared and paid every month to the regency (Badung, Tabanan…). The villa needs its local tax number (NPWPD)."]),
+  ('What your monthly statement should show', [
+   "A good statement lets you check everything without asking: the list of bookings (dates, platform, price), platform commissions, the tax, every expense with its receipt, the management commission, and the amount paid to you.",
+   "Also ask for online access to follow bookings and income in real time. At Unaya, every owner has an <a href='https://owners.unayabali.com'>owner portal</a> and receives the statement and payout by the 10th of the following month."]),
   ('What to check in the contract', [
    "<strong>Length and notice</strong>: can you stop easily if you are not happy?",
    "<strong>The monthly report</strong>: bookings, income, expenses with receipts, and access to an online portal.",
    "<strong>Who sets prices</strong>, and your right to use the villa yourself.",
    "<strong>Expenses</strong>: above what amount the company must ask for your approval.",
-   "<strong>The licence</strong>: who officially rents out the villa? Since May 2026 a new PT PMA can no longer get a tourist-accommodation licence in Bali, so going through an already licensed management company often becomes the solution."]),
+   "<strong>The licence</strong>: in whose name the villa is rented out, and who handles the tax on nightly stays."]),
+  ('Where to find a villa management company in Bali', [
+   "Choose a company based near your villa: a team 20 minutes away reacts fast, a team an hour’s drive away much less so. We manage villas in three areas: <a href='/areas/uluwatu-jimbaran/'>Uluwatu & Jimbaran</a>, <a href='/areas/tanah-lot-canggu/'>Tanah Lot & Canggu</a> and <a href='/areas/seminyak-kerobokan/'>Seminyak & Kerobokan</a>.",
+   "Before signing, ask to see villas already under management, their ratings on Airbnb and Booking, and a sample monthly statement. The villas managed by Unaya are rated 4.93/5 on Airbnb, and SUMA Bali 9.8/10 on Booking."]),
   ('Manage it yourself, or with a company?', [
    "Doing it yourself saves the commission, but means answering guests at night in several languages, guessing prices, hiring and supervising staff, paying taxes and dealing with a broken pool pump on a Saturday night. From abroad, it rarely works.",
-   "A good management company usually pays for itself through better income: more nights booked, better rates and better reviews."]),
+   "A good management company usually pays for itself through better income: more nights booked, better rates and better reviews. To see what we would do for your villa, visit our <a href='/owners/'>villa management in Bali</a> page or <a href='/owners/list-your-villa/'>ask for a free estimate</a>."]),
  ],
- key=('Key points', ['Full management: often 15–20% in the market; Unaya from 18%.', 'Check the commission’s calculation base.', 'Insist on a monthly report with receipts.', 'In 2026, the licence to rent out is a key point.']),
- links=['ProprietairesServices', 'ProprietairesTarifs', 'GuideRendement'],
- src=[('Own Property Abroad — Property management costs in Indonesia', 'https://ownpropertyabroad.com/indonesia/property-management-cost-and-pricing'), ('Unaya pricing', '/owners/pricing/')]))
+ key=('Key points', ['Full management: often 15–20% in the market; Unaya from 18%.', 'Check the commission’s calculation base.', 'Insist on a monthly report with receipts and online access.', 'In 2026, the licence (NIB, KBLI code) and PBJT tax are essential to stay on the platforms.']),
+ links=['Proprietaires', 'ProprietairesTarifs', 'GuideRendement'],
+ src=[('Own Property Abroad — Property management costs in Indonesia', 'https://ownpropertyabroad.com/indonesia/property-management-cost-and-pricing'), ('Ministry of Tourism (Kemenpar), press release of 26/05/2026 on licences of accommodation sold online', 'https://api.kemenpar.go.id/storage/app/uploads/public/6a1/57b/f0b/6a157bf0b736a912215746.pdf'), ('OSS — conversion of KBLI code 55193', 'https://oss.go.id/en/kbli/konversi/55193'), ('Bali Province — OSS access limited for PMA companies (July 2026)', 'https://www.baliprov.go.id/web/gubernur-koster-batasi-akses-oss-untuk-pma-di-sejumlah-kbli-lindungi-umkm-lokal-dari-persaingan-tidak-sehat/'), ('Unaya pricing', '/owners/pricing/')]))
 
 # ---------------------------------------------------------------- 4. Où louer
 A['GuideOuLoger'] = dict(img='suma-g1.jpg', min=5, fr=dict(
@@ -274,6 +314,7 @@ def rel_card(p, lang):
         return f'<a class="gd-rel" href="{R(p, lang)}"><img src="/assets/images/{a["img"]}" alt="" loading="lazy"><span><small>{t["kick"]}</small><strong>{t["h1"]}</strong></span></a>'
     names = {'Investir': ('arawa-facade.jpg', {'fr': 'Le guide pour investir à Bali', 'en': 'The guide to investing in Bali'}),
              'VillasAVendre': ('arawa-piscine.jpg', {'fr': 'Nos villas à vendre', 'en': 'Our villas for sale'}),
+             'Proprietaires': ('yuga-drone.jpg', {'fr': 'Gestion de villa à Bali avec Unaya', 'en': 'Villa management in Bali with Unaya'}),
              'ProprietairesTarifs': ('suma-terrasse.jpg', {'fr': 'Nos tarifs de gestion', 'en': 'Our management fees'}),
              'ProprietairesServices': ('yuga-terrasse.jpg', {'fr': 'Nos services de gestion', 'en': 'Our management services'}),
              'Villas': ('suma-piscine-2.jpg', {'fr': 'Nos villas à louer', 'en': 'Our villas for rent'}),
@@ -293,7 +334,7 @@ def page(key, lang):
     kh, kl = t['key']
     s = f'<!-- title: {t["title"]} -->\n<div class="hm">\n'
     s += (f'<section class="hm-hero hm-hero--sm gd-hero"><img src="/assets/images/{a["img"]}" alt="" fetchpriority="high"><div class="hm-hero__in"><p class="hm-hero__k"><a href="{R("Guides", lang)}">{l["idx_k"]}</a> · {t["kick"]}</p>'
-          f'<h1 class="gd-h1">{t["h1"]}</h1><p class="gd-meta">{l["by"]} · {l["upd"]} <time datetime="{ISO}">{DATE[lang]}</time> · {a["min"]} {l["min"]}</p></div></section>\n')
+          f'<h1 class="gd-h1">{t["h1"]}</h1><p class="gd-meta">{l["by"]} · {l["upd"]} <time datetime="{a.get('iso', ISO)}">{a.get('date', DATE)[lang]}</time> · {a["min"]} {l["min"]}</p></div></section>\n')
     s += (f'<section class="u-sec hm-sec gd-sec"><div class="gd-wrap"><article class="gd-art"><p class="gd-lead">{t["lead"]}</p>'
           f'<nav class="gd-toc" aria-label="{l["toc"]}"><strong>{l["toc"]}</strong><ol>{toc}</ol></nav>{secs}'
           f'<aside class="gd-key"><strong>{kh}</strong><ul>' + ''.join(f'<li>{x}</li>' for x in kl) + '</ul></aside>'

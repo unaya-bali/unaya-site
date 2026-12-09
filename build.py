@@ -448,9 +448,50 @@ def seo_h1(body, lang, page):
         body = body.replace(f'<h1>{t[0]}</h1>', f'<h1>{t[1]}</h1>', 1)
     return body
 
+# Textes alternatifs des grandes photos restées sans description (09/12/2026, consigne SEO)
+IMG_ALT = {
+ 'yuga-nuit': ('YUGA Bali éclairée la nuit, piscine et rizières, Nyanyi Tanah Lot', 'YUGA Bali lit up at night, pool and rice fields, Nyanyi Tanah Lot'),
+ 'suma-piscine': ('Piscine de SUMA Bali, Balangan Uluwatu', 'SUMA Bali swimming pool, Balangan Uluwatu'),
+ 'suma-piscine-2': ('Piscine et terrasse de SUMA Bali, Balangan Uluwatu', 'SUMA Bali pool and terrace, Balangan Uluwatu'),
+ 'suma-g1': ('SUMA Bali et sa piscine éclairée à la tombée de la nuit, Balangan Uluwatu', 'SUMA Bali and its lit pool at dusk, Balangan Uluwatu'),
+ 'suma-chambre-1': ('Chambre de SUMA Bali, villa gérée par Unaya', 'Bedroom at SUMA Bali, a villa managed by Unaya'),
+ 'suma-terrasse': ('Terrasse de SUMA Bali', 'SUMA Bali terrace'),
+ 'suma-jardin': ('Jardin de SUMA Bali', 'SUMA Bali garden'),
+ 'yuga-terrasse': ('Terrasse de YUGA Bali face aux rizières', 'YUGA Bali terrace facing the rice fields'),
+ 'yuga-transats': ('Transats au bord de la piscine de YUGA Bali', 'Sun loungers by the YUGA Bali pool'),
+ 'yuga-piscine': ('Piscine de YUGA Bali, Nyanyi Tanah Lot', 'YUGA Bali pool, Nyanyi Tanah Lot'),
+ 'yuga-drone': ('YUGA Bali vue du ciel, entre les rizières de Nyanyi', 'Aerial view of YUGA Bali among the Nyanyi rice fields'),
+ 'arawa-allee': ('Allée des Arawa Villas à Balangan', 'Driveway of Arawa Villas in Balangan'),
+ 'arawa-facade': ('Façade des Arawa Villas, Balangan Uluwatu', 'Arawa Villas front, Balangan Uluwatu'),
+ 'arawa-piscine': ('Piscine d’une villa Arawa, Balangan', 'Pool of an Arawa villa, Balangan'),
+ 'arawa-piscine-2': ('Piscine privée d’une villa Arawa à vendre, Balangan', 'Private pool of an Arawa villa for sale, Balangan'),
+ 'arawa-salon': ('Salon d’une villa Arawa', 'Living room of an Arawa villa'),
+ 'terrain-melasti-plage': ('Plage de Melasti, Uluwatu, près des terrains à vendre', 'Melasti beach, Uluwatu, near the land for sale'),
+ 'senara-piscine': ('Piscine de Senara Oasis, Bingin Uluwatu', 'Senara Oasis pool, Bingin Uluwatu'),
+ 'senara-salon-2': ('Salon de Senara Oasis', 'Senara Oasis living room'),
+ 'zone-uluwatu-jimbaran': ('Uluwatu et Jimbaran', 'Uluwatu and Jimbaran'),
+ 'zone-tanah-lot-canggu': ('Tanah Lot et Canggu', 'Tanah Lot and Canggu'),
+ 'zone-seminyak-kerobokan': ('Seminyak et Kerobokan', 'Seminyak and Kerobokan'),
+}
+def img_alts(body, lang):
+    def one(m):
+        tag = m.group(0); k = re.search(r'/assets/images/([a-z0-9-]+)\.(?:jpg|webp)', tag)
+        if not k: return tag
+        name = k.group(1) if k.group(1) in IMG_ALT else re.sub(r'-\d{3,4}$', '', k.group(1))
+        if name not in IMG_ALT: return tag
+        return tag.replace('alt=""', f'alt="{html.escape(IMG_ALT[name][0 if lang == "fr" else 1])}"', 1)
+    return re.sub(r'<img [^>]*alt=""[^>]*>', one, body)
+
 def transform(body, lang, page):
     body = seo_h1(body, lang, page)
     if page in ("Main", "Proprietaires"): body = zone_links(body, lang)
+    if page.startswith('Zone'):  # lien vers le guide gestion et la page propriétaires (consigne SEO 09/12/2026)
+        g = ('<p>Vous avez une villa dans le secteur ? Lisez notre guide <a href="/fr/guides/gestion-de-villa-a-bali/">gestion de villa à Bali</a> ou découvrez <a href="/fr/proprietaires/">notre gestion de villa à Bali</a>.</p>' if lang == 'fr'
+             else '<p>Own a villa in the area? Read our guide to <a href="/guides/villa-management-in-bali/">villa management in Bali</a> or see <a href="/owners/">how we manage villas in Bali</a>.</p>')
+        i = body.find('<div class="u-wrap zn-intro">')
+        if i >= 0:
+            j = body.find('</div></section>', i)
+            body = body[:j] + g + body[j:]
     body = body.replace('<a href="#">info@unayabali.com</a>', '<a href="mailto:info@unayabali.com">info@unayabali.com</a>')
     body = body.replace('<a href="#" style="font-size: 20px;">info@unayabali.com</a>', '<a href="mailto:info@unayabali.com" style="font-size: 20px;">info@unayabali.com</a>')
     if page == 'Main':
@@ -478,6 +519,7 @@ def transform(body, lang, page):
     if '<form' in body:
         body = fix_forms(body, lang, page)
     body = fill_alts(body, lang)
+    body = img_alts(body, lang)
     # images : chargement différé sauf la première
     first = [True]
     def lazy(m):
@@ -559,9 +601,9 @@ def jsonld(lang, page, title, body):
     if page in _AR.A:
         a = _AR.A[page]; t = a[lang]
         graph.append({'@type': 'Article', '@id': canon + '#article', 'headline': t['h1'], 'description': t['desc'], 'image': SITE + '/assets/images/' + a['img'],
-                      'datePublished': _AR.ISO, 'dateModified': _AR.ISO, 'inLanguage': lang, 'mainEntityOfPage': canon, 'author': {'@id': ORG_ID}, 'publisher': {'@id': ORG_ID}})
-    if page in ('FAQ', 'Investir') or page.startswith('Zone'):
-        qa = re.findall(r'<details[^>]*>\s*<summary[^>]*>(.*?)</summary>(.*?)</details>', body, re.S)
+                      'datePublished': _AR.ISO, 'dateModified': a.get('iso', _AR.ISO), 'inLanguage': lang, 'mainEntityOfPage': canon, 'author': {'@id': ORG_ID}, 'publisher': {'@id': ORG_ID}})
+    if page in ('FAQ', 'Investir', 'Proprietaires', 'ConfierMaVilla') or page.startswith('Zone'):
+        qa = re.findall(r'<details(?![^>]*f-more)[^>]*>\s*<summary[^>]*>(.*?)</summary>(.*?)</details>', body, re.S)
         clean = lambda x: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', html.unescape(x))).strip()
         if qa: graph.append({'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': clean(q), 'acceptedAnswer': {'@type': 'Answer', 'text': clean(a)}} for q, a in qa]})
     if page != 'Main':

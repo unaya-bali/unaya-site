@@ -1456,3 +1456,14 @@ main .hm-hero h1.hm-hero__k,.hm-hero h1.hm-hero__k{font-size:13px!important;line
 .fx-js .fx-rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--rd,0s)}
 .fx-js .fx-rv.is-in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.fx-js .fx-rv{opacity:1;transform:none;transition:none}.fxp .fx-mag,.fxp .fx-tilt{transform:none!important}}
+/* SEO 09/12/2026 : textes longs des pages propriétaires, zones cliquables, résultats */
+a.ow-zone{display:block;text-decoration:none}
+.zn-intro ul{margin:0 0 20px;padding-left:22px}
+.zn-intro li{font-size:17px;line-height:1.7;color:var(--texte,#4a3f45);margin:0 0 8px}
+.zn-intro h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:26px;color:var(--aubergine);margin:28px 0 10px}
+.zn-intro a{color:var(--cuivre,#8B5A46)}
+.ow-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:8px 0 0}
+.ow-res div{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:22px 24px}
+.ow-res strong{display:block;font-family:'Cormorant Garamond',serif;font-size:34px;line-height:1.1;color:var(--aubergine);margin-bottom:6px}
+.ow-res span{font-size:15px;line-height:1.55;color:#6b5f66}
+.ow-src{font-size:13.5px;color:#7a6d74;margin:16px 0 0}
