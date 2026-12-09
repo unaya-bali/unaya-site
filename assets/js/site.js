@@ -207,7 +207,7 @@ cards.forEach(function(c){var ok=z==='all'||c.getAttribute('data-zone')===z;c.hi
   });
 })();
 
-/* Effets (09/12/2026, essai sur l'accueil) : seulement sur les pages <body class="fxp"> (FX_PAGES dans build.py).
+/* Effets (09/12/2026, validés par Seb) : sur les pages <body class="fxp"> (toutes sauf FX_SKIP dans build.py).
    1) bouton magnétique (bouton principal du haut), 2) cartes qui s'inclinent sous la souris, 3) apparition au défilement.
    Rien sur écran tactile pour 1 et 2 ; rien du tout si l'utilisateur a demandé « réduire les animations ». */
 (function () {
@@ -233,7 +233,7 @@ cards.forEach(function(c){var ok=z==='all'||c.getAttribute('data-zone')===z;c.hi
 
   // 2) Cartes inclinables
   if (fine) {
-    var cards = document.querySelectorAll('.vl-card, .u-card, .ar-lv2__c, .pl-card, .u-quote, .hm-step');
+    var cards = document.querySelectorAll('.vl-card:not(.vr-row), .u-card, .ar-lv2__c, .pl-card, .pr-card, .u-quote, .hm-step, .on-card, .gs-card, .gd-card');
     Array.prototype.forEach.call(cards, function (c) {
       c.classList.add('fx-tilt');
       var g = document.createElement('span'); g.className = 'fx-glare'; g.setAttribute('aria-hidden', 'true'); c.appendChild(g);
@@ -253,8 +253,8 @@ cards.forEach(function(c){var ok=z==='all'||c.getAttribute('data-zone')===z;c.hi
 
   // 3) Apparition au défilement (titres de section, cartes, chiffres clés), en cascade dans un même groupe
   if (!('IntersectionObserver' in window)) return;
-  var sel = '.hm-sec .u-head, .hm-keys .iv-key, .vl-card, .u-card, .ar-lv2__c, .pl-card, .u-quote, .hm-step, .cx-card, .hm-bld, .u-faq, .u-cta__in, .hm-ges__g > *';
-  var els = Array.prototype.filter.call(document.querySelectorAll(sel), function (el) { return !el.closest('.hm-hero'); });
+  var sel = '.u-sec .u-head, .iv-key, .gd-key, .vl-card, .u-card, .ar-lv2__c, .pl-card, .pr-card, .u-quote, .hm-step, .on-card, .gs-card, .gd-card, .cx-card, .hm-bld, .u-faq, .u-cta__in, .hm-ges__g > *';
+  var els = Array.prototype.filter.call(document.querySelectorAll(sel), function (el) { return !el.closest('.hm-hero, form, .bk-box, header, footer'); });
   if (!els.length) return;
   document.documentElement.classList.add('fx-js');
   var groups = new Map();

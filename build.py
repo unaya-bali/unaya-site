@@ -97,7 +97,7 @@ DESC = {
 
 # Version des fichiers CSS/JS (change à chaque modification → le navigateur recharge la nouvelle version)
 INDEXNOW_KEY = 'af1d1088d769f3c8db2e2ce5758b1914'
-FX_PAGES = {'Main'}  # pages avec effets (bouton magnétique, cartes inclinables, apparition au défilement) — essai 09/12/2026
+FX_SKIP = set()  # effets (bouton magnétique, cartes inclinables, apparition au défilement) sur toutes les pages sauf celles-ci — validé par Seb le 09/12/2026
 ASSET_V = hashlib.md5(b''.join(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f), 'rb').read() for f in ('assets/css/site.css', 'assets/js/site.js'))).hexdigest()[:8]
 
 def url(name, lang):
@@ -605,7 +605,7 @@ def _layout(lang, page, title, desc, body):
 <link rel="stylesheet" href="/assets/css/site.css?v={ASSET_V}">
 {jsonld(lang, page, title, body)}
 </head>
-<body{' class="fxp"' if page in FX_PAGES else ''}>
+<body{' class="fxp"' if page not in FX_SKIP else ''}>
 {header(lang, page)}
 <main id="contenu">
 {with_subnav(body, lang, page)}
