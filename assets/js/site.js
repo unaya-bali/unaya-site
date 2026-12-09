@@ -206,3 +206,68 @@ cards.forEach(function(c){var ok=z==='all'||c.getAttribute('data-zone')===z;c.hi
     if (b) b.addEventListener('click', function () { v.muted = !v.muted; if (!v.muted) { var p = v.play(); if (p) p.catch(function () {}); } b.textContent = v.muted ? b.getAttribute('data-on') : b.getAttribute('data-off'); });
   });
 })();
+
+/* Effets (09/12/2026, essai sur l'accueil) : seulement sur les pages <body class="fxp"> (FX_PAGES dans build.py).
+   1) bouton magnétique (bouton principal du haut), 2) cartes qui s'inclinent sous la souris, 3) apparition au défilement.
+   Rien sur écran tactile pour 1 et 2 ; rien du tout si l'utilisateur a demandé « réduire les animations ». */
+(function () {
+  var b = document.body;
+  if (!b || !b.classList.contains('fxp')) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // 1) Bouton magnétique
+  var mag = document.querySelector('.hm-hero .u-btns .u-btn');
+  if (mag && fine) {
+    mag.classList.add('fx-mag');
+    mag.innerHTML = '<span class="fx-mag__t">' + mag.innerHTML + '</span>';
+    var t = mag.firstChild, R = 90;
+    window.addEventListener('mousemove', function (e) {
+      var r = mag.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      var dx = e.clientX - cx, dy = e.clientY - cy, near = Math.abs(dx) < r.width / 2 + R && Math.abs(dy) < r.height / 2 + R;
+      if (near) { mag.classList.add('is-on'); mag.style.transform = 'translate(' + dx * 0.3 + 'px,' + dy * 0.35 + 'px)'; t.style.transform = 'translate(' + dx * 0.12 + 'px,' + dy * 0.12 + 'px)'; }
+      else if (mag.classList.contains('is-on')) { mag.classList.remove('is-on'); mag.style.transform = ''; t.style.transform = ''; }
+    }, { passive: true });
+  }
+
+  // 2) Cartes inclinables
+  if (fine) {
+    var cards = document.querySelectorAll('.vl-card, .u-card, .ar-lv2__c, .pl-card, .u-quote, .hm-step');
+    Array.prototype.forEach.call(cards, function (c) {
+      c.classList.add('fx-tilt');
+      var g = document.createElement('span'); g.className = 'fx-glare'; g.setAttribute('aria-hidden', 'true'); c.appendChild(g);
+      var raf = 0;
+      c.addEventListener('mousemove', function (e) {
+        var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(function () {
+          c.classList.add('is-on');
+          c.style.transform = 'perspective(900px) rotateX(' + ((0.5 - y) * 8).toFixed(2) + 'deg) rotateY(' + ((x - 0.5) * 10).toFixed(2) + 'deg) translateY(-4px)';
+          c.style.setProperty('--gx', (x * 100).toFixed(1) + '%'); c.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+        });
+      });
+      c.addEventListener('mouseleave', function () { cancelAnimationFrame(raf); c.classList.remove('is-on'); c.style.transform = ''; });
+    });
+  }
+
+  // 3) Apparition au défilement (titres de section, cartes, chiffres clés), en cascade dans un même groupe
+  if (!('IntersectionObserver' in window)) return;
+  var sel = '.hm-sec .u-head, .hm-keys .iv-key, .vl-card, .u-card, .ar-lv2__c, .pl-card, .u-quote, .hm-step, .cx-card, .hm-bld, .u-faq, .u-cta__in, .hm-ges__g > *';
+  var els = Array.prototype.filter.call(document.querySelectorAll(sel), function (el) { return !el.closest('.hm-hero'); });
+  if (!els.length) return;
+  document.documentElement.classList.add('fx-js');
+  var groups = new Map();
+  els.forEach(function (el) {
+    el.classList.add('fx-rv');
+    var p = el.parentElement, n = groups.get(p) || 0; groups.set(p, n + 1);
+    el.style.setProperty('--rd', Math.min(n, 5) * 0.09 + 's');
+  });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function (el) {
+    var r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight * 0.9) el.classList.add('is-in'); else io.observe(el);
+  });
+})();

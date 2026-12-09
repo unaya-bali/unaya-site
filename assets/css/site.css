@@ -1444,3 +1444,15 @@ a.zn-card h3::after{content:" →";color:var(--cuivre)}
 /* le petit titre SEO au-dessus du slogan reste petit sur mobile (contre « main h1{font-size:44px!important} ») */
 main .hm-hero h1.hm-hero__k,.hm-hero h1.hm-hero__k{font-size:13px!important;line-height:1.4!important}
 @media (max-width:640px){main .hm-hero h1.hm-hero__k{font-size:12px!important;letter-spacing:.16em}}
+/* ===== Effets (09/12/2026, essai accueil) : body.fxp — bouton magnétique, cartes inclinables, apparition au défilement ===== */
+.fxp .fx-mag{transition:transform .35s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.fxp .fx-mag.is-on{transition:transform .12s ease-out}
+.fxp .fx-mag>.fx-mag__t{display:inline-block;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.fxp .fx-tilt{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;transform-style:preserve-3d;will-change:transform}
+.fxp .fx-tilt.is-on{transition:transform .1s ease-out,box-shadow .3s;box-shadow:0 18px 40px -18px rgba(63,42,58,.35)}
+.fxp .fx-tilt{position:relative}
+.fxp .fx-tilt>.fx-glare{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.28),transparent 55%);z-index:2}
+.fxp .fx-tilt.is-on>.fx-glare{opacity:1}
+.fx-js .fx-rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--rd,0s)}
+.fx-js .fx-rv.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.fx-js .fx-rv{opacity:1;transform:none;transition:none}.fxp .fx-mag,.fxp .fx-tilt{transform:none!important}}
