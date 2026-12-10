@@ -383,7 +383,7 @@ def stats_band(lang):
     fr = lang == 'fr'
     items = [(STATS['guests'], f"voyageurs accueillis depuis {STATS['since'][0]}" if fr else f"guests welcomed since {STATS['since'][1]}"),
              (STATS['countries'], 'nationalités' if fr else 'nationalities'),
-             ((STATS['booking'] if fr else STATS['booking'].replace(',', '.')) + '/10', 'sur Booking.com' if fr else 'on Booking.com')]
+             ((STATS['booking'] if fr else STATS['booking'].replace(',', '.')) + '/10', 'SUMA Bali sur Booking.com' if fr else 'SUMA Bali on Booking.com')]
     li = ''.join(f'<div class="st-i"><strong>{n}</strong><span>{t}</span></div>' for n, t in items)
     return f'<section class="st-band" aria-label="{"Unaya en chiffres" if fr else "Unaya in numbers"}"><div class="st-in">{li}</div></section>\n'
 
