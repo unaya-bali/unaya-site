@@ -107,8 +107,8 @@ VIL = {'VillaSuma': ('suma-piscine-2.jpg', 'SUMA Bali', {'fr': 'Balangan · 5 ch
        'VillaRumahJambu': ('rumah-jambu-jardin.jpg', 'Rumah Jambu', {'fr': 'Balangan · maison balinaise avec jardin', 'en': 'Balangan · Balinese house with garden'}),
        'VillaYuga': ('yuga-piscine.jpg', 'YUGA Bali', {'fr': 'Nyanyi · 4 chambres · rizières', 'en': 'Nyanyi · 4 bedrooms · rice fields'})}
 SALE = {'VillaYugaVente': ('yuga-piscine.jpg', {'fr': 'YUGA Bali', 'en': 'YUGA Bali'}, {'fr': 'Nyanyi · 4 suites · IDR 5,9 milliards (≈ 325 000 USD)', 'en': 'Nyanyi · 4 suites · IDR 5.9 billion (≈ USD 325,000)'}),
-        'ArawaVillaB': ('arawa-facade.jpg', {'fr': 'Arawa · Villa B', 'en': 'Arawa · Villa B'}, {'fr': 'Balangan · 2 chambres · dès 170 000 USD', 'en': 'Balangan · 2 bedrooms · from USD 170,000'}),
-        'ArawaVillaD': ('arawa-piscine.jpg', {'fr': 'Arawa · Villa D', 'en': 'Arawa · Villa D'}, {'fr': 'Balangan · 2 chambres · dès 195 000 USD', 'en': 'Balangan · 2 bedrooms · from USD 195,000'}),
+        'ArawaVillaB': ('arawa-facade.jpg', {'fr': 'Arawa · Villa B', 'en': 'Arawa · Villa B'}, {'fr': 'Balangan · 2 chambres · dès 3,1 milliards IDR (≈ 170 000 USD)', 'en': 'Balangan · 2 bedrooms · from IDR 3.1 billion (≈ USD 170,000)'}),
+        'ArawaVillaD': ('arawa-piscine.jpg', {'fr': 'Arawa · Villa D', 'en': 'Arawa · Villa D'}, {'fr': 'Balangan · 2 chambres · dès 3,6 milliards IDR (≈ 195 000 USD)', 'en': 'Balangan · 2 bedrooms · from IDR 3.6 billion (≈ USD 195,000)'}),
         'TerrainMelasti795': ('terrain-melasti795-parcelle.jpg', {'fr': 'Terrain de 795 m²', 'en': '795 m² plot'}, {'fr': 'Melasti · zone rose · bail ou pleine propriété', 'en': 'Melasti · pink zone · leasehold or freehold'}),
         'TerrainMelasti': ('terrain-melasti-plage.jpg', {'fr': 'Terrain de 500 m²', 'en': '500 m² plot'}, {'fr': 'Melasti · zone rose · bail ou pleine propriété', 'en': 'Melasti · pink zone · leasehold or freehold'})}
 L = {'fr': dict(doors_h='Que cherchez-vous ici ?', own=('Propriétaire', 'Faire gérer ma villa', 'Location, voyageurs, entretien et comptabilité. Estimation gratuite.', 'Confier ma villa', 'ConfierMaVilla'),
