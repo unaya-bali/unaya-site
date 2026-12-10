@@ -19,7 +19,7 @@ WHATSAPP = {'VillaSuma': '6285190211324', 'VillaYuga': '6281330617077', 'VillaRu
 TURNSTILE_SITEKEY = '0x4AAAAAAFl92qPSywb2bEJt'
 SOCIAL = {'instagram': 'https://www.instagram.com/unayabali/', 'linktree': 'https://linktr.ee/Unaya_Management', 'facebook': 'https://www.facebook.com/61596220109877/', 'expat': 'https://www.expat.com/en/business/144786_unaya-bali-grup.html'}
 OWNER_PAGES = ['Proprietaires', 'ProprietairesServices', 'ProprietairesTarifs', 'ConfierMaVilla']
-INVEST_PAGES = ['Investir', 'Terrains', 'TerrainMelasti', 'TerrainMelasti795', 'VillasAVendre', 'ArawaVillas', 'ArawaVillaB', 'ArawaVillaD', 'VillaYugaVente', 'SenaraOasisVente']
+INVEST_PAGES = ['Investir', 'Terrains', 'TerrainMelasti', 'TerrainMelasti795', 'VillasAVendre', 'ArawaVillas', 'ArawaVillaB', 'ArawaVillaD', 'VillaYugaVente', 'HeartOfBinginVente']
 INVEST_SUB = {'fr': [('Investir', 'Le guide pour investir'), ('VillasAVendre', 'Villas à vendre'), ('Terrains', 'Terrains disponibles')], 'en': [('Investir', 'Investment guide'), ('VillasAVendre', 'Villas for sale'), ('Terrains', 'Available land')]}
 BEDS24 = {'VillaSuma': '359817', 'VillaYuga': '359816', 'VillaRumahJambu': '359818'}  # propriétés Unaya
 
@@ -47,8 +47,8 @@ DESC = {
 ('en','Terrains'):"Land in Bali selected and checked by Unaya Build: land title, zoning, access. Leasehold or PT PMA, construction and renting out.",
 ('fr','VillasAVendre'):"Villas à vendre à Bali choisies par Unaya : villas avec piscine à Uluwatu, en bail (leasehold), à habiter ou à louer, gestion locative possible.",
 ('en','VillasAVendre'):"Villas for sale in Bali chosen by Unaya: pool villas in Uluwatu, leasehold, to live in or rent out, with rental management available.",
-('fr','SenaraOasisVente'):"Senara Oasis à Bingin, Uluwatu : villa de 3 chambres avec piscine privée sur 500 m² de terrain, 250 m² bâtis, vendue meublée, bail jusqu'en 2041 + 10 ans, IDR 4,5 milliards (≈ 245 000 USD).",
-('en','SenaraOasisVente'):"Senara Oasis in Bingin, Uluwatu: 3-bedroom villa with private pool on 500 m² of land, 250 m² built, sold furnished, lease to 2041 + 10 years, IDR 4.5 billion (≈ USD 245,000).",
+('fr','HeartOfBinginVente'):"Heart of Bingin Villa, au cœur de Bingin (Uluwatu) : 3 chambres, 4 salles de bain, 250 m² bâtis sur 500 m² de terrain, piscine 11 × 5 m, puits foré privé, vendue meublée. 245 000 USD, bail de 15 ans + 10 ans.",
+('en','HeartOfBinginVente'):"Heart of Bingin Villa, in the centre of Bingin (Uluwatu): 3 bedrooms, 4 bathrooms, 250 m² built on 500 m² of land, 11 × 5 m pool, private bore well, sold furnished. USD 245,000, leasehold 15 years + 10.",
 ('fr','ArawaVillas'):"Arawa Villas à Balangan, Uluwatu : 2 villas de 2 chambres avec piscine privée, livrées meublées fin décembre 2026, dès 170 000 USD en bail.",
 ('en','ArawaVillas'):"Arawa Villas in Balangan, Uluwatu: two 2-bedroom villas with private pool, handed over furnished end of December 2026, from USD 170,000 leasehold.",
 ('fr','ArawaVillaB'):"Arawa Villas, villa B à Balangan : 2 chambres en suite, piscine privée, parcelle de 91,80 m², livrée meublée fin décembre 2026, dès 170 000 USD.",
@@ -107,7 +107,7 @@ def url(name, lang):
 def subnav(lang, page):
     t = T[lang]
     if page in INVEST_PAGES:
-        cur = {'TerrainMelasti': 'Terrains', 'TerrainMelasti795': 'Terrains', 'ArawaVillas': 'VillasAVendre', 'ArawaVillaB': 'VillasAVendre', 'ArawaVillaD': 'VillasAVendre', 'VillaYugaVente': 'VillasAVendre', 'SenaraOasisVente': 'VillasAVendre'}.get(page, page)
+        cur = {'TerrainMelasti': 'Terrains', 'TerrainMelasti795': 'Terrains', 'ArawaVillas': 'VillasAVendre', 'ArawaVillaB': 'VillasAVendre', 'ArawaVillaD': 'VillasAVendre', 'VillaYugaVente': 'VillasAVendre', 'HeartOfBinginVente': 'VillasAVendre'}.get(page, page)
         return f'<nav class="subnav" aria-label="{"Investir à Bali" if lang == "fr" else "Invest in Bali"}">' + ''.join(
             f'<a href="{url(n, lang)}"{" aria-current=\"page\"" if n == cur else ""}>{lbl}</a>' for n, lbl in INVEST_SUB[lang]) + '</nav>'
     if page not in OWNER_PAGES: return ''
@@ -269,8 +269,8 @@ def wa_text(lang, page):
         return (f"Bonjour Unaya, je suis intéressé(e) par la villa {v} des Arawa Villas à Balangan." if fr else f"Hello Unaya, I'm interested in villa {v} at Arawa Villas in Balangan.")
     if page == 'VillaYugaVente':
         return ("Bonjour Unaya, je suis intéressé(e) par YUGA Bali à vendre à Nyanyi." if fr else "Hello Unaya, I'm interested in YUGA Bali for sale in Nyanyi.")
-    if page == 'SenaraOasisVente':
-        return ("Bonjour Unaya, je suis intéressé(e) par Senara Oasis à vendre à Bingin." if fr else "Hello Unaya, I'm interested in Senara Oasis for sale in Bingin.")
+    if page == 'HeartOfBinginVente':
+        return ("Bonjour Unaya, je suis intéressé(e) par la Heart of Bingin Villa à vendre." if fr else "Hello Unaya, I'm interested in the Heart of Bingin Villa for sale.")
     if page in ('VillasAVendre', 'ArawaVillas'):
         return ("Bonjour Unaya, je suis intéressé(e) par les Arawa Villas à Balangan." if fr else "Hello Unaya, I'm interested in Arawa Villas in Balangan.")
     if page == 'TerrainMelasti795':
@@ -467,8 +467,8 @@ IMG_ALT = {
  'arawa-piscine-2': ('Piscine privée d’une villa Arawa à vendre, Balangan', 'Private pool of an Arawa villa for sale, Balangan'),
  'arawa-salon': ('Salon d’une villa Arawa', 'Living room of an Arawa villa'),
  'terrain-melasti-plage': ('Plage de Melasti, Uluwatu, près des terrains à vendre', 'Melasti beach, Uluwatu, near the land for sale'),
- 'senara-piscine': ('Piscine de Senara Oasis, Bingin Uluwatu', 'Senara Oasis pool, Bingin Uluwatu'),
- 'senara-salon-2': ('Salon de Senara Oasis', 'Senara Oasis living room'),
+ 'heart-of-bingin-piscine': ('Piscine de la Heart of Bingin Villa, Bingin Uluwatu', 'Heart of Bingin Villa pool, Bingin Uluwatu'),
+ 'heart-of-bingin-salon-2': ('Salon de la Heart of Bingin Villa', 'Heart of Bingin Villa living room'),
  'zone-uluwatu-jimbaran': ('Uluwatu et Jimbaran', 'Uluwatu and Jimbaran'),
  'zone-tanah-lot-canggu': ('Tanah Lot et Canggu', 'Tanah Lot and Canggu'),
  'zone-seminyak-kerobokan': ('Seminyak et Kerobokan', 'Seminyak and Kerobokan'),
@@ -581,7 +581,7 @@ LODGING = {
  'VillaYuga': dict(name='YUGA Bali', loc='Nyanyi, Tanah Lot', img='yuga-g1.jpg', rooms=4, guests=8),
  'VillaRumahJambu': dict(name='Rumah Jambu', loc='Balangan, Uluwatu', img='rj-g1.jpg', rooms=2, guests=4),
 }
-PARENT = {'VillaYugaVente':'VillasAVendre','SenaraOasisVente':'VillasAVendre','VillaSuma':'Villas','VillaYuga':'Villas','VillaRumahJambu':'Villas','TerrainMelasti':'Terrains','TerrainMelasti795':'Terrains','ArawaVillas':'VillasAVendre','ArawaVillaB':'ArawaVillas','ArawaVillaD':'ArawaVillas',
+PARENT = {'VillaYugaVente':'VillasAVendre','HeartOfBinginVente':'VillasAVendre','VillaSuma':'Villas','VillaYuga':'Villas','VillaRumahJambu':'Villas','TerrainMelasti':'Terrains','TerrainMelasti795':'Terrains','ArawaVillas':'VillasAVendre','ArawaVillaB':'ArawaVillas','ArawaVillaD':'ArawaVillas',
           'ProprietairesServices':'Proprietaires','ProprietairesTarifs':'Proprietaires','ConfierMaVilla':'Proprietaires','SiteWeb':'Proprietaires','GuideLeasehold':'Guides','GuideRendement':'Guides','GuideGestion':'Guides','GuideOuLoger':'Guides'}
 
 def jsonld(lang, page, title, body):
@@ -609,7 +609,7 @@ def jsonld(lang, page, title, body):
     if page != 'Main':
         home = T[lang]['nav'] and ('Accueil' if lang == 'fr' else 'Home')
         items = [(home, SITE + url('Main', lang))]
-        if page in PARENT: items.append((dict(T[lang]['nav']).get(PARENT[page]) or PARENT[page], SITE + url(PARENT[page], lang)))
+        if page in PARENT: items.append((dict(T[lang]['nav']).get(PARENT[page]) or {'VillasAVendre': ('Villas à vendre', 'Villas for sale'), 'Terrains': ('Terrains', 'Land for sale'), 'Villas': ('Villas', 'Villas'), 'ArawaVillas': ('Arawa Villas', 'Arawa Villas')}.get(PARENT[page], (PARENT[page],) * 2)[lang == 'en'], SITE + url(PARENT[page], lang)))
         items.append((re.split(r' — | \| | ?: ', title)[0], canon))
         graph.append({'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(items)]})
     return '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False).replace('</', '<\\/') + '</script>'
