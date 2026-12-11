@@ -681,7 +681,9 @@ def build():
     today = __import__('datetime').date.today().isoformat()
     open(os.path.join(DIST, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + ''.join(f'<url><loc>{u}</loc><lastmod>{today}</lastmod><xhtml:link rel="alternate" hreflang="fr" href="{fr}"/><xhtml:link rel="alternate" hreflang="en" href="{en}"/><xhtml:link rel="alternate" hreflang="x-default" href="{en}"/></url>\n' for u, fr, en in urls) + '</urlset>\n')
     open(os.path.join(DIST, '_headers'), 'w').write(('/*\n  Strict-Transport-Security: max-age=31536000\n  X-Frame-Options: SAMEORIGIN\n  Content-Security-Policy: frame-ancestors \'self\'; base-uri \'self\'; object-src \'none\'\n  Permissions-Policy: geolocation=(), microphone=(), payment=(self)\n'
-        '/assets/*\n  Cache-Control: public, max-age=604800\n'))
+        '/assets/*\n  Cache-Control: public, max-age=604800\n'
+        '/api/svc/catalog.json\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: https://web-production-5f236.up.railway.app\n  Vary: Origin\n'))
+    import svc_catalog; svc_catalog.build(DIST)  # catalogue des services pour l'espace voyageur de l'ERP (11/12/2026)
     open(os.path.join(DIST, INDEXNOW_KEY + '.txt'), 'w').write(INDEXNOW_KEY)  # clé publique IndexNow (Bing, Yandex…)
     open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
     shutil.copy(os.path.join(SRC, '404.html'), os.path.join(DIST, '404.html')) if os.path.exists(os.path.join(SRC, '404.html')) else None

@@ -14,7 +14,7 @@ export async function onRequestGet({ request, env }) {
   if (!o) return shell('Lien invalide ou expiré', '<p>Ce lien de création de paiement n\'est pas valide (ou a plus de 60 jours). Créez le lien directement dans Xendit → Payment Links.</p>');
   return shell('Vérifier le montant', `
 <p style="margin:0 0 12px;padding:12px 16px;background:#F3E9E2;border-left:4px solid #D2A48C">Étape 2 sur 2 — vérifiez ou <strong>modifiez le montant</strong> et la description, puis confirmez. Rien n'est envoyé au client tant que vous n'avez pas confirmé.</p>
-<p style="margin:0 0 20px">Client : <strong>${esc(o.n)}</strong> · ${esc(o.e)}${o.w ? ' · WhatsApp ' + esc(o.w) : ''}</p>
+${o.src === 'guest_portal' ? `<p style="margin:0 0 8px">Demande depuis l'espace voyageur — réservation <strong>#${esc(o.r || '?')}</strong></p>` : ''}<p style="margin:0 0 20px">Client : <strong>${esc(o.n)}</strong> · ${esc(o.e)}${o.w ? ' · WhatsApp ' + esc(o.w) : ''}</p>
 <form method="POST" style="display:flex;flex-direction:column;gap:16px;background:#fff;border:1px solid #E6DCD4;padding:24px">
 <input type="hidden" name="d" value="${esc(u.searchParams.get('d'))}"><input type="hidden" name="sig" value="${esc(u.searchParams.get('sig'))}">
 <label style="${label}">Description (vue par le client)<textarea name="desc" rows="3" style="${field}">${esc(o.d)}</textarea></label>
