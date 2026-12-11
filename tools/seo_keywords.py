@@ -29,7 +29,7 @@ TITLES = {
  ('en','ArawaVillaB'): '2-Bed Villa for Sale Leasehold, Balangan Uluwatu: IDR 3.1B | Arawa',
  ('fr','ArawaVillaD'): 'Villa 2 chambres à vendre à Balangan, Uluwatu : 3,6 Mds IDR | Arawa D',
  ('en','ArawaVillaD'): '2-Bed Villa for Sale Leasehold, Balangan Uluwatu: IDR 3.6B | Arawa',
- ('fr','Terrains'): 'Terrain à vendre à Bali, Uluwatu : bail ou pleine propriété | Unaya',
+ ('fr','Terrains'): 'Terrain à vendre à Bali : acheter à Uluwatu | Unaya',
  ('en','Terrains'): 'Land for Sale & Lease in Bali, Uluwatu Pink Zone | Unaya Bali',
  ('fr','TerrainMelasti795'): 'Terrain 795 m² à vendre à Uluwatu (Melasti), zone rose | Unaya',
  ('en','TerrainMelasti795'): '795 m² Land for Sale in Uluwatu (Melasti), Pink Zone | Unaya Bali',

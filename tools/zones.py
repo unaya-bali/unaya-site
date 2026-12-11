@@ -10,7 +10,7 @@ def R(page, lang):
 
 Z = {
  'ZoneUluwatu': dict(img='zone-uluwatu-jimbaran.jpg', fr=dict(
-    title='Gestion et location de villa à Uluwatu et Jimbaran | Unaya Bali',
+    title='Gestion de villa à Uluwatu et Jimbaran | Unaya Bali',
     desc="Gestion de villa à Uluwatu et Jimbaran (Balangan, Bingin, Melasti), location de villas avec piscine et biens à vendre. Notre bureau est à Jimbaran.",
     h1='Gestion et location de villa à Uluwatu et Jimbaran', slogan='Le sud de Bali, c’est chez nous.',
     sub='Notre bureau est à Jimbaran et deux de nos villas sont à Balangan. On connaît les routes, les plages, les artisans et les saisons du coin.',
@@ -26,7 +26,7 @@ Z = {
          ('Peut-on louer une villa à la chambre à Uluwatu ?', 'Oui : SUMA Bali, à Balangan, se loue à la chambre ou en entier. Rumah Jambu se loue en entier.'),
          ('Peut-on acheter une villa à Uluwatu quand on est étranger ?', 'Oui, en leasehold (bail longue durée signé chez le notaire). Nos villas à vendre à Balangan sont dans ce cas. Notre guide pour investir explique ce qu’il faut vérifier.')]),
    en=dict(
-    title='Villa Management & Rentals in Uluwatu and Jimbaran | Unaya Bali',
+    title='Villa Management Uluwatu & Jimbaran | Unaya Bali',
     desc="Villa management in Uluwatu and Jimbaran (Balangan, Bingin, Melasti), private pool villa rentals and property for sale. Our office is in Jimbaran.",
     h1='Villa management & rentals in Uluwatu and Jimbaran', slogan='South Bali is home for us.',
     sub='Our office is in Jimbaran and two of our villas are in Balangan. We know the roads, the beaches, the tradespeople and the seasons here.',

@@ -602,7 +602,7 @@ def jsonld(lang, page, title, body):
         a = _AR.A[page]; t = a[lang]
         graph.append({'@type': 'Article', '@id': canon + '#article', 'headline': t['h1'], 'description': t['desc'], 'image': SITE + '/assets/images/' + a['img'],
                       'datePublished': _AR.ISO, 'dateModified': a.get('iso', _AR.ISO), 'inLanguage': lang, 'mainEntityOfPage': canon, 'author': {'@id': ORG_ID}, 'publisher': {'@id': ORG_ID}})
-    if page in ('FAQ', 'Investir', 'Proprietaires', 'ConfierMaVilla') or page.startswith('Zone'):
+    if page in ('FAQ', 'Investir', 'Proprietaires', 'ConfierMaVilla', 'Terrains') or page.startswith('Zone'):
         qa = re.findall(r'<details(?![^>]*f-more)[^>]*>\s*<summary[^>]*>(.*?)</summary>(.*?)</details>', body, re.S)
         clean = lambda x: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', html.unescape(x))).strip()
         if qa: graph.append({'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': clean(q), 'acceptedAnswer': {'@type': 'Answer', 'text': clean(a)}} for q, a in qa]})

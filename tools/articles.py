@@ -38,11 +38,11 @@ A['GuideLeasehold'] = dict(img='arawa-allee.jpg', min=7, fr=dict(
    "Le loyer d’un bail est soumis à un impôt final de 10 % côté propriétaire du terrain (PPh 4(2)), souvent retenu au moment du paiement : vérifiez dans le contrat qui le paie. Les droits de mutation (BPHTB, jusqu’à 5 %) et l’impôt de 2,5 % du vendeur concernent les transferts de propriété (pleine propriété, HGB), pas un simple bail.",
    "Ensuite, si la villa est louée aux voyageurs, la taxe sur les nuitées (PBJT) est de 10 % dans la régence de Badung."]),
   ('Et pour louer la villa aux voyageurs ?', [
-   "C’est le point qui a changé en 2026. Depuis mai, Bali n’accepte plus dans le système OSS les nouvelles demandes de PT PMA (sociétés à capitaux étrangers) pour l’hébergement touristique. Une PT PMA créée aujourd’hui ne peut donc plus obtenir de licence pour louer une villa à la nuit.",
+   "C’est le point qui a changé en 2026. Depuis mai, Bali n’accepte plus dans le système OSS les nouvelles demandes de PT PMA (sociétés à capitaux étrangers) pour l’hébergement touristique. Concrètement, depuis mai 2026, à Bali, les nouvelles PT PMA ne peuvent plus demander certains codes d’activité, dont des codes d’hébergement : vérifiez avec votre notaire quel code elle pourra obtenir.",
    "La solution la plus simple : confier la villa à une société de gestion déjà en règle, comme Unaya Villa Management, qui la loue pour vous et vous reverse les revenus chaque mois. Et à éviter absolument : acheter au nom d’un ami indonésien (prête-nom). Le bien lui appartient légalement, et ces montages sont interdits."]),
  ],
  key=('À retenir', ['Un leasehold, c’est un bail long (souvent 20-30 ans) signé chez le notaire.', 'La prolongation, le droit de sous-louer et le droit de céder doivent être écrits.', 'Vérifiez zonage, accès, permis et litiges : le notaire ne fait pas tout.', 'Pour louer à la nuit en 2026, passez par une société de gestion licenciée.']),
- links=['Investir', 'VillasAVendre', 'GuideRendement'],
+ links=['Investir', 'VillasAVendre', 'GuideRendement', 'Terrains'],
  src=[('Guide Unaya : investir à Bali (sources officielles citées)', '/fr/investir-a-bali/#sources'), ('NusaBali — 18 codes d’activité fermés aux nouvelles PT PMA (22/07/2026)', 'https://www.nusabali.com/berita/226314/gubernur-koster-batasi-akses-oss-bagi-pma-lindungi-ruang-usaha-umkm-bali')]),
  en=dict(
  title='Leasehold in Bali: How It Works and What to Check Before Signing | Unaya',
@@ -72,11 +72,11 @@ A['GuideLeasehold'] = dict(img='arawa-allee.jpg', min=7, fr=dict(
    "Lease payments carry a 10% final tax on the landowner’s side (PPh 4(2)), often withheld at payment: check in the contract who pays it. Transfer duty (BPHTB, up to 5%) and the seller’s 2.5% tax apply to ownership transfers (freehold, HGB), not to a simple lease.",
    "Then, if the villa is rented to guests, the tax on nightly stays (PBJT) is 10% in Badung regency."]),
   ('And renting the villa to guests?', [
-   "This is what changed in 2026. Since May, Bali no longer accepts new PT PMA (foreign-owned company) applications for tourist accommodation in the OSS system. A PT PMA set up today can no longer get a licence to rent out a villa by the night.",
+   "This is what changed in 2026. Since May, Bali no longer accepts new PT PMA (foreign-owned company) applications for tourist accommodation in the OSS system. In practice, since May 2026, new PT PMA companies in Bali can no longer apply for some activity codes, including accommodation codes: check with your notary which code yours can obtain.",
    "The simplest solution: hand the villa to a management company that is already licensed, such as Unaya Villa Management, which rents it out for you and pays you the income every month. And avoid at all costs buying in an Indonesian friend’s name (nominee): the property legally belongs to them, and these arrangements are banned."]),
  ],
  key=('Key points', ['A leasehold is a long lease (often 20–30 years) signed before a notary.', 'Extension, the right to sublet and the right to transfer must be in writing.', 'Check zoning, access, permits and disputes: the notary does not do it all.', 'To rent by the night in 2026, go through a licensed management company.']),
- links=['Investir', 'VillasAVendre', 'GuideRendement'],
+ links=['Investir', 'VillasAVendre', 'GuideRendement', 'Terrains'],
  src=[('Unaya guide: investing in Bali (official sources listed)', '/invest-in-bali/#sources'), ('NusaBali — 18 business codes closed to new PT PMA (22/07/2026)', 'https://www.nusabali.com/berita/226314/gubernur-koster-batasi-akses-oss-bagi-pma-lindungi-ruang-usaha-umkm-bali')]))
 
 # ---------------------------------------------------------------- 2. Rendement
@@ -319,7 +319,8 @@ def rel_card(p, lang):
              'ProprietairesServices': ('yuga-terrasse.jpg', {'fr': 'Nos services de gestion', 'en': 'Our management services'}),
              'Villas': ('suma-piscine-2.jpg', {'fr': 'Nos villas à louer', 'en': 'Our villas for rent'}),
              'ZoneUluwatu': ('zone-uluwatu-jimbaran.jpg', {'fr': 'Uluwatu et Jimbaran', 'en': 'Uluwatu & Jimbaran'}),
-             'ZoneTanahLot': ('zone-tanah-lot-canggu.jpg', {'fr': 'Tanah Lot et Canggu', 'en': 'Tanah Lot & Canggu'})}
+             'ZoneTanahLot': ('zone-tanah-lot-canggu.jpg', {'fr': 'Tanah Lot et Canggu', 'en': 'Tanah Lot & Canggu'}),
+             'Terrains': ('terrain-melasti-plage.jpg', {'fr': 'Nos terrains à vendre à Bali', 'en': 'Our land for sale in Bali'})}
     img, n = names[p]
     return f'<a class="gd-rel" href="{R(p, lang)}"><img src="/assets/images/{img}" alt="" loading="lazy"><span><small>Unaya</small><strong>{n[lang]}</strong></span></a>'
 
