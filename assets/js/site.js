@@ -1,3 +1,4 @@
+/* v 18/12/2026 b */
 // Unaya Management — scripts du site (sans dépendance)
 (function () {
   // Menu mobile
