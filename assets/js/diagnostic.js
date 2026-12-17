@@ -61,7 +61,31 @@
   var load = isDemo ? Promise.resolve(DEMO)
     : fetch(root.getAttribute('data-api') + encodeURIComponent(tok) + '.json', { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' })
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
-  load.then(render).catch(none);
+  load.then(function (d) { return render(fromErp(d)); }).catch(none);
+
+  // Format de l'ERP (/p/<jeton>.json, app/prospects.public_data) → format de la page. L'ancien format (démo) passe tel quel.
+  var SEASON = fr ? { low: 'basse saison', mid: 'moyenne saison', high: 'haute saison', very_high: 'très haute saison', christmas: 'Noël et Nouvel An' }
+    : { low: 'low season', mid: 'mid season', high: 'high season', very_high: 'peak season', christmas: 'Christmas and New Year' };
+  function fromErp(d) {
+    if (!d || typeof d.villa !== 'string') return d;
+    var m = d.market || {}, e = d.estimate || {}, t = e.today || {}, u = e.unaya || {};
+    var price = NaN, best = '';
+    (Array.isArray(d.prices) ? d.prices : []).forEach(function (x) {
+      if (x && x.season === m.season && num(x.price_idr) > 0 && String(x.read_on || '') >= best) { best = String(x.read_on || ''); price = num(x.price_idr); }
+    });
+    if (!(price > 0)) price = num(e.avg_today);
+    var asOf = String(d.updated_on || '').replace(/^(\d{4})-(\d{2})-(\d{2})$/, '$3/$2/$1');
+    return { demo: !!d.demo,
+      villa: { name: d.villa, area: d.sector, bedrooms: d.bedrooms, rating: d.rating, reviews: d.reviews, photo: d.photo_url },
+      market: { price: price, median: m.median_night_idr, season: SEASON[m.season] || m.season, count: m.listings_compared, as_of: asOf,
+        gap_pct: m.gap_pct, neighbours: [] },
+      estimate: { today: { nights: e.nights, price: e.avg_today }, unaya: { nights: e.nights, price: e.avg_unaya },
+        platform_fee: num(e.platform_fee_pct) / 100, pbjt: num(e.pbjt_pct) / 100, commission: num(e.commission_pct) / 100,
+        pbjt_included: e.pbjt_included !== false,
+        // montants exacts de l'ERP pour le premier affichage (avant de bouger les curseurs)
+        erp: { today: t, unaya: u, money_left: e.money_left } },
+      case: d.case };
+  }
 
   function render(d) {
     var v = d && d.villa || {}, m = d && d.market || {}, e = d && d.estimate || {};
@@ -71,7 +95,7 @@
     var fee = num(e.platform_fee); if (!(fee >= 0 && fee < 0.5)) fee = 0.15;
     var tax = num(e.pbjt); if (!(tax >= 0 && tax < 0.5)) tax = 0.10;
     var com = num(e.commission); if (!(com > 0 && com < 0.5)) com = 0.18;
-    var rN = NU / N0, rP = PU / P0;
+    var rN = NU / N0, rP = PU / P0, incl = e.pbjt_included !== false, erp = e.erp || null, touched = false;
     var name = String(v.name);
     document.title = (fr ? 'Diagnostic : ' : 'Check-up: ') + name + ' — Unaya Bali';
     $('demo').hidden = !d.demo;
@@ -99,7 +123,11 @@
         var tr = document.createElement('span'); tr.className = 'dg-bar__t'; var i = document.createElement('i'); i.style.width = Math.max(4, r.p / mx * 100) + '%'; tr.appendChild(i);
         li.appendChild(a); li.appendChild(b); li.appendChild(tr); $('bars').appendChild(li);
       });
-      if (mp > 0 && md > 0) { var g = Math.round((1 - mp / md) * 100); if (g !== 0) { $('gap').textContent = g > 0 ? T.below(g) : T.above(-g); $('gap').hidden = false; } }
+      var g = NaN;
+      if (m.gap_pct != null && isFinite(num(m.gap_pct))) g = -num(m.gap_pct); // même % que l'ERP (négatif = sous la médiane)
+      else if (mp > 0 && md > 0) g = Math.round((1 - mp / md) * 100);
+      var gs = function (x) { return String(Math.abs(x)).replace('.', fr ? ',' : '.'); };
+      if (isFinite(g) && g !== 0) { $('gap').textContent = g > 0 ? T.below(gs(g)) : T.above(gs(g)); $('gap').hidden = false; }
       $('mktnote').textContent = T.mnote(num(m.count) > 0 ? m.count : 0, m.as_of ? String(m.as_of) : '', m.season ? String(m.season) : '');
     }
 
@@ -108,8 +136,8 @@
     var pmin = Math.max(100000, Math.floor(Math.min(P0, PU) * 0.4 / 50000) * 50000), pmax = Math.ceil(Math.max(P0, PU) * 2 / 50000) * 50000;
     sp.min = pmin; sp.max = pmax; sp.value = P0; sn.value = Math.min(330, Math.max(30, N0));
     $('hyp').textContent = T.hyp(P(fee), P(tax), P(com), T.dn(Math.round((rN - 1) * 100)), T.dp(Math.round((rP - 1) * 100)));
-    function col(n, p, withCom) {
-      var G = n * p, F = G * fee, X = G * tax / (1 + tax), base = G - F - X, C = withCom ? base * com : 0;
+    function col(n, p, withCom, G0) {
+      var G = G0 > 0 ? G0 : n * p, F = G * fee, X = incl ? G * tax / (1 + tax) : G * tax, base = G - F - X, C = withCom ? base * com : 0;
       return { n: n, p: p, G: G, F: F, X: X, C: C, net: base - C };
     }
     function html(c, withCom) {
@@ -119,14 +147,24 @@
         r(T.com + ' ' + P(com), withCom ? '− ' + mio(c.C) : '—') + r(T.you, mio(c.net), 'dg-row--tot');
     }
     function update() {
-      var n = Number(sn.value), p = Number(sp.value);
-      var a = col(n, p, false), b = col(Math.min(330, Math.round(n * rN)), Math.round(p * rP / 10000) * 10000, true);
+      var n = touched ? Number(sn.value) : N0, p = touched ? Number(sp.value) : P0, a, b;
+      if (!touched && erp && num(erp.today && erp.today.gross) > 0 && num(erp.unaya && erp.unaya.gross) > 0) {
+        // premier affichage = les montants de l'ERP (mêmes revenus bruts, même calcul)
+        a = col(N0, P0, false, num(erp.today.gross)); b = col(NU, PU, true, num(erp.unaya.gross));
+        if (num(erp.today.owner) >= 0) a.net = num(erp.today.owner);
+        if (num(erp.unaya.owner) >= 0) b.net = num(erp.unaya.owner);
+      } else if (!touched) {
+        a = col(N0, P0, false); b = col(NU, PU, true);
+      } else {
+        a = col(n, p, false); b = col(Math.min(330, Math.round(n * rN)), Math.round(p * rP / 10000) * 10000, true);
+      }
       $('nout').textContent = grp(n) + ' ' + T.nights; $('pout').textContent = idr(p);
       $('today').innerHTML = html(a, false); $('unaya').innerHTML = html(b, true);
-      var gain = b.net - a.net;
+      var gain = (!touched && erp && num(erp.money_left) >= 0) ? num(erp.money_left) : b.net - a.net;
       $('gain').textContent = gain > 0 ? '+ ' + mio(gain) : T.gainNeg;
     }
-    sn.addEventListener('input', update); sp.addEventListener('input', update);
+    var go = function () { touched = true; update(); };
+    sn.addEventListener('input', go); sp.addEventListener('input', go);
     update();
 
     // Cas réel d'une villa UNAYA (seulement si l'ERP le fournit)
