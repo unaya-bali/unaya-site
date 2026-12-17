@@ -63,7 +63,7 @@ DESCS = {
  ('en','Investir'): "Buying property in Bali as a foreigner: leasehold, PT PMA, zoning, taxes, yields and steps. The 2026 guide, with properties for sale.",
  ('fr','VillasAVendre'): "Villas à vendre à Bali en leasehold, visitées et vérifiées par Unaya : villas avec piscine à Balangan, Uluwatu, dès 3,1 milliards IDR (≈ 170 000 USD). Gestion locative possible.",
  ('en','VillasAVendre'): "Villas for sale in Bali (leasehold), visited and checked by Unaya: pool villas in Balangan, Uluwatu, from IDR 3.1 billion (≈ USD 170,000). Rental management available.",
- ('fr','Terrains'): "Terrains à vendre à Bali, à Uluwatu (Melasti) en zone rose touristique : bail ou pleine propriété, 500 et 795 m², titres vérifiés par Unaya Build.",
+ ('fr','Terrains'): "Terrains à vendre à Bali, Uluwatu (Melasti), zone rose : 500 et 795 m², prix en bail 30 ans ou en pleine propriété, prix à l’are, titres vérifiés.",
  ('en','Terrains'): "Land for sale in Bali, in Uluwatu (Melasti), tourism pink zone: leasehold or freehold, 500 and 795 m², titles checked by Unaya Build.",
 }
 H1 = {

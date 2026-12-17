@@ -508,6 +508,7 @@ a{color:var(--aubergine)}a:hover{color:var(--cuivre-texte)}
 .ld-card__p span{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--cuivre-texte)}
 .ld-card__p strong{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:500;color:var(--aubergine)}
 .ld-card__p em{font-style:normal;font-size:14px;color:var(--prune)}
+.ld-card__p em+span{margin-top:12px}.ld-card__p em+em{margin-top:8px} /* terrains : 2 prix + prix à l’are (17/12/2026) */
 .ld-soon{border:1px dashed var(--cuivre);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;padding:32px}
 .ld-soon .u-ic{color:var(--cuivre)}.ld-soon h3{margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:30px;color:var(--aubergine)}.ld-soon p{margin:0}
 @media (max-width:1000px){.ld-main,.ld-zone{grid-template-columns:1fr}.ld-price{position:static}.ld-around,.ld-facts__in{grid-template-columns:1fr 1fr}.ld-fact:nth-child(3){border-left:0}.ld-grid{grid-template-columns:1fr 1fr}}

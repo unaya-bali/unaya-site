@@ -81,9 +81,9 @@ A['GuideLeasehold'] = dict(img='arawa-allee.jpg', min=7, fr=dict(
 
 # ---------------------------------------------------------------- 2. Rendement
 A['GuideRendement'] = dict(img='suma-piscine.jpg', min=6, fr=dict(
- title='Combien rapporte une villa à Bali ? Le calcul honnête | Unaya',
- desc="Combien rapporte vraiment une villa à Bali : revenu brut, commissions, taxe de 10 %, gestion, charges, rendement net. Un exemple chiffré et les pièges à éviter.",
- kick='Investir à Bali', h1='Combien rapporte une villa à Bali ? Le calcul honnête',
+ title='Rentabilité d’une villa à Bali : ce qu’elle rapporte | Unaya',
+ desc="Rentabilité d’une villa à Bali : revenu brut, commissions, taxe de 10 %, gestion, charges, rendement net. Un exemple chiffré et les pièges à éviter.",
+ kick='Investir à Bali', h1='Rentabilité d’une villa à Bali : combien elle rapporte vraiment',
  lead="On lit souvent « 15 à 20 % de rendement par an ». La réalité est plus modeste, mais reste intéressante quand la villa est bien placée et bien gérée. Voici le calcul complet, avec un exemple réel de prix, sans rien oublier.",
  body=[
   ('Le revenu brut : nuits louées × prix moyen', [
@@ -205,6 +205,13 @@ A['GuideGestion'] = dict(img='suma-chambre-1.jpg', min=9, iso='2026-12-09', date
    "Most companies offer two levels. With <strong>full management</strong> they handle everything, from the listing to paying out your income: the plan to choose if you live far from Bali.",
    "With <strong>marketing only</strong> (or “online management”) they run the listings, pricing and guest messages, and you keep the villa in hand on site: cleaning, staff, upkeep. It costs less, but you need someone reliable on the ground.",
    "Unaya offers both: <a href='/owners/services/'>our services page</a> shows what each plan includes."]),
+  ('Management company, rental agency or booking platform?', [
+   "These names are often mixed up, but they do not do the same job:",
+   "<strong>A management company</strong> runs the whole villa for the owner: listings and prices, guests, staff, upkeep, tax and the monthly statement.",
+   "<strong>A rental agency</strong> (or booking agency) sells nights, often on its own website or to travel agents, and takes a commission per booking. It usually does not run the villa day to day.",
+   "<strong>A booking platform</strong> (Airbnb, Booking.com) is a marketplace that takes a commission on each booking. It does not run the villa.",
+   "<strong>A destination management company</strong> (DMC) organises trips for groups and travel agencies. It may book a villa, but it does not manage it.",
+   "AFTER:Before signing, ask who does what on site (staff, maintenance, tax), not only who sells the nights."]),
   ('How much does it cost?', [
    "Most companies charge a commission on rental income. For full management in Bali you often see around 20%; some lighter online offers are around 15%.",
    "At Unaya: <strong>full management from 18%</strong>, or <strong>marketing only at 11%</strong> if you run the villa on site. No fixed fees, no set-up fee. Photo and video shoots are charged separately."]),
@@ -329,9 +336,11 @@ def page(key, lang):
     toc = ''.join(f'<li><a href="#s{i}">{h}</a></li>' for i, (h, _) in enumerate(t['body'], 1))
     secs = ''
     for i, (h, ps) in enumerate(t['body'], 1):
+        # Texte d'abord, puis la liste (lignes qui commencent par <strong>) ; une phrase marquée « AFTER: » va après la liste (17/12/2026).
         lst = [p for p in ps if p.startswith('<strong>')]
-        txt = [p for p in ps if not p.startswith('<strong>')]
-        secs += f'<h2 id="s{i}">{h}</h2>' + ''.join(f'<p>{p}</p>' for p in txt) + (('<ul class="gd-list">' + ''.join(f'<li>{p}</li>' for p in lst) + '</ul>') if lst else '')
+        txt = [p for p in ps if not p.startswith('<strong>') and not p.startswith('AFTER:')]
+        aft = [p[6:] for p in ps if p.startswith('AFTER:')]
+        secs += f'<h2 id="s{i}">{h}</h2>' + ''.join(f'<p>{p}</p>' for p in txt) + (('<ul class="gd-list">' + ''.join(f'<li>{p}</li>' for p in lst) + '</ul>') if lst else '') + ''.join(f'<p>{p}</p>' for p in aft)
     kh, kl = t['key']
     s = f'<!-- title: {t["title"]} -->\n<div class="hm">\n'
     s += (f'<section class="hm-hero hm-hero--sm gd-hero"><img src="/assets/images/{a["img"]}" alt="" fetchpriority="high"><div class="hm-hero__in"><p class="hm-hero__k"><a href="{R("Guides", lang)}">{l["idx_k"]}</a> · {t["kick"]}</p>'
