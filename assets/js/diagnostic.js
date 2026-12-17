@@ -310,14 +310,14 @@
       txt(s, W, y + 19, r[4], { size: 13, anchor: 'end', weight: i === rows.length - 1 ? 500 : 400, fill: i === rows.length - 1 ? C.cui : C.ink }); });
     box.innerHTML = ''; box.appendChild(s);
   }
-  // carte du secteur (tuiles CARTO / OpenStreetMap), cercle flou d'environ 1 km, jamais de point exact
+  // carte du secteur (tuiles OpenStreetMap), cercle flou d'environ 1 km, jamais de point exact
   function map(box, lat, lng, label) {
     var W = box.clientWidth || 340, H = box.clientHeight || 300, z = 14, n = Math.pow(2, z);
     var wx = (lng + 180) / 360 * 256 * n, sl = Math.sin(lat * Math.PI / 180), wy = (0.5 - Math.log((1 + sl) / (1 - sl)) / (4 * Math.PI)) * 256 * n;
     var ox = wx - W / 2, oy = wy - H / 2, html = '';
     for (var tx = Math.floor(ox / 256); tx <= Math.floor((ox + W) / 256); tx++) for (var ty = Math.floor(oy / 256); ty <= Math.floor((oy + H) / 256); ty++) {
-      var sub = 'abcd'.charAt(Math.abs(tx + ty) % 4);
-      html += '<img alt="" loading="lazy" referrerpolicy="no-referrer" src="https://' + sub + '.basemaps.cartocdn.com/light_all/' + z + '/' + tx + '/' + ty + '@2x.png" style="left:' + Math.round(tx * 256 - ox) + 'px;top:' + Math.round(ty * 256 - oy) + 'px">';
+      // tuiles OpenStreetMap : leur règle d'usage demande l'origine du site (pas l'adresse complète, qui contient le jeton)
+      html += '<img alt="" loading="lazy" referrerpolicy="origin" src="https://tile.openstreetmap.org/' + z + '/' + tx + '/' + ty + '.png" style="left:' + Math.round(tx * 256 - ox) + 'px;top:' + Math.round(ty * 256 - oy) + 'px">';
     }
     var r = 1000 / (156543.03 * Math.cos(lat * Math.PI / 180) / n);
     html += '<span class="dg-map__zone" style="width:' + Math.round(r * 2) + 'px;height:' + Math.round(r * 2) + 'px"></span>';
