@@ -1,529 +1,550 @@
-/* Page « diagnostic » personnelle (17/12/2026, v2 « complète et professionnelle » le même jour).
-   Lit le jeton dans l'adresse (?t=…), charge les données publiques de l'annonce depuis l'ERP
-   (GET <data-api><jeton>.json) et remplit la page. Rien n'est envoyé ailleurs.
-   Chaque section ne s'affiche QUE si ses données existent : jamais de chiffre inventé.
-   Graphiques : SVG dessinés ici (pas de bibliothèque), redessinés si la largeur change.
-   Blocs lus (format ERP, consigne POUR_ERP du 17/12/2026 15 h 25) — noms tolérants (plusieurs orthographes) :
-   villa, sector, bedrooms, rating, reviews, photo_url, prices[], market{median_night_idr, season, listings_compared, gap_pct,
-   price_that_rents_idr{}}, estimate{today, unaya, money_left, nights, avg_today, avg_unaya, *_pct}, activity_code{kbli, shown},
-   neighbours[], seasons[] ou {}, calendar{}, monthly[], listing_check{}, position_approx{}, case{} ou [], updated_on. */
+/* Diagnostic villa — v3 (17/12/2026)
+   Lit /p/<jeton>.json de l'ERP UNAYA (format ERP) et dessine la page : chiffres, graphiques SVG, simulateur.
+   Chaque section reste cachée si ses données manquent. ?t=demo = exemple aux chiffres fictifs.
+   Aucune bibliothèque. Le jeton ne quitte la page que vers l'ERP (pas de référent). */
 (function () {
-  var root = document.getElementById('dg'); if (!root) return;
-  var fr = document.documentElement.lang === 'fr';
+  'use strict';
+  var root = document.getElementById('dg');
+  if (!root) return;
+  var fr = (document.documentElement.lang || 'fr').slice(0, 2) !== 'en';
   var $ = function (k) { return root.querySelector('[data-dg="' + k + '"]'); };
-  var NS = 'http://www.w3.org/2000/svg';
-  var C = { aub: '#3F2A3A', cui: '#A8705A', rose: '#D2A48C', gris: '#CDBFB6', ink: '#2E2429', mute: '#7B7175', line: '#E6DBD3', green: '#3E7D5A', orange: '#C98A2B', red: '#B3473C' };
+  var L = fr ? 'fr-FR' : 'en-US';
+
+  /* ---------- textes ---------- */
   var T = fr ? {
-    nights: 'nuits', br: 'ch.', brL: 'chambres', br1L: 'chambre', rev: 'avis', per: '/ nuit',
-    gross: 'Revenus', fee: 'Plateformes', tax: 'Taxe PBJT', com: 'UNAYA', you: 'Pour vous',
-    me: 'Votre villa', med: 'Médiane', medL: 'Médiane du secteur', villa: 'Villa',
-    below: function (p) { return 'Vous êtes ' + p + ' % sous le prix médian de vos voisines.'; },
-    above: function (p) { return 'Vous êtes ' + p + ' % au-dessus du prix médian de vos voisines.'; },
-    mnote: function (n, d, s) { return 'Prix relevés' + (n ? ' sur ' + n + ' annonces' : '') + (s ? ' · ' + s : '') + (d ? ' · relevé du ' + d : '') + '.'; },
-    hyp: function (f, x, c, dn, dp) { return 'Hypothèses : frais des plateformes ' + f + ', taxe PBJT ' + x + ' comprise dans le prix, commission UNAYA ' + c + ' calculée sur ce qui reste (jamais sur les revenus bruts). Gérée par UNAYA : ' + dn + ' et ' + dp + ' (prix par saison et plus de plateformes, d’après les relevés du marché). Les charges de la villa (personnel, électricité, entretien) ne sont pas comptées.'; },
-    dn: function (v) { return v === 0 ? 'mêmes nuits' : (v > 0 ? '+' : '−') + Math.abs(v) + ' % de nuits'; },
-    dp: function (v) { return v === 0 ? 'même prix moyen' : (v > 0 ? '+' : '−') + Math.abs(v) + ' % de prix moyen'; },
-    gainNeg: 'à vérifier ensemble',
-    cN: 'nuits louées', cO: 'taux de remplissage', cA: 'prix moyen par nuit', cW: 'pour le propriétaire', cR: 'note des voyageurs',
-    since: function (p) { return 'Chiffres réels' + (p ? ', ' + p : '') + ', lus dans notre comptabilité.'; },
+    months: ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'],
+    monthsL: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
+    season: { low: 'Basse saison', mid: 'Moyenne saison', high: 'Haute saison', very_high: 'Très haute saison', christmas: 'Noël et Nouvel An' },
+    seasonS: { low: 'basse saison', mid: 'moyenne saison', high: 'haute saison', very_high: 'très haute saison', christmas: 'Noël et Nouvel An' },
+    when: { low: 'mi-janvier → début mars, novembre → mi-décembre', mid: 'février, fin mars, avril, fin mai → mi-juin, mi-septembre → octobre', high: 'mars, Pâques, début mai, fin juin, mi-août → mi-septembre', very_high: 'juillet → mi-août', christmas: '15 décembre → 10 janvier' },
+    bed: function (n) { return n + (n > 1 ? ' chambres' : ' chambre'); },
+    reviews: function (n) { return n + ' avis'; },
+    night: 'par nuit', perYear: 'par an pour vous',
+    yearSub: function (n, p) { return n + ' nuits louées, ' + p + ' par nuit en moyenne'; },
+    led: [
+      ['Votre prix face au marché', function (g, v, m) { return 'votre nuit ' + v + ', médiane ' + m; }],
+      ['Pour vous, chaque année', function (a, b) { return a + ' → ' + b; }],
+      ['Prix moyen par nuit', function (a, b) { return a + ' → ' + b + ' avec des prix par saison'; }],
+      ['Vos voyageurs', function (n) { return n + ' avis, une excellente base'; }]
+    ],
+    sumlead: function (o) {
+      var bits = [];
+      if (o.great) bits.push('Vos voyageurs adorent votre villa');
+      var s = bits.length ? bits[0] + ', mais elle ' : 'Votre villa ';
+      var why = [];
+      if (o.gap <= -5) why.push('se loue ' + Math.abs(o.gap) + ' % sous le prix de ses voisines');
+      if (o.only) why.push('n’est visible que sur ' + o.only);
+      if (!why.length) return 'Avec un prix par saison et plus de plateformes, à nombre de nuits égal, votre villa vous rapporterait <b>' + o.gain + ' de plus par an</b>.';
+      return s + why.join(' et ') + '. Avec un prix par saison et plus de plateformes, à nombre de nuits égal, elle vous rapporterait <b>' + o.gain + ' de plus par an</b>.';
+    },
+    sumfoot: function (n, f, x, c) { return 'Estimation prudente, pas une promesse. Mêmes nuits dans les deux colonnes (' + n + ' par an). Frais des plateformes (' + f + ') et taxe PBJT (' + x + ') comptés des deux côtés. Commission UNAYA de ' + c + ' calculée sur ce qui reste, jamais sur ce que paient les voyageurs. Les charges de la villa (personnel, électricité, entretien) ne sont pas comptées.'; },
+    nblead: function (n, km, s) { return 'Chaque point est une villa ' + s + ' autour de la vôtre, à moins de ' + km + ' km. Elles restent anonymes. ' + (n ? n + ' annonces comparées.' : ''); },
+    nbYou: 'Votre villa', nbMed: 'Médiane des voisines', nbOther: 'Une voisine',
+    nbfoot: function (d, s) { return 'Prix total affiché pour une nuit (ménage et frais compris), relevés en ' + s + (d ? ', jusqu’au ' + d : '') + '. Même secteur, même nombre de chambres.'; },
+    gapTxt: function (p) { return p < 0 ? Math.abs(p) + ' % sous la médiane' : p + ' % au-dessus de la médiane'; },
+    tipNb: function (o) { return '<b>' + o.price + '</b> / nuit<br>' + [o.plat, o.dist, o.rate].filter(Boolean).join(' · '); },
+    seYou: 'Votre prix relevé', seRent: 'Prix auquel une villa comme la vôtre se loue', seMed: 'Médiane des voisines',
+    sefoot: function (o) { return (o.you ? 'Votre prix relevé : <b>' + o.you + '</b> en ' + o.ys + (o.yd ? ' (le ' + o.yd + ')' : '') + '. ' : '') + (o.miss ? 'Pour les autres saisons, nous n’avons pas encore vu votre prix. ' : '') + 'Prix « qui se loue » : calculé par UNAYA sur les annonces du même secteur et du même nombre de chambres.'; },
+    molead: function (a, b, best) { return 'Pour vous, sur 12 mois : <b>' + a + '</b> aujourd’hui, <b>' + b + '</b> avec UNAYA. Le plus grand écart tombe en ' + best + ', quand les prix montent.'; },
+    mofoot: function (y) { return 'Année ' + y + '. Ce qui vous reste chaque mois après plateformes, taxe et commission. Les nuits de chaque mois suivent les saisons de Bali ; les 12 mois s’additionnent exactement au total.'; },
+    tipMo: function (m, n, a, b) { return '<b>' + m + '</b> · ' + n + ' nuits<br>Aujourd’hui ' + a + '<br>Avec UNAYA ' + b; },
+    flowRows: ['Aujourd’hui', 'Avec UNAYA'],
+    flowK: ['Plateformes', 'Taxe PBJT', 'UNAYA', 'Pour vous'],
+    flowfoot: function (n, a, b, c, d) { return 'Sur ' + n + ' nuits : les voyageurs paient ' + a + ' aujourd’hui, ' + b + ' avec UNAYA. Pour vous : ' + c + ' → ' + d + '.'; },
+    occ: function (p) { return 'soit ' + p + ' % de remplissage sur l’année'; },
+    chk: {
+      plat1: function (p) { return ['Seulement sur ' + p, 'Les voyageurs de Booking.com, Agoda et Expedia ne voient pas votre villa.', 'bad', 'Ça vous coûte des réservations']; },
+      platN: function (p) { return ['Présente sur ' + p, 'Plusieurs plateformes, un bon point de départ.', 'ok', 'Bien']; },
+      price: function (g) { return g <= -10 ? ['Prix ' + Math.abs(g) + ' % sous le marché', 'Votre villa est bradée face à des villas comparables autour de vous.', 'bad', 'Ça vous coûte de l’argent'] : g >= 15 ? ['Prix ' + g + ' % au-dessus du marché', 'Un prix plus haut que vos voisines peut vous faire perdre des nuits.', 'warn', 'À surveiller'] : ['Prix proche du marché', 'Votre prix est dans la moyenne de vos voisines.', 'ok', 'Bien']; },
+      c55193: ['Ancien code d’activité (55193)', 'Le code « villa » est maintenant le KBLI 55203. Avec UNAYA, la location se fait sous notre licence et notre code d’activité.', 'warn', 'À mettre à jour'],
+      cNone: ['Aucun code d’activité affiché', 'Depuis 2026, les plateformes demandent une licence. Avec UNAYA, la location se fait sous notre licence et notre code d’activité.', 'bad', 'À régler'],
+      cOk: function (c) { return ['Code d’activité à jour (' + c + ')', 'L’annonce affiche le bon code « villa ».', 'ok', 'Bien']; },
+      nib: ['Numéro d’entreprise (NIB) affiché', 'Les voyageurs et les plateformes voient que l’annonce est déclarée.', 'ok', 'Bien'],
+      rate: function (r, n) { return r >= 4.8 ? ['Note ' + r + ' / 5 sur ' + n + ' avis', 'Vos voyageurs sont ravis : c’est la meilleure base pour monter les prix.', 'ok', 'Excellent'] : r >= 4.5 ? ['Note ' + r + ' / 5 sur ' + n + ' avis', 'Une bonne note, qui peut encore monter avec un accueil suivi.', 'warn', 'À travailler'] : ['Note ' + r + ' / 5 sur ' + n + ' avis', 'Sous 4,5, les plateformes montrent moins votre annonce.', 'bad', 'À travailler']; },
+      zoneNo: function (m) { return ['Zonage à vérifier', 'Le plan de zonage officiel (RDTR) indique une zone ' + m + ' à l’emplacement de l’annonce. À vérifier avec un notaire.', 'warn', 'À vérifier']; },
+      zoneOk: ['Zonage compatible', 'Le plan de zonage officiel (RDTR) prévoit l’hébergement touristique à cet endroit.', 'ok', 'Bien'],
+      zm: { agricultural: 'verte (agricole)', residential: 'résidentielle', tourism: 'touristique' }
+    },
+    checkfoot: function (d, z) { return 'Lu sur votre annonce publique' + (d ? ' le ' + d : '') + '.' + (z ? ' Zonage : ' + z + '.' : ''); },
+    arealead: function (s, n, b, km) { return '<b>' + s + '</b> : ' + n + ' villas ' + b + ' comparées autour de la vôtre, jusqu’à ' + km + ' km.'; },
+    facts: {
+      med: ['Médiane du secteur', function (s) { return 'par nuit, en ' + s; }],
+      n: ['Annonces comparées', function (b) { return 'même secteur, villas ' + b; }],
+      cal: ['Remplissage des voisines', function (t, o, n) { return 'nuits prises sur les ' + o + ' prochains jours (médiane de ' + n + ' annonces). Pris = réservé ou bloqué.'; }]
+    },
+    mapCap: 'Position arrondie à environ 1 km',
+    acts: {
+      price: function (v, g, a, b) { return ['Le bon prix, chaque saison', 'Votre nuit est à ' + v + ', ' + Math.abs(g) + ' % sous vos voisines. Nous fixons un prix par saison, revu chaque semaine selon la demande.', 'Prix moyen par nuit : ' + a + ' → ' + b]; },
+      plat: function (p) { return ['Sur toutes les plateformes', 'Votre villa n’est que sur ' + p + '. Nous l’ajoutons sur Booking.com, Agoda, Expedia et notre site, avec un seul calendrier.', 'Plus de voyageurs vous voient, sans double réservation']; },
+      code: ['Une licence en règle', 'Votre annonce affiche l’ancien code 55193. Avec UNAYA, la location se fait sous notre licence et notre code d’activité (KBLI 55203).', 'Moins de risque de voir l’annonce retirée'],
+      cNone: ['Une licence en règle', 'Votre annonce n’affiche pas de licence. Avec UNAYA, la location se fait sous notre licence et notre code d’activité (KBLI 55203).', 'Moins de risque de voir l’annonce retirée'],
+      care: ['Des voyageurs choyés', 'Réponse rapide, arrivée soignée, avis suivis un par un : la note monte, et avec elle votre place dans les résultats.', 'Plus de visibilité sur les plateformes'],
+      photos: ['Une annonce qui donne envie', 'Photos, titre et description retravaillés, dans plusieurs langues, pour les voyageurs qui comparent.', 'Plus de clics, plus de réservations']
+    },
+    meth: {
+      upd: function (d) { return 'Diagnostic mis à jour le ' + d + '.'; },
+      nb: function (n, d) { return n + ' annonces voisines relevées' + (d ? ' (jusqu’au ' + d + ')' : '') + ' : même secteur, même nombre de chambres, même saison.'; },
+      you: function (v, d) { return 'Votre prix : ' + v + (d ? ', lu le ' + d : '') + ' sur votre annonce publique.'; },
+      conf: function (c) { return 'Fiabilité de l’estimation du marché : ' + ({ low: 'à confirmer (peu de relevés hors basse saison)', medium: 'moyenne', high: 'bonne' }[c] || c) + '.'; },
+      fees: function (f, x, c) { return 'Frais des plateformes ' + f + ' (moyenne de nos séjours réels), taxe PBJT ' + x + ' comprise dans le prix, commission UNAYA ' + c + ' du revenu net.'; },
+      pub: 'Seulement des informations publiques : voisines anonymes, position arrondie à environ 1 km.',
+      note: 'Estimation prudente, pas une promesse.'
+    },
     wa: function (v) { return 'Bonjour, j’ai vu le diagnostic de ' + v + ', j’aimerais en parler'; },
-    date: function (d) { return 'au ' + d; },
-    tPrice: 'votre prix face au marché', tPriceUnder: 'sous la médiane', tPriceOver: 'au-dessus de la médiane', tPriceEq: 'au prix du marché',
-    tNights: 'nuits prises sur 30 jours', tNightsSub: function (n) { return 'vos voisines : ' + n; },
-    tGain: 'de plus par an pour vous', tRating: 'note des voyageurs',
-    seasons: { low: 'Basse', mid: 'Moyenne', high: 'Haute', very_high: 'Très haute', christmas: 'Noël' },
-    seasonsL: { low: 'basse saison', mid: 'moyenne saison', high: 'haute saison', very_high: 'très haute saison', christmas: 'Noël et Nouvel An' },
-    lgMine: 'Votre prix', lgMed: 'Médiane du marché', lgRents: 'Prix qui se loue (estimation UNAYA)',
-    seTake: function (s, v) { return 'En ' + s + ', une villa comme la vôtre se loue ' + v + ' de plus par nuit que votre prix actuel.'; },
-    seOk: 'Votre prix suit déjà le marché sur les saisons relevées.',
-    seNote: function (n) { return 'Médianes et prix « qui se loue » calculés sur les annonces du même secteur et du même nombre de chambres' + (n ? ' (jusqu’à ' + n + ' annonces par saison)' : '') + '. Une saison sans relevé n’a pas de barre.'; },
-    calYou: 'Vous', calNb: 'Voisines (médiane)', calD: function (n) { return n + ' prochains jours'; },
-    calTake: function (a, b) { return 'Sur les 30 prochains jours : ' + a + ' nuits prises chez vous, ' + b + ' chez vos voisines.'; },
-    calNote: function (d) { return 'Pris = réservé ou bloqué par l’hôte (on ne voit pas la différence de l’extérieur).' + (d ? ' Lu le ' + d + '.' : ''); },
-    taken: 'pris', free: 'libre',
-    moToday: 'Aujourd’hui', moUnaya: 'Avec UNAYA',
-    moTake: function (a, b) { return 'Sur 12 mois, pour vous : ' + a + ' aujourd’hui, ' + b + ' avec UNAYA.'; },
-    ck: {
-      both: 'Votre villa est sur Airbnb et Booking.com.', one: function (p) { return 'Votre villa est seulement sur ' + p + ' : les voyageurs des autres plateformes ne la voient pas.'; },
-      vary: 'Votre prix change selon la saison.', single: 'Même prix toute l’année : trop bas en haute saison, parfois trop haut en basse saison.',
-      min: function (n) { return n <= 2 ? 'Séjour minimum de ' + n + ' nuit' + (n > 1 ? 's' : '') + ' : les courts séjours peuvent réserver.' : 'Séjour minimum de ' + n + ' nuits : des voyageurs qui cherchent 2 ou 3 nuits ne vous trouvent pas.'; },
-      photos: function (n) { return n >= 20 ? n + ' photos sur l’annonce.' : 'Seulement ' + n + ' photos : les voyageurs veulent voir chaque pièce.'; },
-      c55203: 'L’annonce affiche le code d’activité à jour (55203).', c55193: 'L’annonce affiche l’ancien code d’activité (55193).', cNone: 'L’annonce n’affiche pas de code d’activité.', cOther: function (c) { return 'Code d’activité affiché : ' + c + '.'; },
-      zoneOk: function (z) { return 'Zone' + (z ? ' ' + z : '') + ' : les villas de location y sont prévues.'; }, zoneNo: function (z) { return 'Zone' + (z ? ' ' + z : '') + ' : à vérifier avec le plan de zonage.'; },
-      note: function (d) { return 'Lu sur votre annonce publique' + (d ? ' le ' + d : '') + '.'; }
-    },
-    code55193: '<p class="dg-code__pill"><span>55193 sur votre annonce</span><b>→</b><span class="on">55203 aujourd’hui</span></p><p>Depuis août 2026, les plateformes retirent les annonces sans licence valable. Vers juin 2027, elles vérifieront chaque annonce automatiquement avec le registre officiel.</p>',
-    codeNone: '<p class="dg-code__pill"><span>Aucun code affiché</span><b>→</b><span class="on">55203</span></p><p>Depuis août 2026, les plateformes retirent les annonces sans licence valable. Vers juin 2027, elles vérifieront chaque annonce automatiquement avec le registre officiel.</p>',
-    codeEnd: '<div class="dg-code__box"><strong>Prenez de l’avance.</strong><span>On vérifie votre dossier avec notre notaire. Et si vous nous confiez la villa en gestion complète, la mise à jour est offerte : on fait les démarches et on paie.</span></div><p class="dg-note">Codes lus sur votre annonce publique. On ne voit pas votre dossier : il est peut-être déjà à jour.</p>',
-    fx1: function (g) { return 'Effet estimé : + ' + g + ' par an pour vous, commission déduite, avec le même nombre de nuits.'; },
-    fx1gap: function (p) { return 'Aujourd’hui : ' + p + ' % sous la médiane de vos voisines.'; },
-    fx2: function (p) { return 'Aujourd’hui : seulement sur ' + p + '.'; },
-    fx3: function (a, b) { return 'Aujourd’hui : ' + a + ' nuits libres sur les 30 prochains jours (vos voisines : ' + b + ').'; },
-    m: {
-      count: function (n) { return n + ' annonces comparables relevées (même secteur, même nombre de chambres).'; },
-      date: function (d) { return 'Données lues le ' + d + '.'; },
-      prices: function (l) { return 'Votre prix relevé : ' + l + '.'; },
-      seasons: 'Saisons UNAYA : basse, moyenne, haute, très haute, Noël et Nouvel An.',
-      est: 'L’estimation sur un an garde le même nombre de nuits dans les deux colonnes (aucun gain de remplissage compté) ; la colonne UNAYA prend le prix qui se loue, calculé sur nos ventes réelles.',
-      conf: function (c) { return 'Fiabilité de l’estimation du marché : ' + c + '.'; },
-      confW: { low: 'faible (peu d’annonces)', medium: 'moyenne', high: 'bonne' },
-      cal: function (d) { return 'Calendriers lus' + (d ? ' le ' + d : '') + ' sur les annonces publiques.'; },
-      pub: 'Seulement des informations publiques : aucune donnée privée, voisines anonymes, position arrondie à environ 1 km.',
-      est2: 'Ce qui est estimé : le prix qui se loue, les nuits par mois, l’estimation sur un an. Ce qui est relevé : vos prix, ceux des voisines, les calendriers, la note.'
-    }
+    fullDate: function (d) { return d.getDate() + ' ' + this.monthsL[d.getMonth()] + ' ' + d.getFullYear(); },
+    none: 'Ce diagnostic n’est plus disponible'
   } : {
-    nights: 'nights', br: 'br', brL: 'bedrooms', br1L: 'bedroom', rev: 'reviews', per: '/ night',
-    gross: 'Income', fee: 'Platforms', tax: 'PBJT tax', com: 'UNAYA fee', you: 'For you',
-    me: 'Your villa', med: 'Median', medL: 'Area median', villa: 'Villa',
-    below: function (p) { return 'You are ' + p + '% below the median price of your neighbours.'; },
-    above: function (p) { return 'You are ' + p + '% above the median price of your neighbours.'; },
-    mnote: function (n, d, s) { return 'Prices seen' + (n ? ' on ' + n + ' listings' : '') + (s ? ' · ' + s : '') + (d ? ' · checked ' + d : '') + '.'; },
-    hyp: function (f, x, c, dn, dp) { return 'Assumptions: platform fees ' + f + ', PBJT tax ' + x + ' included in the price, UNAYA fee ' + c + ' on what is left (never on gross income). Managed by UNAYA: ' + dn + ' and ' + dp + ' (seasonal pricing and more platforms, based on market data). Villa running costs (staff, power, upkeep) are not included.'; },
-    dn: function (v) { return v === 0 ? 'same nights' : (v > 0 ? '+' : '−') + Math.abs(v) + '% nights'; },
-    dp: function (v) { return v === 0 ? 'same average price' : (v > 0 ? '+' : '−') + Math.abs(v) + '% average price'; },
-    gainNeg: 'to look at together',
-    cN: 'nights rented', cO: 'occupancy', cA: 'average price per night', cW: 'for the owner', cR: 'guest rating',
-    since: function (p) { return 'Real figures' + (p ? ', ' + p : '') + ', from our accounts.'; },
-    wa: function (v) { return 'Hello, I saw the check-up for ' + v + ', I’d like to talk about it'; },
-    date: function (d) { return 'as of ' + d; },
-    tPrice: 'your price vs the market', tPriceUnder: 'below the median', tPriceOver: 'above the median', tPriceEq: 'at market price',
-    tNights: 'nights taken out of 30', tNightsSub: function (n) { return 'your neighbours: ' + n; },
-    tGain: 'more a year for you', tRating: 'guest rating',
-    seasons: { low: 'Low', mid: 'Mid', high: 'High', very_high: 'Peak', christmas: 'Xmas' },
-    seasonsL: { low: 'low season', mid: 'mid season', high: 'high season', very_high: 'peak season', christmas: 'Christmas and New Year' },
-    lgMine: 'Your price', lgMed: 'Market median', lgRents: 'Price that rents (UNAYA estimate)',
-    seTake: function (s, v) { return 'In ' + s + ', a villa like yours rents for ' + v + ' more per night than your current price.'; },
-    seOk: 'Your price already follows the market in the seasons we checked.',
-    seNote: function (n) { return 'Medians and “price that rents” worked out from listings in the same area with the same number of bedrooms' + (n ? ' (up to ' + n + ' listings per season)' : '') + '. A season with no data has no bar.'; },
-    calYou: 'You', calNb: 'Neighbours (median)', calD: function (n) { return 'next ' + n + ' days'; },
-    calTake: function (a, b) { return 'Over the next 30 days: ' + a + ' nights taken at yours, ' + b + ' at your neighbours.'; },
-    calNote: function (d) { return 'Taken = booked or blocked by the host (from outside, the two look the same).' + (d ? ' Read on ' + d + '.' : ''); },
-    taken: 'taken', free: 'free',
-    moToday: 'Today', moUnaya: 'With UNAYA',
-    moTake: function (a, b) { return 'Over 12 months, for you: ' + a + ' today, ' + b + ' with UNAYA.'; },
-    ck: {
-      both: 'Your villa is on Airbnb and Booking.com.', one: function (p) { return 'Your villa is only on ' + p + ': guests on the other platforms never see it.'; },
-      vary: 'Your price changes with the season.', single: 'Same price all year: too low in high season, sometimes too high in low season.',
-      min: function (n) { return n <= 2 ? 'Minimum stay of ' + n + ' night' + (n > 1 ? 's' : '') + ': short stays can book.' : 'Minimum stay of ' + n + ' nights: guests looking for 2 or 3 nights don’t find you.'; },
-      photos: function (n) { return n >= 20 ? n + ' photos on the listing.' : 'Only ' + n + ' photos: guests want to see every room.'; },
-      c55203: 'The listing shows the current activity code (55203).', c55193: 'The listing shows the old activity code (55193).', cNone: 'The listing shows no activity code.', cOther: function (c) { return 'Activity code shown: ' + c + '.'; },
-      zoneOk: function (z) { return 'Zone' + (z ? ' ' + z : '') + ': rental villas are allowed there.'; }, zoneNo: function (z) { return 'Zone' + (z ? ' ' + z : '') + ': to check against the zoning plan.'; },
-      note: function (d) { return 'Read on your public listing' + (d ? ' on ' + d : '') + '.'; }
+    months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    monthsL: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+    season: { low: 'Low season', mid: 'Mid season', high: 'High season', very_high: 'Peak season', christmas: 'Christmas & New Year' },
+    seasonS: { low: 'low season', mid: 'mid season', high: 'high season', very_high: 'peak season', christmas: 'Christmas & New Year' },
+    when: { low: 'mid-January → early March, November → mid-December', mid: 'February, late March, April, late May → mid-June, mid-September → October', high: 'March, Easter, early May, late June, mid-August → mid-September', very_high: 'July → mid-August', christmas: '15 December → 10 January' },
+    bed: function (n) { return n + (n > 1 ? ' bedrooms' : ' bedroom'); },
+    reviews: function (n) { return n + ' reviews'; },
+    night: 'per night', perYear: 'a year for you',
+    yearSub: function (n, p) { return n + ' nights rented, ' + p + ' a night on average'; },
+    led: [
+      ['Your price vs the market', function (g, v, m) { return 'your night ' + v + ', median ' + m; }],
+      ['For you, every year', function (a, b) { return a + ' → ' + b; }],
+      ['Average price per night', function (a, b) { return a + ' → ' + b + ' with seasonal pricing'; }],
+      ['Your guests', function (n) { return n + ' reviews, an excellent base'; }]
+    ],
+    sumlead: function (o) {
+      var s = o.great ? 'Your guests love your villa, but it ' : 'Your villa ';
+      var why = [];
+      if (o.gap <= -5) why.push('rents for ' + Math.abs(o.gap) + '% less than its neighbours');
+      if (o.only) why.push('is only visible on ' + o.only);
+      if (!why.length) return 'With seasonal pricing and more platforms, for the same number of nights, your villa would earn you <b>' + o.gain + ' more a year</b>.';
+      return s + why.join(' and ') + '. With seasonal pricing and more platforms, for the same number of nights, it would earn you <b>' + o.gain + ' more a year</b>.';
     },
-    code55193: '<p class="dg-code__pill"><span>55193 on your listing</span><b>→</b><span class="on">55203 today</span></p><p>Since August 2026, platforms remove listings without a valid licence. Around June 2027, they will check every listing automatically against the official register.</p>',
-    codeNone: '<p class="dg-code__pill"><span>No code shown</span><b>→</b><span class="on">55203</span></p><p>Since August 2026, platforms remove listings without a valid licence. Around June 2027, they will check every listing automatically against the official register.</p>',
-    codeEnd: '<div class="dg-code__box"><strong>Get ahead.</strong><span>We check your file with our notary. And if you hand us the villa in full management, the update is on us: we do the paperwork and pay for it.</span></div><p class="dg-note">Codes read on your public listing. We can’t see your file: it may already be up to date.</p>',
-    fx1: function (g) { return 'Estimated effect: + ' + g + ' a year for you, after our fee, with the same number of nights.'; },
-    fx1gap: function (p) { return 'Today: ' + p + '% below your neighbours’ median.'; },
-    fx2: function (p) { return 'Today: only on ' + p + '.'; },
-    fx3: function (a, b) { return 'Today: ' + a + ' free nights over the next 30 days (your neighbours: ' + b + ').'; },
-    m: {
-      count: function (n) { return n + ' comparable listings checked (same area, same number of bedrooms).'; },
-      date: function (d) { return 'Data read on ' + d + '.'; },
-      prices: function (l) { return 'Your price as seen: ' + l + '.'; },
-      seasons: 'UNAYA seasons: low, mid, high, peak, Christmas and New Year.',
-      est: 'The one-year estimate keeps the same number of nights in both columns (no occupancy gain counted); the UNAYA column uses the price that rents, based on our real sales.',
-      conf: function (c) { return 'Reliability of the market estimate: ' + c + '.'; },
-      confW: { low: 'low (few listings)', medium: 'medium', high: 'good' },
-      cal: function (d) { return 'Calendars read' + (d ? ' on ' + d : '') + ' on the public listings.'; },
-      pub: 'Public information only: no private data, anonymous neighbours, position rounded to about 1 km.',
-      est2: 'What is estimated: the price that rents, nights per month, the one-year estimate. What is read: your prices, your neighbours’, the calendars, the rating.'
-    }
+    sumfoot: function (n, f, x, c) { return 'A prudent estimate, not a promise. Same nights in both columns (' + n + ' a year). Platform fees (' + f + ') and PBJT tax (' + x + ') counted on both sides. UNAYA fee of ' + c + ' on what is left, never on what guests pay. Villa running costs (staff, power, upkeep) are not included.'; },
+    nblead: function (n, km, s) { return 'Each dot is a villa ' + s + ' around yours, within ' + km + ' km. They stay anonymous. ' + (n ? n + ' listings compared.' : ''); },
+    nbYou: 'Your villa', nbMed: 'Neighbours’ median', nbOther: 'A neighbour',
+    nbfoot: function (d, s) { return 'Total price shown for one night (cleaning and fees included), read in ' + s + (d ? ', up to ' + d : '') + '. Same area, same number of bedrooms.'; },
+    gapTxt: function (p) { return p < 0 ? Math.abs(p) + '% below the median' : p + '% above the median'; },
+    tipNb: function (o) { return '<b>' + o.price + '</b> / night<br>' + [o.plat, o.dist, o.rate].filter(Boolean).join(' · '); },
+    seYou: 'Your price as seen', seRent: 'Price a villa like yours rents for', seMed: 'Neighbours’ median',
+    sefoot: function (o) { return (o.you ? 'Your price as seen: <b>' + o.you + '</b> in ' + o.ys + (o.yd ? ' (on ' + o.yd + ')' : '') + '. ' : '') + (o.miss ? 'For the other seasons we have not seen your price yet. ' : '') + '“Price that rents”: worked out by UNAYA from listings in the same area with the same number of bedrooms.'; },
+    molead: function (a, b, best) { return 'For you, over 12 months: <b>' + a + '</b> today, <b>' + b + '</b> with UNAYA. The biggest gap falls in ' + best + ', when prices rise.'; },
+    mofoot: function (y) { return 'Year ' + y + '. What is left for you each month after platforms, tax and our fee. Each month’s nights follow Bali’s seasons; the 12 months add up exactly to the total.'; },
+    tipMo: function (m, n, a, b) { return '<b>' + m + '</b> · ' + n + ' nights<br>Today ' + a + '<br>With UNAYA ' + b; },
+    flowRows: ['Today', 'With UNAYA'],
+    flowK: ['Platforms', 'PBJT tax', 'UNAYA', 'For you'],
+    flowfoot: function (n, a, b, c, d) { return 'Over ' + n + ' nights: guests pay ' + a + ' today, ' + b + ' with UNAYA. For you: ' + c + ' → ' + d + '.'; },
+    occ: function (p) { return 'that is ' + p + '% occupancy over the year'; },
+    chk: {
+      plat1: function (p) { return ['Only on ' + p, 'Guests on Booking.com, Agoda and Expedia never see your villa.', 'bad', 'Costing you bookings']; },
+      platN: function (p) { return ['Listed on ' + p, 'Several platforms, a good start.', 'ok', 'Good']; },
+      price: function (g) { return g <= -10 ? ['Priced ' + Math.abs(g) + '% below the market', 'Your villa is underpriced next to comparable villas around you.', 'bad', 'Costing you money'] : g >= 15 ? ['Priced ' + g + '% above the market', 'A price above your neighbours can cost you nights.', 'warn', 'To watch'] : ['Priced close to the market', 'Your price is in line with your neighbours.', 'ok', 'Good']; },
+      c55193: ['Old activity code (55193)', 'The villa code is now KBLI 55203. With UNAYA, the villa is rented under our licence and activity code.', 'warn', 'To update'],
+      cNone: ['No activity code shown', 'Since 2026, platforms ask for a licence. With UNAYA, the villa is rented under our licence and activity code.', 'bad', 'To fix'],
+      cOk: function (c) { return ['Current activity code (' + c + ')', 'The listing shows the right villa code.', 'ok', 'Good']; },
+      nib: ['Business number (NIB) shown', 'Guests and platforms can see the listing is registered.', 'ok', 'Good'],
+      rate: function (r, n) { return r >= 4.8 ? ['Rated ' + r + ' / 5 from ' + n + ' reviews', 'Your guests are delighted: the best base for raising prices.', 'ok', 'Excellent'] : r >= 4.5 ? ['Rated ' + r + ' / 5 from ' + n + ' reviews', 'A good rating that can still rise with closer guest care.', 'warn', 'To work on'] : ['Rated ' + r + ' / 5 from ' + n + ' reviews', 'Below 4.5, platforms show your listing less.', 'bad', 'To work on']; },
+      zoneNo: function (m) { return ['Zoning to check', 'The official zoning plan (RDTR) shows a ' + m + ' zone where the listing is. To check with a notary.', 'warn', 'To check']; },
+      zoneOk: ['Zoning compatible', 'The official zoning plan (RDTR) allows tourist accommodation here.', 'ok', 'Good'],
+      zm: { agricultural: 'green (agricultural)', residential: 'residential', tourism: 'tourism' }
+    },
+    checkfoot: function (d, z) { return 'Read on your public listing' + (d ? ' on ' + d : '') + '.' + (z ? ' Zoning: ' + z + '.' : ''); },
+    arealead: function (s, n, b, km) { return '<b>' + s + '</b>: ' + n + ' villas with ' + b + ' compared around yours, up to ' + km + ' km away.'; },
+    facts: {
+      med: ['Area median', function (s) { return 'per night, in ' + s; }],
+      n: ['Listings compared', function (b) { return 'same area, villas with ' + b; }],
+      cal: ['Neighbours’ occupancy', function (t, o, n) { return 'nights taken over the next ' + o + ' days (median of ' + n + ' listings). Taken = booked or blocked.'; }]
+    },
+    mapCap: 'Position rounded to about 1 km',
+    acts: {
+      price: function (v, g, a, b) { return ['The right price, every season', 'Your night is at ' + v + ', ' + Math.abs(g) + '% below your neighbours. We set a price for each season and review it every week.', 'Average price per night: ' + a + ' → ' + b]; },
+      plat: function (p) { return ['On every platform', 'Your villa is only on ' + p + '. We add it to Booking.com, Agoda, Expedia and our website, with one shared calendar.', 'More guests see you, no double bookings']; },
+      code: ['A licence in order', 'Your listing shows the old code 55193. With UNAYA, the villa is rented under our licence and activity code (KBLI 55203).', 'Less risk of the listing being removed'],
+      cNone: ['A licence in order', 'Your listing shows no licence. With UNAYA, the villa is rented under our licence and activity code (KBLI 55203).', 'Less risk of the listing being removed'],
+      care: ['Guests looked after', 'Fast replies, a careful check-in, every review followed up: the rating rises, and so does your place in search results.', 'More visibility on the platforms'],
+      photos: ['A listing that sells', 'Photos, title and description reworked, in several languages, for guests who compare.', 'More clicks, more bookings']
+    },
+    meth: {
+      upd: function (d) { return 'Check-up updated on ' + d + '.'; },
+      nb: function (n, d) { return n + ' neighbouring listings read' + (d ? ' (up to ' + d + ')' : '') + ': same area, same bedrooms, same season.'; },
+      you: function (v, d) { return 'Your price: ' + v + (d ? ', read on ' + d : '') + ' on your public listing.'; },
+      conf: function (c) { return 'Reliability of the market estimate: ' + ({ low: 'to be confirmed (few readings outside low season)', medium: 'medium', high: 'good' }[c] || c) + '.'; },
+      fees: function (f, x, c) { return 'Platform fees ' + f + ' (average of our real stays), PBJT tax ' + x + ' included in the price, UNAYA fee ' + c + ' of net income.'; },
+      pub: 'Public information only: anonymous neighbours, position rounded to about 1 km.',
+      note: 'A prudent estimate, not a promise.'
+    },
+    wa: function (v) { return 'Hello, I saw the check-up for ' + v + ', I’d like to talk about it'; },
+    fullDate: function (d) { return d.getDate() + ' ' + this.monthsL[d.getMonth()] + ' ' + d.getFullYear(); },
+    none: 'This check-up is no longer available'
   };
-  var SEASON_ORDER = ['low', 'mid', 'high', 'very_high', 'christmas'];
+
+  /* ---------- outils ---------- */
   var num = function (v) { if (v === null || v === undefined || v === '' || typeof v === 'boolean') return NaN; v = Number(v); return isFinite(v) ? v : NaN; };
-  var pick = function (o) { if (!o || typeof o !== 'object') return undefined; for (var i = 1; i < arguments.length; i++) { var v = o[arguments[i]]; if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+  var ok = function (v) { return isFinite(v); };
   var arr = function (x) { return Array.isArray(x) ? x : []; };
-  var grp = function (n) { return Math.round(n).toLocaleString(fr ? 'fr-FR' : 'en-US').replace(/\u202f|\u00a0/g, fr ? '\u00a0' : ','); };
-  var idr = function (n) { return 'IDR\u00a0' + grp(n); };
-  var mio = function (n) { var m = n / 1e6, s = (Math.abs(m) >= 100 ? Math.round(m) : Math.round(m * 10) / 10).toLocaleString(fr ? 'fr-FR' : 'en-US'); return fr ? s + '\u00a0M\u00a0IDR' : 'IDR\u00a0' + s + 'M'; };
-  var mshort = function (n) { var m = n / 1e6, s = (Math.abs(m) >= 10 ? Math.round(m) : Math.round(m * 10) / 10).toLocaleString(fr ? 'fr-FR' : 'en-US'); return s + (fr ? '\u00a0M' : 'M'); };
-  var dec = function (v) { return fr ? String(v).replace('.', ',') : String(v); };
-  var pct = function (v) { return Math.round(v * 1000) / 10; };
-  var P = function (v) { return dec(pct(v)) + (fr ? '\u00a0%' : '%'); };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var dmy = function (s) { s = String(s || ''); var m = s.match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? m[3] + '/' + m[2] + '/' + m[1] : s; };
-  var platName = function (x) { if (typeof x !== 'string') return x; var l = x.toLowerCase(); return l === 'airbnb' ? 'Airbnb' : /booking/.test(l) ? 'Booking.com' : l === 'vrbo' ? 'Vrbo' : x; };
+  var grp = function (n) { return Math.round(n).toLocaleString(L).replace(/[\u202f\u00a0,]/g, fr ? '\u00a0' : ','); };
+  var idr = function (n) { return fr ? grp(n) + '\u00a0IDR' : 'IDR\u00a0' + grp(n); };
+  var mio = function (n, d) { var m = n / 1e6; var s = (d === 0 || Math.abs(m) >= 100 ? Math.round(m) : Math.round(m * 10) / 10).toLocaleString(L, { minimumFractionDigits: (d === 0 || Math.abs(m) >= 100) ? 0 : 1 }); return fr ? s + '\u00a0M\u00a0IDR' : 'IDR\u00a0' + s + 'M'; };
+  var mshort = function (n) { var m = n / 1e6; return (Math.abs(m) >= 10 ? Math.round(m) : Math.round(m * 10) / 10).toLocaleString(L) + (fr ? '\u00a0M' : 'M'); };
+  var kshort = function (n) { return n >= 1e6 ? (Math.round(n / 1e5) / 10).toLocaleString(L) + (fr ? '\u00a0M' : 'M') : Math.round(n / 1e3) + (fr ? '\u00a0k' : 'k'); };
+  var pc = function (v) { return (Math.round(v * 10) / 10).toLocaleString(L) + (fr ? '\u00a0%' : '%'); };
+  var dmy = function (s) { var m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? m[3] + '/' + m[2] + '/' + m[1] : ''; };
+  var plat = function (x) { var l = String(x || '').toLowerCase(); return l === 'airbnb' ? 'Airbnb' : /booking/.test(l) ? 'Booking.com' : l === 'vrbo' ? 'Vrbo' : l === 'agoda' ? 'Agoda' : x ? String(x) : ''; };
+  var km = function (m) { return m < 1000 ? Math.round(m / 50) * 50 + ' m' : (Math.round(m / 100) / 10).toLocaleString(L) + ' km'; };
+  var NS = 'http://www.w3.org/2000/svg';
+  var el = function (tag, a, parent) { var e = document.createElementNS(NS, tag); for (var k in a) if (a[k] !== undefined) e.setAttribute(k, a[k]); if (parent) parent.appendChild(e); return e; };
+  var txt = function (parent, x, y, s, a) { var t = el('text', Object.assign({ x: x, y: y }, a || {}), parent); t.textContent = s; return t; };
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var show = function (k) { ['load', 'none', 'ok'].forEach(function (x) { $(x).hidden = x !== k; }); };
-  var none = function () { show('none'); document.title = $('none').querySelector('h1').textContent + ' — Unaya Bali'; };
-  var bool = function (v) { if (v === true || v === false) return v; if (v === 1 || v === 'yes' || v === 'true') return true; if (v === 0 || v === 'no' || v === 'false') return false; return undefined; };
+  var none = function () { show('none'); document.title = T.none + ' — Unaya Bali'; };
 
+  /* infobulle */
+  var tip = $('tip');
+  var tipOn = function (e, h) { tip.innerHTML = h; tip.hidden = false; tip.style.left = e.clientX + 'px'; tip.style.top = e.clientY + 'px'; };
+  var tipOff = function () { tip.hidden = true; };
+  var hover = function (node, h) { node.style.cursor = 'default'; node.addEventListener('pointermove', function (e) { tipOn(e, h); }); node.addEventListener('pointerleave', tipOff); };
+
+  /* ---------- données ---------- */
   var tok = (new URLSearchParams(location.search).get('t') || '').trim();
-  // le jeton suit le lien FR / EN
-  if (tok) document.querySelectorAll('a[hreflang]').forEach(function (a) { a.href = a.href.split('?')[0] + '?t=' + encodeURIComponent(tok); });
+  if (!tok || !/^[A-Za-z0-9_-]{4,80}$/.test(tok)) { none(); return; }
   var isDemo = /^(demo|exemple|example)$/i.test(tok);
-  if (!isDemo && !/^[A-Za-z0-9_-]{6,128}$/.test(tok)) return none();
 
-  // Exemple (?t=demo) : chiffres fictifs, au format de l'ERP, avec tous les blocs pour montrer la page entière.
   function demo() {
-    var col = function (g, c) { var f = Math.round(g * 0.15), x = Math.round(g * 0.1 / 1.1), n = g - f - x, k = c ? Math.round(n * 0.18) : 0; return { gross: g, platform_fees: f, pbjt: x, net_payout: n, unaya_commission: k, owner: n - k }; };
-    var MN = [14, 11, 13, 14, 15, 17, 22, 23, 18, 14, 13, 6], PT = 2000000, PU = 2700000, months = [];
-    var t0 = new Date(), y = t0.getFullYear(), mo = t0.getMonth() + 1;
-    MN.forEach(function (n, i) { var mm = (mo + i) % 12, yy = y + Math.floor((mo + i) / 12); var a = col(n * PT, false), b = col(n * PU, true);
-      months.push({ month: yy + '-' + (mm + 1 < 10 ? '0' : '') + (mm + 1), today: { nights: n, avg_idr: PT, gross: a.gross, owner: a.owner }, unaya: { nights: n, avg_idr: PU, gross: b.gross, owner: b.owner } }); });
-    var nt = MN.reduce(function (s, n) { return s + n; }, 0), ta = col(nt * PT, false), ua = col(nt * PU, true);
-    var days = []; for (var i = 0; i < 30; i++) { var dd = new Date(t0.getTime() + i * 864e5); days.push({ date: dd.toISOString().slice(0, 10), taken: [0, 1, 2, 3, 9, 10, 11, 12, 13, 20, 21, 27, 28, 29].indexOf(i) >= 0 }); }
-    return { demo: true, villa: fr ? 'Villa Exemple' : 'Example Villa', sector: 'Tanah Lot / Nyanyi / Kedungu', bedrooms: 3, rating: 4.9, reviews: 63, photo_url: null,
-      prices: [{ season: 'low', price_idr: 2000000, read_on: '2026-12-12' }, { season: 'high', price_idr: 2000000, read_on: '2026-12-12' }],
-      market: { median_night_idr: 2600000, season: 'low', listings_compared: 12, gap_pct: -23, price_that_rents_idr: { low: 2300000, mid: 2500000, high: 2800000, very_high: 3100000, christmas: 3600000 }, confidence: 'medium' },
-      estimate: { today: ta, unaya: ua, money_left: Math.max(0, ua.owner - ta.owner), nights: nt, avg_today: PT, avg_unaya: PU, platform_fee_pct: 15, pbjt_pct: 10, pbjt_included: true, commission_pct: 18 },
-      activity_code: { kbli: ['55193'], shown: 'Old villa code (55193)' },
-      neighbours: [
-        { bedrooms: 3, distance_m: 400, platform: 'Airbnb', price_idr: 2450000, rating: 4.8, reviews: 41, pool: true, taken_30: 19 },
-        { bedrooms: 3, distance_m: 600, platform: 'Booking.com', price_idr: 2600000, rating: 4.7, reviews: 88, pool: true, taken_30: 22 },
-        { bedrooms: 3, distance_m: 900, platform: 'Airbnb', price_idr: 2750000, rating: 4.9, reviews: 25, pool: true, taken_30: 17 },
-        { bedrooms: 3, distance_m: 1200, platform: 'Airbnb', price_idr: 3100000, rating: 4.95, reviews: 120, pool: true, taken_30: 24 },
-        { bedrooms: 3, distance_m: 1500, platform: 'Booking.com', price_idr: 2300000, rating: 4.6, reviews: 34, pool: true, taken_30: 15 }],
-      seasons: [
-        { season: 'low', villa_idr: 2000000, median_idr: 2600000, rents_idr: 2300000, listings: 12 },
-        { season: 'mid', median_idr: 2800000, rents_idr: 2500000, listings: 10 },
-        { season: 'high', villa_idr: 2000000, median_idr: 3200000, rents_idr: 2800000, listings: 11 },
-        { season: 'very_high', median_idr: 3500000, rents_idr: 3100000, listings: 8 },
-        { season: 'christmas', median_idr: 4100000, rents_idr: 3600000, listings: 9 }],
-      calendar: { villa: { taken_30: 14, taken_60: 22, taken_90: 30 }, neighbours_median: { taken_30: 19, taken_60: 33, taken_90: 45 }, read_on: '2026-12-16', next_30: days },
-      monthly: months,
-      listing_check: { platforms: ['Airbnb'], price_varies: false, min_stay: 3, photos: 14, zone_villa_ok: true, zone: 'Pariwisata' },
-      position_approx: { lat: -8.62, lng: 115.09 },
-      case: { villa: 'YUGA Bali', area: 'Canggu', period: fr ? 'octobre – novembre 2026' : 'October – November 2026', nights: 48, occupancy: 0.79, adr: 1900000, owner: 61000000, rating: 4.9, reviews: 36, note: fr ? 'Exemple : chiffres fictifs.' : 'Example: made-up figures.' },
-      updated_on: new Date().toISOString().slice(0, 10) };
+    var col = function (g, c) { var f = Math.round(g * 0.176), x = Math.round(g / 11), n = g - f - x, k = c ? Math.round(n * 0.18) : 0; return { gross: g, platform_fees: f, pbjt: x, net_payout: n, unaya_commission: k, owner: n - k }; };
+    var ta = col(560e6, false), ua = col(820e6, true), w = [8, 6, 8, 7, 8, 8, 12, 11, 8, 7, 7, 10], sw = 100;
+    var rows = w.map(function (v, i) { return { month: '2027-' + String(i + 1).padStart(2, '0'), nights: Math.round(v * 2.2), today: { owner: Math.round(ta.owner * v / sw) }, unaya: { owner: Math.round(ua.owner * v / sw) } }; });
+    return { demo: true, villa: fr ? 'Villa Exemple | Vue sur les rizières' : 'Example Villa | Rice-field view', sector: 'Tanah Lot / Nyanyi / Kedungu', bedrooms: 3, rating: 4.9, reviews: 63, photo_url: '/assets/images/apercu-site-unaya.jpg', updated_on: new Date().toISOString().slice(0, 10),
+      estimate: { today: ta, unaya: ua, money_left: ua.owner - ta.owner, nights: 210, avg_today: 2666667, avg_unaya: 3904762, platform_fee_pct: 17.6, pbjt_pct: 10, commission_pct: 18 },
+      market: { gap_pct: -22, listings_compared: 8, median_night_idr: 3100000, confidence: 'medium' },
+      prices: [{ price_idr: 2400000, read_on: '2026-12-10', season: 'low' }],
+      neighbours: { season: 'low', median_idr: 3100000, listings: [[400, 2450000, 'airbnb', 4.8, 41], [600, 2600000, 'booking', 4.7, 88], [900, 2750000, 'airbnb', 4.9, 25], [1200, 3100000, 'airbnb', 4.95, 120], [1500, 3300000, 'booking', 4.6, 34], [1900, 3500000, 'airbnb', 4.85, 52], [2400, 3900000, 'airbnb', 5, 18], [2800, 4200000, 'booking', 4.7, 61]].map(function (r) { return { distance_m: r[0], price_idr: r[1], platform: r[2], rating: r[3], reviews: r[4] }; }) },
+      seasons: { rows: [{ season: 'low', price_that_rents_idr: 3100000, market_median_idr: 3100000, villa_price_idr: 2400000 }, { season: 'mid', price_that_rents_idr: 3500000 }, { season: 'high', price_that_rents_idr: 4100000 }, { season: 'very_high', price_that_rents_idr: 5200000 }, { season: 'christmas', price_that_rents_idr: 6000000 }] },
+      monthly: { year: 2027, rows: rows },
+      listing_check: { platforms: ['airbnb'], as_of: '2026-12-10', activity_code: { status: 'Old villa code (55193)', kbli: ['55193'], nib_shown: true } },
+      calendar: { sector_median_30: { listings: 8, of: 30, taken: 17 } },
+      position_approx: { lat: -8.6, lng: 115.09 }, whatsapp: '+62 851 9021 1324' };
   }
 
-  var load = isDemo ? Promise.resolve(demo())
-    : fetch(root.getAttribute('data-api') + encodeURIComponent(tok) + '.json', { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
-  load.then(function (d) { render(fromErp(d)); }).catch(function (e) { if (window.console) console.warn('diagnostic', e); none(); });
+  var load = isDemo ? Promise.resolve(demo()) : fetch(root.getAttribute('data-api') + encodeURIComponent(tok) + '.json', { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  load.then(function (d) { if (!d || typeof d !== 'object' || (!d.villa && !d.estimate)) throw new Error('empty'); render(d); }).catch(function () { none(); });
 
-  // Format de l'ERP (/p/<jeton>.json) → format de la page.
-  function fromErp(d) {
-    if (!d || typeof d.villa !== 'string') return d;
-    var m = d.market || {}, e = d.estimate || {}, t = e.today || {}, u = e.unaya || {};
-    // dernier prix relevé par saison
-    var byS = {}, best = {};
-    arr(d.prices).forEach(function (x) { if (x && num(x.price_idr) > 0 && String(x.read_on || '') >= (best[x.season] || '')) { best[x.season] = String(x.read_on || ''); byS[x.season] = num(x.price_idr); } });
-    var price = byS[m.season]; if (!(price > 0)) price = num(e.avg_today);
-    var lastRead = Object.keys(best).map(function (k) { return best[k]; }).sort().pop() || '';
-    // saisons
-    var sraw = d.seasons, seasons = [];
-    if (sraw && !Array.isArray(sraw) && Array.isArray(sraw.rows)) sraw = sraw.rows;
-    if (sraw && !Array.isArray(sraw) && typeof sraw === 'object') sraw = Object.keys(sraw).map(function (k) { var o = sraw[k]; return (o && typeof o === 'object') ? Object.assign({ season: k }, o) : null; });
-    arr(sraw).forEach(function (s) { if (!s) return; var k = pick(s, 'season', 'key', 'code');
-      seasons.push({ k: k, mine: num(pick(s, 'villa_price_idr', 'villa_idr', 'villa_price_idr', 'villa', 'mine', 'price_idr', 'listing_idr')), med: num(pick(s, 'market_median_idr', 'median_idr', 'median_night_idr', 'median', 'market_idr')),
-        rents: num(pick(s, 'rents_idr', 'price_that_rents_idr', 'price_that_rents', 'rents', 'unaya_idr')), n: num(pick(s, 'market_listings', 'listings', 'listings_compared', 'count', 'n', 'peers', 'estimate_listings')) }); });
-    if (!seasons.length) {
-      var ptr = m.price_that_rents_idr || {};
-      SEASON_ORDER.forEach(function (k) { var o = { k: k, mine: byS[k] || NaN, med: k === m.season ? num(m.median_night_idr) : NaN, rents: num(ptr[k]), n: k === m.season ? num(m.listings_compared) : NaN };
-        if (o.mine > 0 || o.med > 0 || o.rents > 0) seasons.push(o); });
-    }
-    seasons.sort(function (a, b) { return SEASON_ORDER.indexOf(a.k) - SEASON_ORDER.indexOf(b.k); });
-    // voisines (anonymes)
-    var nbo = d.neighbours && !Array.isArray(d.neighbours) ? d.neighbours : null, nbMed = nbo ? num(pick(nbo, 'median_idr', 'median')) : NaN;
-    var nbs = arr(nbo ? pick(nbo, 'listings', 'rows') : (d.neighbours || m.neighbours)).map(function (n) { var tk30 = pick(n, 'taken_30', 'days_taken_30'); if (tk30 && typeof tk30 === 'object') tk30 = num(tk30.taken) >= 0 && num(tk30.read) > 0 ? Math.round(num(tk30.taken) * 30 / num(tk30.read)) : NaN; var pl0 = pick(n, 'platform', 'source', 'site'); return n && {
-      br: num(pick(n, 'bedrooms', 'br')), dist: num(pick(n, 'distance_m', 'distance', 'dist_m')), plat: platName(pl0),
-      price: num(pick(n, 'price_idr', 'night_idr', 'price_night_idr', 'price', 'median_idr')), rating: num(pick(n, 'rating')), reviews: num(pick(n, 'reviews')),
-      pool: bool(pick(n, 'pool')), taken: num(tk30), label: typeof n.label === 'string' ? n.label : '' }; }).filter(function (n) { return n && n.price > 0; });
-    // calendrier
-    var c = d.calendar || {}, cv = pick(c, 'villa', 'mine', 'listing') || c, cn = pick(c, 'neighbours_median', 'neighbours', 'median', 'sector') || {};
-    var tk = function (o, n, pre) { if (!o || typeof o !== 'object') return NaN; var ob = o[(pre || '') + n]; if (ob && typeof ob === 'object') { var a = num(ob.taken), b = num(pick(ob, 'read', 'of')); return a >= 0 ? Math.round(b > 0 && b !== n ? a * n / b : a) : NaN; } var v = num(pick(o, (pre || '') + 'taken_' + n, (pre || '') + 'days_taken_' + n, 'taken' + n, String(n))); var r = num(pick(o, 'read_' + n, 'days_read_' + n));
-      if (v >= 0 && r > 0 && r !== n) v = v * n / r; return v >= 0 ? Math.round(v) : NaN; };
-    var cal = { me: {}, nb: {}, read: pick(c, 'villa_read_on', 'read_on', 'as_of', 'date', 'updated_on'), days: [] };
-    [30, 60, 90].forEach(function (n) { cal.me[n] = tk(c, n, 'villa_'); if (!(cal.me[n] >= 0)) cal.me[n] = tk(cv, n);
-      cal.nb[n] = tk(c, n, 'neighbours_median_'); ['sector_median_', 'median_', 'neighbours_'].forEach(function (pre) { if (!(cal.nb[n] >= 0)) cal.nb[n] = tk(c, n, pre); }); if (!(cal.nb[n] >= 0)) cal.nb[n] = tk(cn, n); });
-    arr(pick(c, 'next_30', 'days', 'next_days')).forEach(function (x) { if (!x) return; var st = pick(x, 'status', 'state'); var tb = bool(pick(x, 'taken', 'busy', 'booked'));
-      if (tb === undefined && st) tb = /taken|booked|blocked|busy|unavail/i.test(String(st)) ? true : /free|open|avail/i.test(String(st)) ? false : undefined;
-      if (tb !== undefined) cal.days.push({ d: String(pick(x, 'date', 'day') || ''), t: tb }); });
-    // mois par mois
-    var mon = arr(d.monthly && !Array.isArray(d.monthly) ? d.monthly.rows : d.monthly).map(function (x) { if (!x) return null; var a = x.today || {}, b = pick(x, 'unaya', 'managed') || {};
-      return { m: String(pick(x, 'month', 'm', 'ym') || ''), a: num(pick(a, 'owner', 'owner_idr', 'for_owner')), b: num(pick(b, 'owner', 'owner_idr', 'for_owner')), an: num(a.nights), bn: num(b.nights) }; })
-      .filter(function (x) { return x && x.a >= 0 && x.b >= 0; });
-    // annonce
-    var lc = d.listing_check || {}, plats = pick(lc, 'platforms', 'found_on', 'platform');
-    if (Array.isArray(plats)) plats = plats.map(platName);
-    if (typeof plats === 'string') plats = plats.split(/\s*[,+&\/]\s*|\s+and\s+|\s+et\s+/i);
-    var op = bool(lc.one_price), pv = op === true ? false : op === false ? true : bool(pick(lc, 'price_varies', 'variable_prices', 'prices_vary', 'seasonal_prices'));
-    var pm = pick(lc, 'prices', 'price_mode'); if (pv === undefined && typeof pm === 'string') pv = /var|season/i.test(pm) ? true : /single|one|same|unique/i.test(pm) ? false : undefined;
-    if (pv === undefined) { var ks = Object.keys(byS); if (ks.length >= 2) { var vs = ks.map(function (k) { return byS[k]; }); pv = Math.max.apply(null, vs) > Math.min.apply(null, vs); } }
-    var ac = d.activity_code || lc.activity_code || null, kb = ac ? (Array.isArray(ac.kbli) ? ac.kbli : (ac.kbli ? [ac.kbli] : [])).map(String) : null;
-    if (kb && !kb.length && arr(lc.kbli).length) kb = lc.kbli.map(String);
-    var zone = pick(lc, 'zoning', 'zone_villa_ok', 'villa_allowed', 'zone_ok', 'villa_planned'); if (zone && typeof zone === 'object') zone = pick(zone, 'villa_allowed', 'ok');
-    var check = { plats: arr(plats).map(String).filter(Boolean), vary: pv, min: num(pick(lc, 'min_stay_nights', 'min_stay', 'min_nights', 'minimum_stay')), photos: num(pick(lc, 'photos', 'photo_count', 'nb_photos')),
-      kbli: kb, zone: bool(zone), zname: typeof pick(lc, 'zone', 'zone_name') === 'string' ? pick(lc, 'zone', 'zone_name') : '', zcol: lc.zoning && typeof lc.zoning === 'object' ? String(pick(lc.zoning, 'meaning') || '') : '', read: pick(lc, 'read_on', 'as_of') || lastRead };
-    // position (arrondie)
-    var pa = d.position_approx || {}, ce = pick(pa, 'sector_centre', 'sector_center', 'center', 'centre') || {};
-    var pos = { lat: num(pick(pa, 'lat', 'latitude')), lng: num(pick(pa, 'lng', 'lon', 'longitude')) };
-    if (!(isFinite(pos.lat) && isFinite(pos.lng))) pos = { lat: num(pick(ce, 'lat', 'latitude')), lng: num(pick(ce, 'lng', 'lon', 'longitude')) };
-    var cases = Array.isArray(d.cases) && d.cases.length ? d.cases : Array.isArray(d.case) ? d.case : (d.case ? [d.case] : []);
-    return { demo: !!d.demo, updated: d.updated_on,
-      villa: { name: d.villa, area: d.sector, bedrooms: d.bedrooms, rating: d.rating, reviews: d.reviews, photo: d.photo_url },
-      market: { price: price, median: m.median_night_idr, season: T.seasonsL[m.season] || m.season, count: m.listings_compared, as_of: dmy((nbo && nbo.as_of) || d.updated_on), gap_pct: m.gap_pct, nbMed: nbMed, confidence: m.confidence, neighbours: nbs },
-      byS: byS, seasons: seasons, cal: cal, monthly: mon, check: check, pos: pos, cases: cases,
-      estimate: { today: { nights: e.nights, price: e.avg_today }, unaya: { nights: e.nights, price: e.avg_unaya },
-        platform_fee: num(e.platform_fee_pct) / 100, pbjt: num(e.pbjt_pct) / 100, commission: num(e.commission_pct) / 100,
-        pbjt_included: e.pbjt_included !== false, erp: { today: t, unaya: u, money_left: e.money_left } } };
-  }
-
-  // ---------- petits outils SVG ----------
-  function svg(w, h) { var s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 ' + w + ' ' + h); s.setAttribute('width', '100%'); s.setAttribute('role', 'img'); s.style.display = 'block'; s.style.overflow = 'visible'; return s; }
-  function el(s, tag, at, txt) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; s.appendChild(e); return e; }
-  function txt(s, x, y, t, o) { o = o || {}; return el(s, 'text', { x: x, y: y, 'font-family': 'Jost, sans-serif', 'font-size': o.size || 13, fill: o.fill || C.ink, 'text-anchor': o.anchor || 'start', 'font-weight': o.weight || 400 }, t); }
-  function width(box) { return Math.max(300, Math.min(1016, box.clientWidth || (root.clientWidth - 40) || 340)); }
-  function legend(box, items) { box.innerHTML = items.map(function (i) { return '<span><i style="background:' + i[1] + '"></i>' + esc(i[0]) + '</span>'; }).join(''); }
-  var redraw = [];
-  var lastW = 0; window.addEventListener('resize', function () { var w = root.clientWidth; if (Math.abs(w - lastW) < 40) return; lastW = w; redraw.forEach(function (f) { f(); }); });
-
-  // barres horizontales (voisines)
-  function hbars(box, rows, median) {
-    var W = width(box), valW = W < 480 ? 92 : 120, rowH = 44, H = rows.length * rowH + 22, s = svg(W, H), bw = W - valW - 6;
-    var mx = Math.max.apply(null, rows.map(function (r) { return r.p; }).concat(median > 0 ? [median] : [])) * 1.04;
-    rows.forEach(function (r, i) { var y = i * rowH;
-      txt(s, 0, y + 14, r.l, { size: 13, fill: r.me ? C.cui : C.ink, weight: r.me ? 500 : 400 });
-      el(s, 'rect', { x: 0, y: y + 20, width: bw, height: 12, rx: 6, fill: '#F1E9E3' });
-      el(s, 'rect', { x: 0, y: y + 20, width: Math.max(6, r.p / mx * bw), height: 12, rx: 6, fill: r.me ? C.cui : C.gris });
-      txt(s, W, y + 31, mio(r.p), { size: 14, anchor: 'end', weight: r.me ? 500 : 400, fill: r.me ? C.cui : C.ink }); });
-    if (median > 0) { var x = median / mx * bw; el(s, 'line', { x1: x, x2: x, y1: 16, y2: H - 18, stroke: C.aub, 'stroke-width': 2, 'stroke-dasharray': '4 4' }); txt(s, Math.min(Math.max(x, 40), bw - 40), H - 2, T.med + ' ' + mshort(median), { size: 12.5, anchor: 'middle', fill: C.aub, weight: 500 }); }
-    box.innerHTML = ''; box.appendChild(s);
-  }
-  // colonnes groupées
-  function cols(box, groups, series, opts) {
-    opts = opts || {}; var W = width(box), H = opts.h || (W < 480 ? 240 : 300), padL = 40, padB = 26, padT = 18, s = svg(W, H);
-    var mx = 0; groups.forEach(function (g) { g.v.forEach(function (v) { if (v > mx) mx = v; }); }); if (!(mx > 0)) return;
-    var step = niceStep(mx), top = Math.ceil(mx / step) * step, ch = H - padB - padT, gw = (W - padL) / groups.length;
-    for (var y = 0; y <= top + 1; y += step) { var yy = padT + ch - y / top * ch; el(s, 'line', { x1: padL, x2: W, y1: yy, y2: yy, stroke: C.line, 'stroke-width': 1 }); txt(s, padL - 6, yy + 4, mshort(y).replace(/\u00a0?M$/, '') , { size: 11, anchor: 'end', fill: C.mute }); }
-    txt(s, 0, 10, opts.unit || 'M IDR', { size: 11, fill: C.mute });
-    var nS = series.length, inner = Math.min(gw * 0.78, nS * 26), bw = inner / nS;
-    groups.forEach(function (g, i) { var x0 = padL + i * gw + (gw - inner) / 2;
-      g.v.forEach(function (v, j) { if (!(v > 0)) return; var h = v / top * ch; var r = el(s, 'rect', { x: x0 + j * bw + 1, y: padT + ch - h, width: Math.max(2, bw - 2), height: h, rx: 2, fill: series[j] });
-        el(r, 'title', {}, g.l + ' · ' + mio(v)); });
-      txt(s, padL + i * gw + gw / 2, H - 8, g.l, { size: W < 480 && groups.length > 8 ? 10.5 : 12, anchor: 'middle', fill: C.ink }); });
-    box.innerHTML = ''; box.appendChild(s);
-  }
-  function niceStep(mx) { var raw = mx / 4, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p; }
-  // cascade horizontale : revenus → plateformes → PBJT → UNAYA → pour vous
-  function fall(box, c, withCom) {
-    var W = width(box), rows = [[T.gross, 0, c.G, C.aub, mio(c.G)], [T.fee, c.G - c.F, c.G, C.gris, '− ' + mio(c.F)], [T.tax, c.G - c.F - c.X, c.G - c.F, C.gris, '− ' + mio(c.X)]];
-    if (withCom) rows.push([T.com, c.net, c.net + c.C, C.rose, '− ' + mio(c.C)]);
-    rows.push([T.you, 0, c.net, C.cui, mio(c.net)]);
-    var labW = W < 420 ? 86 : 104, valW = W < 420 ? 92 : 110, bw = W - labW - valW - 8, rowH = 30, s = svg(W, rows.length * rowH);
-    rows.forEach(function (r, i) { var y = i * rowH, x1 = labW + r[1] / c.G * bw, x2 = labW + r[2] / c.G * bw;
-      txt(s, 0, y + 19, r[0], { size: 13, weight: i === rows.length - 1 ? 500 : 400 });
-      el(s, 'rect', { x: x1, y: y + 6, width: Math.max(2, x2 - x1), height: 18, rx: 2, fill: r[3] });
-      if (i > 0 && i < rows.length - 1) el(s, 'line', { x1: x1, x2: x1, y1: y + 24, y2: y + 36, stroke: C.mute, 'stroke-width': 1, 'stroke-dasharray': '2 2' });
-      txt(s, W, y + 19, r[4], { size: 13, anchor: 'end', weight: i === rows.length - 1 ? 500 : 400, fill: i === rows.length - 1 ? C.cui : C.ink }); });
-    box.innerHTML = ''; box.appendChild(s);
-  }
-  // carte du secteur (tuiles OpenStreetMap), cercle flou d'environ 1 km, jamais de point exact
-  function map(box, lat, lng, label) {
-    var W = box.clientWidth || 340, H = box.clientHeight || 300, z = 14, n = Math.pow(2, z);
-    var wx = (lng + 180) / 360 * 256 * n, sl = Math.sin(lat * Math.PI / 180), wy = (0.5 - Math.log((1 + sl) / (1 - sl)) / (4 * Math.PI)) * 256 * n;
-    var ox = wx - W / 2, oy = wy - H / 2, html = '';
-    for (var tx = Math.floor(ox / 256); tx <= Math.floor((ox + W) / 256); tx++) for (var ty = Math.floor(oy / 256); ty <= Math.floor((oy + H) / 256); ty++) {
-      // tuiles OpenStreetMap : leur règle d'usage demande l'origine du site (pas l'adresse complète, qui contient le jeton)
-      html += '<img alt="" loading="lazy" referrerpolicy="origin" src="https://tile.openstreetmap.org/' + z + '/' + tx + '/' + ty + '.png" style="left:' + Math.round(tx * 256 - ox) + 'px;top:' + Math.round(ty * 256 - oy) + 'px">';
-    }
-    var r = 1000 / (156543.03 * Math.cos(lat * Math.PI / 180) / n);
-    html += '<span class="dg-map__zone" style="width:' + Math.round(r * 2) + 'px;height:' + Math.round(r * 2) + 'px"></span>';
-    if (label) html += '<span class="dg-map__lab">' + esc(label) + '</span>';
-    box.innerHTML = html;
-  }
+  /* ---------- rendu ---------- */
+  var redraws = [], onReveal = [];
 
   function render(d) {
-    var v = d && d.villa || {}, m = d && d.market || {}, e = d && d.estimate || {};
-    var t0 = e.today || {}, u0 = e.unaya || {};
-    var N0 = num(t0.nights), P0 = num(t0.price), NU = num(u0.nights), PU = num(u0.price);
-    if (!v.name || !(N0 > 0 && P0 > 0 && NU > 0 && PU > 0)) return none();
-    var fee = num(e.platform_fee); if (!(fee >= 0 && fee < 0.5)) fee = 0.15;
-    var tax = num(e.pbjt); if (!(tax >= 0 && tax < 0.5)) tax = 0.10;
-    var com = num(e.commission); if (!(com > 0 && com < 0.5)) com = 0.18;
-    var rN = NU / N0, rP = PU / P0, incl = e.pbjt_included !== false, erp = e.erp || null, touched = false;
-    var name = String(v.name);
-    document.title = (fr ? 'Diagnostic : ' : 'Check-up: ') + name + ' — Unaya Bali';
-    show('ok'); // d'abord afficher, pour que les graphiques connaissent leur largeur
+    var e = d.estimate || {}, m = d.market || {}, nbo = d.neighbours || {}, lc = d.listing_check || {};
+    var tod = e.today || {}, una = e.unaya || {};
+    var name = String(d.villa || ''), parts = name.split(/\s*[|·–—]\s*/), main = parts.shift() || name, sub = parts.join(' · ');
+    var gain = num(e.money_left), tOwn = num(tod.owner), uOwn = num(una.owner);
+    if (!ok(gain) && ok(tOwn) && ok(uOwn)) gain = uOwn - tOwn;
+    var nights = num(e.nights), avgT = num(e.avg_today), avgU = num(e.avg_unaya);
+    var med = num(m.median_night_idr); if (!ok(med)) med = num(nbo.median_idr);
+    var pr = arr(d.prices)[0] || {}, you = num(pr.price_idr);
+    var gap = num(m.gap_pct); if (!ok(gap) && ok(you) && ok(med) && med > 0) gap = Math.round((you / med - 1) * 100);
+    var platforms = arr(lc.platforms).map(plat).filter(Boolean);
+    var only = platforms.length === 1 ? platforms[0] : '';
+    var rating = num(d.rating), nrev = num(d.reviews);
+    var upd = d.updated_on ? new Date(d.updated_on + 'T12:00:00') : null;
+    var feeP = num(e.platform_fee_pct), pbjtP = num(e.pbjt_pct), comP = num(e.commission_pct);
+
+    show('ok');
+    document.title = (fr ? 'Diagnostic : ' : 'Check-up: ') + main + ' — Unaya Bali';
     $('demo').hidden = !d.demo;
-    $('name').textContent = name;
-    if (d.updated) $('date').textContent = T.date(dmy(d.updated));
-    var meta = [];
-    if (v.area) meta.push(String(v.area));
-    if (num(v.bedrooms) > 0) meta.push(v.bedrooms + ' ' + (v.bedrooms == 1 ? T.br1L : T.brL));
-    if (num(v.rating) > 0) meta.push('★ ' + dec(v.rating) + (num(v.reviews) > 0 ? ' (' + v.reviews + ' ' + T.rev + ')' : ''));
-    $('meta').textContent = meta.join(' · ');
-    if (v.photo && /^(https:\/\/|\/assets\/)/.test(v.photo)) { var im = $('photo'); im.alt = name; im.src = v.photo; im.hidden = false; im.onerror = function () { im.hidden = true; }; }
+    $('name').innerHTML = esc(main) + (sub ? '<em style="display:block;font-style:italic;font-size:.5em;line-height:1.3;margin-top:.35em;color:rgba(255,255,255,.82)">' + esc(sub) + '</em>' : '');
+    if (upd && !isNaN(upd)) $('date').textContent = T.fullDate(upd);
+    var meta = [d.sector, ok(num(d.bedrooms)) ? T.bed(num(d.bedrooms)) : '', ok(rating) ? '★ ' + rating.toLocaleString(L) + (ok(nrev) ? ' · ' + T.reviews(nrev) : '') : ''].filter(Boolean);
+    $('meta').innerHTML = meta.map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('');
+    var img = $('photo');
+    if (d.photo_url && /^(https:\/\/|\/)/.test(d.photo_url)) { img.src = d.photo_url; img.hidden = false; img.onerror = function () { img.hidden = true; }; }
+
+    // gain du héros (compteur)
+    var gEl = $('gain');
+    if (ok(gain) && gain > 0) {
+      var target = gain, t0 = null, fmt = function (v) { return '+\u00a0' + mio(v); };
+      gEl.textContent = fmt(reduce ? target : 0);
+      if (!reduce) requestAnimationFrame(function step(ts) { if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / 1800), k = 1 - Math.pow(1 - p, 4); gEl.textContent = fmt(target * k); if (p < 1) requestAnimationFrame(step); else gEl.textContent = fmt(target); });
+    } else root.querySelector('.dx-hero__fig').hidden = true;
+
+    // WhatsApp + formulaire
+    var waNum = String(d.whatsapp || '+62 851 9021 1324').replace(/\D/g, '') || '6285190211324';
+    var waHref = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(T.wa(main));
+    $('wa').href = waHref; $('wa2').href = waHref;
     $('fvilla').value = name; $('ftoken').value = d.demo ? 'demo' : tok;
-    $('wa').href = $('wa2').href = 'https://wa.me/6285190211324?text=' + encodeURIComponent(T.wa(name));
-    var mp = num(m.price), md = num(m.median), gap = NaN;
-    if (m.gap_pct != null && isFinite(num(m.gap_pct))) gap = -num(m.gap_pct); // même % que l'ERP (positif = sous la médiane)
-    else if (mp > 0 && md > 0) gap = Math.round((1 - mp / md) * 100);
-    var gs = function (x) { return dec(Math.abs(x)); };
-    var cal = d.cal || { me: {}, nb: {}, days: [] }, ck = d.check || {};
 
-    // 4) prix face aux voisines
-    var nbs = arr(m.neighbours);
-    var nbRows = function () {
-      var rows = nbs.slice(0, 12).map(function (n, i) {
-        var l = n.label || [T.villa + (n.br > 0 ? ' ' + n.br + ' ' + T.br : ''), n.dist >= 0 ? (n.dist >= 1000 ? dec(Math.round(n.dist / 100) / 10) + ' km' : Math.round(n.dist / 100) * 100 + ' m') : '', n.plat || ''].filter(Boolean).join(' · ');
-        return { l: l || (T.villa + ' ' + (i + 1)), p: n.price }; });
-      if (mp > 0) rows.push({ l: T.me, p: mp, me: true });
-      rows.sort(function (a, b) { return a.p - b.p; }); return rows; };
-    if (nbs.length || (mp > 0 && md > 0)) {
-      var drawNb = function () { var rows = nbRows(); if (!nbs.length && md > 0) rows.push({ l: T.medL, p: md }); hbars($('nbchart'), rows, nbs.length ? (m.nbMed > 0 ? m.nbMed : md) : NaN); };
-      $('s-nb').hidden = false; drawNb(); redraw.push(drawNb);
-      if (isFinite(gap) && gap !== 0) { $('gap').textContent = gap > 0 ? T.below(gs(gap)) : T.above(gs(gap)); $('gap').hidden = false; }
-      $('mktnote').textContent = T.mnote(num(m.count) > 0 ? m.count : (nbs.length || 0), m.as_of ? String(m.as_of) : '', m.season ? String(m.season) : '');
+    /* bandeau de chiffres */
+    var led = [];
+    if (ok(gap)) led.push([T.led[0][0], (gap > 0 ? '+' : '−') + Math.abs(gap) + (fr ? '\u00a0%' : '%'), ok(you) && ok(med) ? T.led[0][1](gap, idr(you), idr(med)) : '', gap < 0]);
+    if (ok(tOwn) && ok(uOwn) && tOwn > 0) led.push([T.led[1][0], '+' + Math.round((uOwn / tOwn - 1) * 100) + (fr ? '\u00a0%' : '%'), T.led[1][1](mio(tOwn), mio(uOwn)), true]);
+    if (ok(avgT) && ok(avgU) && avgT > 0) led.push([T.led[2][0], '+' + Math.round((avgU / avgT - 1) * 100) + (fr ? '\u00a0%' : '%'), T.led[2][1](idr(avgT), idr(avgU)), false]);
+    if (ok(rating)) led.push([T.led[3][0], '★\u00a0' + rating.toLocaleString(L), ok(nrev) ? (rating >= 4.8 ? T.led[3][1](nrev) : T.reviews(nrev)) : '', false]);
+    if (led.length >= 2) {
+      $('ledger').innerHTML = led.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd' + (r[3] ? ' class="is-cu"' : '') + '>' + esc(r[1]) + '</dd>' + (r[2] ? '<small>' + esc(r[2]) + '</small>' : '') + '</div>'; }).join('');
+      $('ledger').style.gridTemplateColumns = 'repeat(' + led.length + ',1fr)';
+      if (led.length === 4) $('ledger').style.gridTemplateColumns = '';
+      $('s-ledger').hidden = false;
     }
 
-    // 5) prix par saison
-    var ss = arr(d.seasons).filter(function (s) { return s.mine > 0 || s.med > 0 || s.rents > 0; });
-    if (ss.length >= 2 && ss.some(function (s) { return s.med > 0 || s.rents > 0; })) {
-      var hasM = ss.some(function (s) { return s.mine > 0; }), hasD = ss.some(function (s) { return s.med > 0; }), hasR = ss.some(function (s) { return s.rents > 0; });
-      var series = [], lg = [];
-      if (hasM) { series.push(C.cui); lg.push([T.lgMine, C.cui]); } if (hasD) { series.push(C.gris); lg.push([T.lgMed, C.gris]); } if (hasR) { series.push(C.aub); lg.push([T.lgRents, C.aub]); }
-      legend($('selegend'), lg);
-      var drawSe = function () { cols($('sechart'), ss.map(function (s) { var vv = []; if (hasM) vv.push(s.mine); if (hasD) vv.push(s.med); if (hasR) vv.push(s.rents); return { l: T.seasons[s.k] || s.k, v: vv }; }), series); };
-      $('s-seasons').hidden = false; drawSe(); redraw.push(drawSe);
-      var worst = null; ss.forEach(function (s) { var ref = s.rents > 0 ? s.rents : s.med; if (s.mine > 0 && ref > s.mine && (!worst || ref - s.mine > worst.d)) worst = { k: s.k, d: ref - s.mine }; });
-      if (worst) { $('setake').textContent = T.seTake(T.seasonsL[worst.k] || worst.k, mio(worst.d)); $('setake').hidden = false; }
-      else if (hasM) { $('setake').textContent = T.seOk; $('setake').hidden = false; }
-      $('senote').textContent = T.seNote(Math.max.apply(null, ss.map(function (s) { return s.n > 0 ? s.n : 0; })) || 0);
+    /* 01 essentiel */
+    if (ok(tOwn) && ok(uOwn)) {
+      $('sumlead').innerHTML = T.sumlead({ great: ok(rating) && rating >= 4.8, gap: ok(gap) ? gap : 0, only: only, gain: mio(gain) });
+      $('vsT').textContent = mio(tOwn); $('vsU').textContent = mio(uOwn);
+      if (ok(nights)) { $('vsTs').textContent = T.perYear + ' · ' + T.yearSub(nights, ok(avgT) ? idr(avgT) : '—'); $('vsUs').textContent = T.perYear + ' · ' + T.yearSub(nights, ok(avgU) ? idr(avgU) : '—'); }
+      else { $('vsTs').textContent = T.perYear; $('vsUs').textContent = T.perYear; }
+      var mx = Math.max(tOwn, uOwn);
+      onReveal.push([$('s-sum'), function () { $('vsTb').style.width = (tOwn / mx * 100) + '%'; $('vsUb').style.width = (uOwn / mx * 100) + '%'; }]);
+      if (ok(nights) && ok(feeP)) $('sumfoot').textContent = T.sumfoot(nights, pc(feeP), pc(ok(pbjtP) ? pbjtP : 10), pc(ok(comP) ? comP : 18));
+      $('s-sum').hidden = false;
     }
 
-    // 6) calendrier
-    var calN = [30, 60, 90].filter(function (n) { return cal.me[n] >= 0; });
-    if (calN.length || cal.days.length) {
-      $('s-cal').hidden = false;
-      if (calN.length) {
-        var drawCal = function () {
-          var box = $('calchart'), W = width(box), hasNb = calN.some(function (n) { return cal.nb[n] >= 0; }), rowH = hasNb ? 74 : 50, s = svg(W, calN.length * rowH + 20), bw = W - 70;
-          calN.forEach(function (n, i) { var y = i * rowH; txt(s, 0, y + 14, T.calD(n), { size: 13, weight: 500 });
-            [[T.calYou, cal.me[n], C.cui], hasNb ? [T.calNb, cal.nb[n], C.gris] : null].forEach(function (r, j) { if (!r || !(r[1] >= 0)) return; var yy = y + 22 + j * 24;
-              el(s, 'rect', { x: 0, y: yy, width: bw, height: 14, rx: 3, fill: '#F1E9E3' }); el(s, 'rect', { x: 0, y: yy, width: Math.max(3, r[1] / n * bw), height: 14, rx: 3, fill: r[2] });
-              txt(s, W, yy + 12, r[1] + ' / ' + n, { size: 13, anchor: 'end', fill: j ? C.ink : C.cui, weight: j ? 400 : 500 }); }); });
-          var ly = calN.length * rowH + 12; el(s, 'rect', { x: 0, y: ly - 9, width: 10, height: 10, fill: C.cui }); txt(s, 16, ly, T.calYou, { size: 12 });
-          if (hasNb) { el(s, 'rect', { x: 70, y: ly - 9, width: 10, height: 10, fill: C.gris }); txt(s, 86, ly, T.calNb, { size: 12 }); }
-          box.innerHTML = ''; box.appendChild(s); };
-        drawCal(); redraw.push(drawCal);
-      }
-      if (cal.days.length) { var dh = '';
-        cal.days.slice(0, 30).forEach(function (x) { var dt = x.d.match(/^(\d{4})-(\d{2})-(\d{2})/); dh += '<span class="' + (x.t ? 'on' : '') + '" title="' + esc(dmy(x.d)) + ' · ' + (x.t ? T.taken : T.free) + '">' + (dt ? Number(dt[3]) : '') + '</span>'; });
-        $('days').innerHTML = dh + '<p class="dg-days__lg"><span class="on"></span>' + T.taken + '<span></span>' + T.free + '</p>'; $('days').hidden = false; }
-      if (cal.me[30] >= 0 && cal.nb[30] >= 0) { $('caltake').textContent = T.calTake(cal.me[30], cal.nb[30]); $('caltake').hidden = false; }
-      $('calnote').textContent = T.calNote(cal.read ? dmy(cal.read) : '');
+    /* 02 voisines */
+    var nbs = arr(nbo.listings).map(function (n) { return { p: num(n.price_idr), dist: num(n.distance_m), plat: plat(n.platform), r: num(n.rating), rv: num(n.reviews), pool: !!n.pool }; }).filter(function (n) { return ok(n.p) && n.p > 0; });
+    if (nbs.length >= 3) {
+      var maxd = Math.max.apply(null, nbs.map(function (n) { return ok(n.dist) ? n.dist : 0; }));
+      var sName = T.seasonS[nbo.season || m.season] || T.seasonS.low;
+      $('nblead').innerHTML = esc(T.nblead(nbs.length, Math.max(1, Math.ceil(maxd / 1000)), ok(num(d.bedrooms)) ? (fr ? 'de ' : 'with ') + T.bed(num(d.bedrooms)) : ''));
+      $('nbfoot').textContent = T.nbfoot(dmy(nbo.as_of), sName);
+      $('nblegend').innerHTML = '<span class="dx-key dx-key--a dx-key--dot">' + T.nbYou + (ok(you) ? ' · ' + idr(you) : '') + '</span><span class="dx-key dx-key--t dx-key--dot">' + T.nbOther + '</span>' + (ok(med) ? '<span class="dx-key dx-key--line">' + T.nbMed + ' · ' + idr(med) + '</span>' : '');
+      var drawNb = function (anim) { dotStrip($('nbchart'), nbs, you, med, gap, anim); };
+      redraws.push(drawNb);
+      onReveal.push([$('s-nb'), function () { drawNb(true); }]);
+      $('s-nb').hidden = false;
     }
 
-    // 7) carte du secteur
-    var pos = d.pos || {};
-    if (isFinite(pos.lat) && isFinite(pos.lng) && Math.abs(pos.lat) <= 85) {
-      var lat = Math.round(pos.lat * 100) / 100, lng = Math.round(pos.lng * 100) / 100; // jamais plus précis qu'environ 1 km
-      $('s-map').hidden = false; var drawMap = function () { map($('map'), lat, lng, v.area ? String(v.area) : ''); }; drawMap(); redraw.push(drawMap);
+    /* 03 saisons */
+    var order = ['low', 'mid', 'high', 'very_high', 'christmas'];
+    var srows = arr((d.seasons || {}).rows).map(function (r) { return { k: r.season, rent: num(r.price_that_rents_idr), med: num(r.market_median_idr), you: num(r.villa_price_idr), on: r.villa_read_on }; }).filter(function (r) { return T.season[r.k] && ok(r.rent); });
+    srows.sort(function (a, b) { return order.indexOf(a.k) - order.indexOf(b.k); });
+    if (srows.length >= 2) {
+      var smax = Math.max.apply(null, srows.map(function (r) { return Math.max(r.rent, ok(r.you) ? r.you : 0, ok(r.med) ? r.med : 0); })) * 1.06;
+      var h = '<div class="dx-se">' + srows.map(function (r) {
+        return '<div class="dx-se__row"><p class="dx-se__n">' + esc(T.season[r.k]) + '<small>' + esc(T.when[r.k]) + '</small></p><div class="dx-se__track"><i class="dx-se__bar" data-w="' + (r.rent / smax * 100) + '"></i>' + (ok(r.med) ? '<i class="dx-se__med" style="left:' + (r.med / smax * 100) + '%"></i>' : '') + (ok(r.you) ? '<i class="dx-se__you" style="left:' + (r.you / smax * 100) + '%" title="' + esc(T.seYou + ' · ' + idr(r.you)) + '"></i>' : '') + '</div><p class="dx-se__v">' + grp(r.rent) + '<small>IDR ' + T.night + '</small></p></div>';
+      }).join('') + '</div><div class="dx-se__legend"><span class="dx-key dx-key--u">' + T.seRent + '</span>' + (srows.some(function (r) { return ok(r.you); }) ? '<span class="dx-key dx-key--a dx-key--dot">' + T.seYou + '</span>' : '') + (srows.some(function (r) { return ok(r.med); }) ? '<span class="dx-key dx-key--line" style="--c:var(--ink2)">' + T.seMed + '</span>' : '') + '</div>';
+      $('sechart').innerHTML = h;
+      var yr = srows.filter(function (r) { return ok(r.you); })[0];
+      $('sefoot').innerHTML = T.sefoot({ you: yr ? esc(idr(yr.you)) : '', ys: yr ? T.seasonS[yr.k] : '', yd: yr ? dmy(yr.on || pr.read_on) : '', miss: srows.filter(function (r) { return !ok(r.you); }).length > 0 });
+      onReveal.push([$('s-se'), function () { root.querySelectorAll('.dx-se__bar').forEach(function (b, i) { setTimeout(function () { b.style.width = b.getAttribute('data-w') + '%'; }, reduce ? 0 : i * 120); }); }]);
+      $('s-se').hidden = false;
     }
 
-    // 8) mois par mois
-    var mon = arr(d.monthly);
-    if (mon.length >= 6) {
-      legend($('molegend'), [[T.moToday, C.gris], [T.moUnaya, C.aub]]);
-      var mlab = function (s, short) { var x = s.match(/^(\d{4})-(\d{2})/); if (!x) return s; var dt = new Date(Number(x[1]), Number(x[2]) - 1, 15); var l = dt.toLocaleDateString(fr ? 'fr-FR' : 'en-US', { month: 'short' }).replace('.', ''); return short ? l.charAt(0).toUpperCase() : l; };
-      var drawMo = function () { var W = width($('mochart')); cols($('mochart'), mon.slice(0, 12).map(function (x) { return { l: mlab(x.m, W < 560), v: [x.a, x.b] }; }), [C.gris, C.aub]); };
-      $('s-month').hidden = false; drawMo(); redraw.push(drawMo);
-      var sa = mon.slice(0, 12).reduce(function (s, x) { return s + x.a; }, 0), sb = mon.slice(0, 12).reduce(function (s, x) { return s + x.b; }, 0);
-      $('motake').textContent = T.moTake(mio(sa), mio(sb)); $('motake').hidden = false;
+    /* 04 mois par mois */
+    var mo = d.monthly || {}, mrows = arr(mo.rows).map(function (r) { var mm = String(r.month || '').match(/-(\d{2})$/); return { i: mm ? +mm[1] - 1 : -1, n: num(r.nights), t: num((r.today || {}).owner), u: num((r.unaya || {}).owner) }; }).filter(function (r) { return r.i >= 0 && ok(r.t) && ok(r.u); });
+    if (mrows.length >= 6) {
+      var st = 0, su = 0, best = mrows[0];
+      mrows.forEach(function (r) { st += r.t; su += r.u; if (r.u - r.t > best.u - best.t) best = r; });
+      $('molead').innerHTML = T.molead(esc(mio(st)), esc(mio(su)), T.monthsL[best.i]);
+      $('mofoot').textContent = T.mofoot(mo.year || '');
+      var drawMo = function (anim) { columns($('mochart'), mrows, anim); };
+      redraws.push(drawMo);
+      onReveal.push([$('s-mo'), function () { drawMo(true); }]);
+      $('s-mo').hidden = false;
     }
 
-    // 9) estimation sur un an (curseurs = vos chiffres d'aujourd'hui ; colonne UNAYA = mêmes écarts que l'estimation de l'ERP)
-    var sn = $('n'), sp = $('p');
-    var pmin = Math.max(100000, Math.floor(Math.min(P0, PU) * 0.4 / 50000) * 50000), pmax = Math.ceil(Math.max(P0, PU) * 2 / 50000) * 50000;
-    sp.min = pmin; sp.max = pmax; sp.value = P0; sn.value = Math.min(330, Math.max(30, N0));
-    $('hyp').textContent = T.hyp(P(fee), P(tax), P(com), T.dn(Math.round((rN - 1) * 100)), T.dp(Math.round((rP - 1) * 100)));
-    function col(n, p, withCom, G0) {
-      var G = G0 > 0 ? G0 : n * p, F = G * fee, X = incl ? G * tax / (1 + tax) : G * tax, base = G - F - X, Cm = withCom ? base * com : 0;
-      return { n: n, p: p, G: G, F: F, X: X, C: Cm, net: base - Cm };
+    /* 05 où va l'argent */
+    var fT = [num(tod.platform_fees), num(tod.pbjt), num(tod.unaya_commission) || 0, num(tod.owner)], fU = [num(una.platform_fees), num(una.pbjt), num(una.unaya_commission), num(una.owner)];
+    if (fT.concat(fU).every(ok) && ok(num(tod.gross)) && ok(num(una.gross))) {
+      var gT = num(tod.gross), gU = num(una.gross), gM = Math.max(gT, gU);
+      var bar = function (vals, g, lbl) {
+        return '<div class="dx-flow__row"><p class="dx-flow__lbl">' + esc(lbl) + '<b>' + esc(mio(g)) + '</b></p><div class="dx-flow__bar" data-w="' + (g / gM * 100) + '">' + vals.map(function (v, i) {
+          if (!(v > 0)) return '';
+          var share = v / g;
+          return '<span class="dx-f' + (i + 1) + '" style="flex:' + share + '" data-tip="' + esc('<b>' + T.flowK[i] + '</b><br>' + mio(v) + ' · ' + pc(share * 100)) + '">' + (share >= 0.11 ? '<b>' + esc(mshort(v)) + '</b>' + esc(T.flowK[i]) : '') + '</span>';
+        }).join('') + '</div></div>';
+      };
+      $('flow').innerHTML = '<div class="dx-flow">' + bar(fT, gT, T.flowRows[0]) + bar(fU, gU, T.flowRows[1]) + '</div>';
+      $('flowlegend').innerHTML = T.flowK.map(function (k, i) { return '<span class="dx-key" style="--c:' + ['#B9ADA6', '#9A8D95', 'var(--cu)', 'var(--aub)'][i] + '">' + esc(k) + '</span>'; }).join('');
+      $('flow').querySelectorAll('[data-tip]').forEach(function (s) { hover(s, s.getAttribute('data-tip')); });
+      if (ok(nights)) $('flowfoot').textContent = T.flowfoot(nights, mio(gT), mio(gU), mio(fT[3]), mio(fU[3]));
+      onReveal.push([$('s-flow'), function () { root.querySelectorAll('.dx-flow__bar').forEach(function (b, i) { setTimeout(function () { b.style.width = b.getAttribute('data-w') + '%'; }, reduce ? 0 : i * 250); }); }]);
+      $('s-flow').hidden = false;
     }
-    function html(c, withCom) {
-      var r = function (l, val, cls) { return '<div class="dg-row' + (cls ? ' ' + cls : '') + '"><span>' + l + '</span><span>' + val + '</span></div>'; };
-      return r(grp(c.n) + ' ' + T.nights + ' × ' + mio(c.p), '') +
-        r(T.gross, mio(c.G)) + r(T.fee + ' ' + P(fee), '− ' + mio(c.F)) + r(T.tax + ' ' + P(tax), '− ' + mio(c.X)) +
-        r(T.com + ' ' + P(com), withCom ? '− ' + mio(c.C) : '—') + r(T.you, mio(c.net), 'dg-row--tot');
+
+    /* 06 simulateur */
+    if (ok(tOwn) && ok(uOwn) && ok(nights) && nights > 0) {
+      var r = $('simr'), upd2 = function () {
+        var n = +r.value, a = tOwn * n / nights, b = uOwn * n / nights;
+        $('simn').textContent = n; $('simocc').textContent = T.occ(Math.round(n / 365 * 100));
+        $('simT').textContent = mio(a); $('simU').textContent = mio(b); $('simG').textContent = '+\u00a0' + mio(b - a);
+        r.style.setProperty('--p', ((n - r.min) / (r.max - r.min) * 100) + '%');
+      };
+      r.min = Math.max(30, Math.round(nights * 0.45 / 5) * 5); r.max = Math.min(340, Math.round(nights * 1.5 / 5) * 5); r.value = Math.round(nights / 5) * 5;
+      r.addEventListener('input', upd2); upd2();
+      $('s-sim').hidden = false;
     }
-    var cur = null, firstGain = NaN;
-    function update() {
-      var n = touched ? Number(sn.value) : N0, p = touched ? Number(sp.value) : P0, a, b;
-      if (!touched && erp && num(erp.today && erp.today.gross) > 0 && num(erp.unaya && erp.unaya.gross) > 0) {
-        a = col(N0, P0, false, num(erp.today.gross)); b = col(NU, PU, true, num(erp.unaya.gross));
-        if (num(erp.today.owner) >= 0) a.net = num(erp.today.owner);
-        if (num(erp.unaya.owner) >= 0) b.net = num(erp.unaya.owner);
-        ['platform_fees', 'pbjt', 'unaya_commission'].forEach(function (k, i) { var key = ['F', 'X', 'C'][i]; if (num(erp.today[k]) >= 0 && key !== 'C') a[key] = num(erp.today[k]); if (num(erp.unaya[k]) >= 0) b[key] = num(erp.unaya[k]); });
-      } else if (!touched) { a = col(N0, P0, false); b = col(NU, PU, true); }
-      else { a = col(n, p, false); b = col(Math.min(330, Math.round(n * rN)), Math.round(p * rP / 10000) * 10000, true); }
-      $('nout').textContent = grp(n) + ' ' + T.nights; $('pout').textContent = idr(p);
-      $('today').innerHTML = html(a, false); $('unaya').innerHTML = html(b, true);
-      var gain = (!touched && erp && num(erp.money_left) >= 0) ? num(erp.money_left) : b.net - a.net;
-      if (!touched) firstGain = gain;
-      $('gain').textContent = gain > 0 ? '+ ' + mio(gain) : T.gainNeg;
-      cur = [a, b]; drawFall();
+
+    /* 07 annonce */
+    var items = [], C = T.chk;
+    if (platforms.length) items.push(platforms.length === 1 ? C.plat1(platforms[0]) : C.platN(platforms.join(', ')));
+    if (ok(gap)) items.push(C.price(gap));
+    var ac = lc.activity_code || d.activity_code || {}, kb = arr(ac.kbli).map(String), st2 = String(ac.status || ac.shown || '');
+    if (/55203/.test(st2) || kb.indexOf('55203') >= 0) items.push(C.cOk('55203'));
+    else if (/55193/.test(st2) || kb.indexOf('55193') >= 0) items.push(C.c55193);
+    else if (ac.status || ac.shown || kb.length === 0 && (lc.activity_code)) items.push(C.cNone);
+    if (ac.nib_shown === true) items.push(C.nib);
+    if (ok(rating) && ok(nrev)) items.push(C.rate(rating.toLocaleString(L), nrev));
+    var z = lc.zoning;
+    if (z && z.villa_allowed) items.push(String(z.villa_allowed).toLowerCase() === 'yes' ? C.zoneOk : C.zoneNo(C.zm[z.meaning] || z.meaning || ''));
+    if (items.length >= 2) {
+      var ordr = { bad: 0, warn: 1, ok: 2 };
+      items.sort(function (a, b) { return ordr[a[2]] - ordr[b[2]]; });
+      $('check').innerHTML = items.map(function (it) { return '<li class="' + it[2] + '"><i aria-hidden="true">' + (it[2] === 'ok' ? '✓' : it[2] === 'warn' ? '!' : '✕') + '</i><div><b>' + esc(it[0]) + '</b><span>' + esc(it[1]) + '</span><br><em>' + esc(it[3]) + '</em></div></li>'; }).join('');
+      $('checkfoot').textContent = T.checkfoot(dmy(lc.as_of), z && z.source ? z.source + (z.checked_on ? (fr ? ', consulté le ' : ', checked on ') + dmy(z.checked_on) : '') : '');
+      $('s-check').hidden = false;
     }
-    function drawFall() { if (!cur) return; if (cur[0].G > 0) fall($('fall0'), cur[0], false); if (cur[1].G > 0) fall($('fall1'), cur[1], true); }
-    redraw.push(drawFall);
-    var go = function () { touched = true; update(); };
-    sn.addEventListener('input', go); sp.addEventListener('input', go);
-    update();
 
-    // 2) résumé en 4 chiffres
-    var tiles = [];
-    if (isFinite(gap)) tiles.push([gap === 0 ? '0' : (gap > 0 ? '−' : '+') + gs(gap) + (fr ? '\u00a0%' : '%'), T.tPrice, gap > 0 ? T.tPriceUnder : gap < 0 ? T.tPriceOver : T.tPriceEq]);
-    if (cal.me[30] >= 0) tiles.push([cal.me[30] + ' / 30', T.tNights, cal.nb[30] >= 0 ? T.tNightsSub(cal.nb[30] + ' / 30') : '']);
-    if (firstGain > 0) tiles.push(['+ ' + mio(firstGain), T.tGain, '']);
-    if (num(v.rating) > 0) tiles.push(['★ ' + dec(v.rating), T.tRating, num(v.reviews) > 0 ? v.reviews + ' ' + T.rev : '']);
-    if (tiles.length >= 2) { $('tiles').innerHTML = tiles.map(function (x) { return '<div class="dg-tile"><strong>' + esc(x[0]) + '</strong><span>' + esc(x[1]) + '</span>' + (x[2] ? '<small>' + esc(x[2]) + '</small>' : '') + '</div>'; }).join(''); $('s-tiles').hidden = false; }
+    /* 08 secteur */
+    var facts = [], pos = d.position_approx || {}, lat = num(pos.lat), lng = num(pos.lng);
+    if (ok(med)) facts.push([T.facts.med[0], idr(med), T.facts.med[1](T.seasonS[nbo.season || 'low'])]);
+    if (nbs.length) facts.push([T.facts.n[0], String(nbs.length), T.facts.n[1](ok(num(d.bedrooms)) ? T.bed(num(d.bedrooms)) : '')]);
+    var cal = (d.calendar || {}).sector_median_30;
+    if (cal && ok(num(cal.taken)) && ok(num(cal.of))) facts.push([T.facts.cal[0], num(cal.taken).toLocaleString(L) + ' / ' + num(cal.of), T.facts.cal[1](num(cal.taken), num(cal.of), num(cal.listings) || '—'), Math.round(num(cal.taken)), num(cal.of)]);
+    if (facts.length >= 2) {
+      $('arealead').innerHTML = T.arealead(esc(d.sector || ''), nbs.length, ok(num(d.bedrooms)) ? (fr ? 'de ' : '') + T.bed(num(d.bedrooms)) : '', Math.max(1, Math.ceil(Math.max.apply(null, nbs.map(function (n) { return ok(n.dist) ? n.dist : 0; }).concat([0])) / 1000)));
+      $('areafacts').innerHTML = facts.map(function (f) { var days = ''; if (f[4]) { days = '<div class="dx-days" aria-hidden="true">'; for (var i = 0; i < f[4]; i++) days += '<i' + (i < f[3] ? ' class="on"' : '') + '></i>'; days += '</div>'; } return '<div class="dx-fact"><p>' + esc(f[0]) + '</p><strong>' + esc(f[1]) + '</strong><small>' + esc(f[2]) + '</small>' + days + '</div>'; }).join('');
+      if (ok(lat) && ok(lng)) { $('map').hidden = false; onReveal.push([$('s-area'), function () { map($('map'), lat, lng); }]); }
+      $('s-area').hidden = false;
+    }
 
-    // 3) l'annonce vue par un voyageur
-    var li = [], add = function (c, t) { li.push('<li class="dg-ck--' + c + '"><i aria-hidden="true"></i><span>' + esc(t) + '</span></li>'); };
-    var pl = ck.plats || [];
-    if (pl.length) { var low = pl.join(' ').toLowerCase(); if (/airbnb/.test(low) && /booking/.test(low)) add('g', T.ck.both); else add('o', T.ck.one(pl.join(', '))); }
-    if (ck.vary === true) add('g', T.ck.vary); else if (ck.vary === false) add('r', T.ck.single);
-    if (ck.min > 0) add(ck.min <= 2 ? 'g' : ck.min <= 4 ? 'o' : 'r', T.ck.min(ck.min));
-    if (ck.photos > 0) add(ck.photos >= 20 ? 'g' : 'o', T.ck.photos(ck.photos));
-    var kb = ck.kbli;
-    if (kb) { if (kb.indexOf('55203') >= 0) add('g', T.ck.c55203); else if (kb.indexOf('55193') >= 0) add('o', T.ck.c55193); else if (!kb.length) add('r', T.ck.cNone); else add('o', T.ck.cOther(kb.join(', '))); }
-    if (ck.zone === true) add('g', T.ck.zoneOk(ck.zname)); else if (ck.zone === false) add('o', T.ck.zoneNo(ck.zname));
-    if (li.length >= 2) { $('check').innerHTML = li.join(''); $('checknote').textContent = T.ck.note(ck.read ? dmy(ck.read) : ''); $('s-check').hidden = false; }
+    /* 09 actions */
+    var acts = [], A = T.acts;
+    if (ok(gap) && gap <= -5 && ok(you)) acts.push(A.price(idr(you), gap, ok(avgT) ? idr(avgT) : '', ok(avgU) ? idr(avgU) : ''));
+    if (only) acts.push(A.plat(only));
+    if (/55193/.test(st2) || kb.indexOf('55193') >= 0) acts.push(A.code);
+    else if (items.some(function (it) { return it === C.cNone; })) acts.push(A.cNone);
+    if (acts.length < 3) acts.push(A.care);
+    if (acts.length < 3) acts.push(A.photos);
+    $('acts').innerHTML = acts.slice(0, 3).map(function (a) { return '<li><h3>' + esc(a[0]) + '</h3><p>' + esc(a[1]) + '</p>' + (a[2] && !/→ $/.test(a[2]) ? '<p class="dx-acts__fx">' + esc(a[2]) + '</p>' : '') + '</li>'; }).join('');
+    $('s-act').hidden = false;
 
-    // 10) code d'activité (seulement si 55193 ou aucun code)
-    if (kb && kb.indexOf('55203') < 0 && (kb.indexOf('55193') >= 0 || !kb.length)) { $('code').innerHTML = (kb.length ? T.code55193 : T.codeNone) + T.codeEnd; $('s-code').hidden = false; }
+    /* méthode */
+    var M = T.meth, ml = [];
+    if (upd && !isNaN(upd)) ml.push(M.upd(T.fullDate(upd)));
+    if (nbs.length) ml.push(M.nb(nbs.length, dmy(nbo.as_of)));
+    if (ok(you)) ml.push(M.you(idr(you), dmy(pr.read_on)));
+    if (m.confidence) ml.push(M.conf(m.confidence));
+    if (ok(feeP)) ml.push(M.fees(pc(feeP), pc(ok(pbjtP) ? pbjtP : 10), pc(ok(comP) ? comP : 18)));
+    ml.push(M.pub); ml.push(M.note);
+    $('method').innerHTML = ml.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
+    $('pdf').addEventListener('click', function () { root.querySelectorAll('.dx-rv').forEach(function (x) { x.classList.add('is-in'); }); onReveal.forEach(function (o) { if (!o[2]) { o[1](); o[2] = 1; } }); setTimeout(function () { window.print(); }, 400); });
 
-    // 11) ce qu'on changerait en premier : l'effet chiffré seulement quand les données le donnent
-    var fx = function (k, t) { if (t) { $(k).textContent = t; $(k).hidden = false; } };
-    fx('fx1', firstGain > 0 ? T.fx1(mio(firstGain)) : (isFinite(gap) && gap > 0 ? T.fx1gap(gs(gap)) : ''));
-    if (pl.length && !(/airbnb/i.test(pl.join(' ')) && /booking/i.test(pl.join(' ')))) fx('fx2', T.fx2(pl.join(', ')));
-    if (cal.me[30] >= 0 && cal.nb[30] >= 0) fx('fx3', T.fx3(30 - cal.me[30], 30 - cal.nb[30]));
+    /* apparition au défilement + graphiques */
+    var secs = root.querySelectorAll('.dx-sec:not([hidden]) .dx-wrap, .dx-ledger:not([hidden]), .dx-cta .dx-wrap');
+    secs.forEach(function (s) { s.classList.add('dx-rv'); });
+    var fire = function (target) { onReveal.forEach(function (o) { if (!o[2] && (o[0] === target || o[0].contains(target) || target.contains(o[0]))) { o[2] = 1; o[1](); } }); };
+    if ('IntersectionObserver' in window && !reduce) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); fire(en.target); io.unobserve(en.target); } }); }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
+      secs.forEach(function (s) { io.observe(s); });
+    } else { secs.forEach(function (s) { s.classList.add('is-in'); fire(s); }); }
 
-    // période « 2026-10 → 2026-11 » → « oct. 2026 – nov. 2026 » ; note de l'ERP (en anglais, technique) → phrase courte dans la langue de la page
-    var period = function (p) { return p.replace(/(\d{4})-(\d{2})/g, function (_, y, mm) { return new Date(Number(y), Number(mm) - 1, 15).toLocaleDateString(fr ? 'fr-FR' : 'en-US', { month: 'long', year: 'numeric' }); }).replace(/\s*(→|->)\s*/, ' – '); };
-    var vname = function (v) { v = String(v); return /^yuga\b/i.test(v) ? 'YUGA Bali' : /^suma\b/i.test(v) ? 'SUMA Bali' : v; }; // noms officiels sur le site
-    var cnote = function (c) { var n = String(c.note || ''); if (/by the room/i.test(n)) return fr ? 'Cette villa se loue aussi chambre par chambre : les nuits et le prix moyen sont comptés par chambre.' : 'This villa is also rented by the room: nights and average price are counted per room.'; return d.demo ? n : ''; };
-    // 12) cas réels UNAYA (seulement si l'ERP les fournit)
-    var ch = '';
-    arr(d.cases).forEach(function (c) { if (!c || !c.villa) return; var st = [];
-      if (num(c.nights) > 0) st.push([grp(c.nights), T.cN]);
-      if (num(c.occupancy) > 0) st.push([Math.round(c.occupancy <= 1 ? c.occupancy * 100 : c.occupancy) + (fr ? '\u00a0%' : '%'), T.cO]);
-      if (num(c.adr) > 0) st.push([mio(c.adr), T.cA]);
-      if (num(c.owner) > 0) st.push([mio(c.owner), T.cW]);
-      if (num(c.rating) > 0) st.push(['★ ' + dec(c.rating), T.cR + (num(c.reviews) > 0 ? ' (' + c.reviews + ' ' + T.rev + ')' : '')]);
-      if (!st.length) return;
-      ch += '<div class="dg-casebox"><h3>' + esc(vname(c.villa) + (c.area ? ', ' + c.area : '')) + '</h3><p class="dg-sub2">' + esc(T.since(c.period ? period(String(c.period)) : '')) + '</p><div class="dg-case">' +
-        st.map(function (s) { return '<div class="dg-stat"><strong>' + esc(s[0]) + '</strong><span>' + esc(s[1]) + '</span></div>'; }).join('') + '</div>' + (cnote(c) ? '<p class="dg-note">' + esc(cnote(c)) + '</p>' : '') + '</div>'; });
-    if (ch) { $('cases').innerHTML = ch; $('casehead').hidden = false; }
+    /* bouton collant (téléphone) */
+    var stick = $('wa2'), cta = document.getElementById('parler'), hero = root.querySelector('.dx-hero');
+    var upStick = function () { var hb = hero.getBoundingClientRect().bottom, cb = cta.getBoundingClientRect().top; stick.classList.toggle('is-on', hb < 0 && cb > window.innerHeight); };
+    window.addEventListener('scroll', upStick, { passive: true }); upStick();
 
-    // 16) méthode et sources
-    var ml = [];
-    if (num(m.count) > 0) ml.push(T.m.count(m.count));
-    var pr = Object.keys(d.byS || {}).sort(function (a, b) { return SEASON_ORDER.indexOf(a) - SEASON_ORDER.indexOf(b); }).map(function (k) { return (T.seasonsL[k] || k) + ' ' + mio(d.byS[k]); });
-    if (pr.length) ml.push(T.m.prices(pr.join(' · ')));
-    if (d.updated) ml.push(T.m.date(dmy(d.updated)));
-    if (cal.read) ml.push(T.m.cal(dmy(cal.read)));
-    ml.push(T.m.seasons, T.m.est);
-    if (m.confidence && T.m.confW[m.confidence]) ml.push(T.m.conf(T.m.confW[m.confidence]));
-    ml.push(T.m.est2, T.m.pub);
-    $('method').innerHTML = ml.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
-    $('pdf').addEventListener('click', function () { root.querySelectorAll('.dg-faq details').forEach(function (x) { x.open = true; }); window.print(); });
-    lastW = root.clientWidth;
+    /* redessin si la largeur change */
+    var lw = window.innerWidth, rt;
+    window.addEventListener('resize', function () { if (window.innerWidth === lw) return; lw = window.innerWidth; clearTimeout(rt); rt = setTimeout(function () { redraws.forEach(function (f) { f(false); }); }, 150); });
   }
-  // impression : redessiner à la largeur A4, puis revenir
-  window.addEventListener('beforeprint', function () { redraw.forEach(function (f) { f(); }); });
-  window.addEventListener('afterprint', function () { redraw.forEach(function (f) { f(); }); });
+
+  /* ---------- graphique : prix des voisines (points) ---------- */
+  function dotStrip(box, nbs, you, med, gap, anim) {
+    box.innerHTML = '';
+    var W = Math.max(300, box.clientWidth), small = W < 560, R = small ? 7 : 9;
+    var laneN = 92, laneY = small ? 200 : 214, axisY = laneY + 62, H = axisY + 30, padL = small ? 6 : 132, padR = 10;
+    var vals = nbs.map(function (n) { return n.p; }).concat(ok(you) ? [you] : []).concat(ok(med) ? [med] : []);
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+    var step = (hi - lo) > 2.4e6 ? 500000 : 250000, lab = (hi - lo) > 2.4e6 ? 1e6 : 500000;
+    lo = Math.floor(lo * 0.94 / step) * step; hi = Math.ceil(hi * 1.03 / step) * step;
+    var x = function (v) { return padL + (v - lo) / (hi - lo) * (W - padL - padR); };
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, 'aria-hidden': 'true' }, box);
+    var fade = function (n, delay) { if (anim && !reduce) { n.style.opacity = 0; n.style.transition = 'opacity .8s ' + delay + 's'; requestAnimationFrame(function () { requestAnimationFrame(function () { n.style.opacity = 1; }); }); } };
+    for (var v = lo; v <= hi + 1; v += step) {
+      var major = Math.abs(v / lab - Math.round(v / lab)) < 1e-6;
+      el('line', { x1: x(v), x2: x(v), y1: 34, y2: axisY, stroke: major ? '#EFE7E1' : '#F6F1ED', 'stroke-width': 1 }, svg);
+      if (major) txt(svg, x(v), axisY + 22, kshort(v), { 'text-anchor': 'middle', 'font-size': 12, fill: '#8C8086' });
+    }
+    el('line', { x1: padL, x2: W - padR, y1: axisY, y2: axisY, stroke: '#E9E0D8' }, svg);
+    // couloirs
+    if (!small) {
+      txt(svg, 0, laneN + 4, (fr ? 'VOS VOISINES' : 'YOUR NEIGHBOURS'), { 'font-size': 11, fill: '#8C8086', 'letter-spacing': '.18em' });
+      txt(svg, 0, laneY + 4, (fr ? 'VOTRE VILLA' : 'YOUR VILLA'), { 'font-size': 11, fill: '#3F2A3A', 'letter-spacing': '.18em' });
+    }
+    el('line', { x1: padL, x2: W - padR, y1: laneY, y2: laneY, stroke: '#F1EAE4', 'stroke-dasharray': '2 4' }, svg);
+    // médiane
+    if (ok(med)) {
+      var mx = x(med), anchor = mx > W - 150 ? 'end' : 'middle';
+      el('line', { x1: mx, x2: mx, y1: 24, y2: axisY, stroke: '#A8705A', 'stroke-width': 1.2, 'stroke-dasharray': '4 4' }, svg);
+      txt(svg, mx, 14, T.nbMed + ' · ' + grp(med), { 'text-anchor': anchor, 'font-size': 12, fill: '#8B5A46' });
+    }
+    // essaim des voisines
+    var placed = [], gapY = R * 2 + 3;
+    nbs.slice().sort(function (a, b) { return a.p - b.p; }).forEach(function (n, i) {
+      var cx = x(n.p), k = 0, cy;
+      for (;;) { cy = laneN + (k === 0 ? 0 : (k % 2 ? -1 : 1) * Math.ceil(k / 2) * gapY); var clash = placed.some(function (p) { return Math.abs(p[1] - cy) < 1 && Math.abs(p[0] - cx) < R * 2 + 2; }); if (!clash || k > 8) break; k++; }
+      placed.push([cx, cy]);
+      var c = el('circle', { cx: cx, cy: cy, r: R, fill: '#CBBFB8', stroke: '#fff', 'stroke-width': 1.5 }, svg);
+      fade(c, 0.1 + i * 0.05);
+      hover(c, T.tipNb({ price: idr(n.p), plat: n.plat, dist: ok(n.dist) ? km(n.dist) : '', rate: ok(n.r) ? '★ ' + n.r.toLocaleString(L) + (ok(n.rv) ? ' (' + n.rv + ')' : '') : '' }));
+    });
+    // votre villa + écart jusqu'à la médiane
+    if (ok(you)) {
+      var yx = x(you), g = el('g', {}, svg);
+      if (ok(med) && Math.abs(x(med) - yx) > 30) {
+        var x1 = Math.min(yx, x(med)), x2 = Math.max(yx, x(med));
+        el('line', { x1: x1 + R + 6, x2: x2 - 4, y1: laneY, y2: laneY, stroke: '#A8705A', 'stroke-width': 2 }, g);
+        el('path', { d: 'M' + (x2 - 4) + ' ' + (laneY - 4) + ' L' + x2 + ' ' + laneY + ' L' + (x2 - 4) + ' ' + (laneY + 4), fill: 'none', stroke: '#A8705A', 'stroke-width': 1.5 }, g);
+        if (ok(gap) && x2 - x1 > 140) txt(g, (x1 + x2) / 2 + R / 2, laneY - 12, T.gapTxt(gap), { 'text-anchor': 'middle', 'font-size': small ? 12 : 13, fill: '#8B5A46' });
+      }
+      el('circle', { cx: yx, cy: laneY, r: R + 10, fill: '#3F2A3A', 'fill-opacity': .1 }, g);
+      el('circle', { cx: yx, cy: laneY, r: R + 3, fill: '#3F2A3A', stroke: '#fff', 'stroke-width': 2.5 }, g);
+      txt(g, yx, laneY + R + 30, grp(you), { 'text-anchor': yx < 60 ? 'start' : 'middle', 'font-size': small ? 15 : 17, fill: '#3F2A3A', class: 't-num' });
+      fade(g, 0.9);
+      hover(g, '<b>' + T.nbYou + '</b><br>' + idr(you) + ' / ' + (fr ? 'nuit' : 'night'));
+    }
+  }
+
+  /* ---------- graphique : 12 mois (colonnes doubles) ---------- */
+  function columns(box, rows, anim) {
+    box.innerHTML = '';
+    var W = Math.max(300, box.clientWidth), small = W < 560, H = small ? 260 : 340, padL = small ? 34 : 48, padB = 34, top = 14;
+    var max = Math.max.apply(null, rows.map(function (r) { return Math.max(r.t, r.u); }));
+    var stepV = max > 40e6 ? 10e6 : max > 16e6 ? 5e6 : max > 6e6 ? 2e6 : 1e6, ym = Math.ceil(max / stepV) * stepV;
+    var y = function (v) { return top + (1 - v / ym) * (H - padB - top); };
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, 'aria-hidden': 'true' }, box);
+    for (var v = 0; v <= ym + 1; v += stepV) {
+      el('line', { x1: padL, x2: W, y1: y(v), y2: y(v), stroke: v === 0 ? '#E9E0D8' : '#F1EAE4' }, svg);
+      txt(svg, padL - 10, y(v) + 4, v === 0 ? '0' : mshort(v), { 'text-anchor': 'end', 'font-size': 11, fill: '#8C8086' });
+    }
+    var band = (W - padL) / rows.length, bw = Math.max(5, Math.min(22, band * (small ? 0.3 : 0.26))), gp = small ? 2 : 4;
+    rows.forEach(function (r, i) {
+      var cx = padL + band * i + band / 2;
+      var hit = el('rect', { x: cx - band / 2, y: top, width: band, height: H - padB - top, fill: 'transparent' }, svg);
+      var b1 = el('rect', { x: cx - bw - gp / 2, y: y(r.t), width: bw, height: y(0) - y(r.t), rx: Math.min(3, bw / 3), fill: '#CBBFB8' }, svg);
+      var b2 = el('rect', { x: cx + gp / 2, y: y(r.u), width: bw, height: y(0) - y(r.u), rx: Math.min(3, bw / 3), fill: 'url(#dxg)' }, svg);
+      txt(svg, cx, H - 12, small ? T.months[r.i].slice(0, 1).toUpperCase() : T.months[r.i], { 'text-anchor': 'middle', 'font-size': 12, fill: '#8C8086' });
+      [b1, b2].forEach(function (b, j) { b.style.transformBox = 'fill-box'; b.style.transformOrigin = 'bottom'; if (anim && !reduce) { b.style.transform = 'scaleY(0)'; b.style.transition = 'transform 1s cubic-bezier(.22,.61,.36,1) ' + (i * 0.06 + j * 0.12) + 's'; requestAnimationFrame(function () { requestAnimationFrame(function () { b.style.transform = 'scaleY(1)'; }); }); } });
+      var h = T.tipMo(T.monthsL[r.i].charAt(0).toUpperCase() + T.monthsL[r.i].slice(1), r.n, mio(r.t), mio(r.u));
+      [hit, b1, b2].forEach(function (n) { hover(n, h); n.addEventListener('pointerenter', function () { hit.setAttribute('fill', 'rgba(210,164,140,.08)'); }); n.addEventListener('pointerleave', function () { hit.setAttribute('fill', 'transparent'); }); });
+    });
+    var defs = el('defs', {}, svg), lg = el('linearGradient', { id: 'dxg', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+    el('stop', { offset: '0', 'stop-color': '#A8705A' }, lg); el('stop', { offset: '1', 'stop-color': '#8B5A46' }, lg);
+  }
+
+  /* ---------- carte (tuiles OpenStreetMap, position floue ~1 km) ---------- */
+  function map(box, lat, lng) {
+    var Z = 13, n = Math.pow(2, Z);
+    var tx = (lng + 180) / 360 * n, rad = lat * Math.PI / 180, ty = (1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2 * n;
+    var draw = function () {
+      box.innerHTML = '';
+      var W = box.clientWidth || 600, H = box.clientHeight || 380;
+      var px = tx * 256, py = ty * 256, x0 = px - W / 2, y0 = py - H / 2;
+      var t = document.createElement('div'); t.className = 'dx-map__tiles'; 
+      for (var i = Math.floor(x0 / 256); i <= Math.floor((x0 + W) / 256); i++) for (var j = Math.floor(y0 / 256); j <= Math.floor((y0 + H) / 256); j++) {
+        var im = document.createElement('img'); im.alt = ''; im.loading = 'lazy'; im.referrerPolicy = 'origin'; im.decoding = 'async';
+        im.onerror = function () { this.style.visibility = 'hidden'; }; im.src = 'https://tile.openstreetmap.org/' + Z + '/' + i + '/' + j + '.png';
+        im.style.left = (i * 256 - x0) + 'px'; im.style.top = (j * 256 - y0) + 'px'; t.appendChild(im);
+      }
+      box.appendChild(t);
+      var zz = document.createElement('div'); zz.className = 'dx-map__zone'; zz.style.left = W / 2 + 'px'; zz.style.top = H / 2 + 'px'; box.appendChild(zz);
+      var cap = document.createElement('div'); cap.className = 'dx-map__cap'; cap.innerHTML = '<span>' + esc(T.mapCap) + '</span><span>© OpenStreetMap</span>'; box.appendChild(cap);
+    };
+    draw(); redraws.push(draw);
+  }
 })();
