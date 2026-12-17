@@ -55,7 +55,9 @@ async function handle({ request, env }) {
   const isEstim = data.get('type_demande') === 'estimation';
   const pick = (re) => { for (const [k, v] of data.entries()) if (re.test(k) && typeof v === 'string' && v) return v; return ''; };
   const formName = isEstim ? `Estimation revenus — ${pick(/^(zone|area)$/)} · ${pick(/chambres|bedrooms/)} ch. · ${pick(/^(e_mail|email)$/)} (${lang})`
-    : svc ? `Service voyageur — ${svc} (${lang})` : String(data.get('form-name') || 'formulaire');
+    : svc ? `Service voyageur — ${svc} (${lang})`
+    : /^diagnostic/i.test(String(data.get('form-name') || '')) ? `Diagnostic — ${String(data.get('villa') || '?').slice(0, 80)} (${lang})`
+    : String(data.get('form-name') || 'formulaire');
   const skip = new Set(['form-name', 'site_web', 'lang', 't_ok', 'cf-turnstile-response', 'type_demande', 'source', 'reservation']);
   const rows = [];
   const attachments = [];
@@ -97,7 +99,7 @@ async function handle({ request, env }) {
     body: JSON.stringify({
       from: env.FORM_FROM || 'Site Unaya <site@unayabali.com>',
       to: [env.FORM_TO || 'info@unayabali.com'],
-      subject: `${spammy ? '[Spam probable] ' : ''}${portal ? `[Espace voyageur #${resa || '?'}] ` : ''}${isEstim ? '[Estimation revenus]' : (/^terrain/i.test(formName) ? ((data.get('type_de_visite') || data.get('viewing_type')) ? '[Visite terrain]' : '[Terrain]') : /^(arawa|villasavendre)/i.test(formName) ? ((data.get('type_de_visite') || data.get('viewing_type')) ? '[Visite villa]' : '[Villa à vendre]') : /^experiences/i.test(formName) ? '[Excursion]' : '[Site]')} ${formName}`,
+      subject: `${spammy ? '[Spam probable] ' : ''}${portal ? `[Espace voyageur #${resa || '?'}] ` : ''}${isEstim ? '[Estimation revenus]' : (/^terrain/i.test(formName) ? ((data.get('type_de_visite') || data.get('viewing_type')) ? '[Visite terrain]' : '[Terrain]') : /^(arawa|villasavendre)/i.test(formName) ? ((data.get('type_de_visite') || data.get('viewing_type')) ? '[Visite villa]' : '[Villa à vendre]') : /^experiences/i.test(formName) ? '[Excursion]' : /^diagnostic/i.test(formName) ? '[Diagnostic prospect]' : '[Site]')} ${formName}`,
       html: attachments.length ? html.replace('</table>', `</table><p>${attachments.length} photo(s) en pièce jointe.</p>`) : html,
       ...(attachments.length ? { attachments } : {}),
       ...(replyTo.includes('@') ? { reply_to: replyTo } : {}),

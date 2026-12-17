@@ -21,6 +21,7 @@ SOCIAL = {'instagram': 'https://www.instagram.com/unayabali/', 'linktree': 'http
 OWNER_PAGES = ['Proprietaires', 'ProprietairesServices', 'ProprietairesTarifs', 'ConfierMaVilla']
 INVEST_PAGES = ['Investir', 'Terrains', 'TerrainMelasti', 'TerrainMelasti795', 'VillasAVendre', 'ArawaVillas', 'ArawaVillaB', 'ArawaVillaD', 'VillaYugaVente', 'HeartOfBinginVente']
 INVEST_SUB = {'fr': [('Investir', 'Le guide pour investir'), ('VillasAVendre', 'Villas à vendre'), ('Terrains', 'Terrains disponibles')], 'en': [('Investir', 'Investment guide'), ('VillasAVendre', 'Villas for sale'), ('Terrains', 'Available land')]}
+NOINDEX = ('Merci', 'Paiement', 'Diagnostic')  # pages hors moteurs de recherche et hors sitemap / IndexNow (Diagnostic : 17/12/2026)
 BEDS24 = {'VillaSuma': '359817', 'VillaYuga': '359816', 'VillaRumahJambu': '359818'}  # propriétés Unaya
 
 T = {  # textes communs
@@ -91,6 +92,8 @@ DESC = {
  ('en','ProprietairesServices'):"Marketing, bookings, guest welcome, maintenance and accounting: every Unaya Management service for your Bali villa.",
  ('fr','ProprietairesTarifs'):"Gestion complète à partir de 18 % ou Marketing seul à 11 %. Sans frais fixes, commission calculée après plateformes et taxe d'hébergement.",
  ('en','ProprietairesTarifs'):"Full Management from 18% or Marketing Only at 11%. No fixed fees, commission calculated after platform fees and accommodation tax.",
+ ('fr','Diagnostic'):"Diagnostic gratuit de votre villa à Bali : votre prix face aux villas voisines et ce qu'elle pourrait vous rapporter avec Unaya.",
+ ('en','Diagnostic'):"Free check-up of your Bali villa: your price next to the villas around you and what it could earn you with Unaya.",
  ('fr','ConfierMaVilla'):"Présentez-nous votre villa à Bali et recevez une estimation de revenus gratuite et sans engagement sous 24 h.",
  ('en','ConfierMaVilla'):"Tell us about your Bali villa and receive a free, no-obligation income estimate within 24 hours.",
 }
@@ -137,6 +140,15 @@ def header(lang, page):
         sub = f'<nav class="subnav" aria-label="{t["sub_label"]}">' + ''.join(
             f'<a href="{url(n, lang)}"{" aria-current=\"page\"" if n == page else ""}>{lbl}</a>' for n, lbl in t['sub']) + f'<a class="subnav-portal" href="{PORTAL}">{t["portal"]} ↗</a></nav>'
     book_target = '#reserver' if page in BEDS24 else url('Villas', lang)
+    if page == 'Diagnostic':  # page personnelle d'un prospect : logo + langue seulement, un seul appel à l'action dans la page
+        return f'''<a class="skip" href="#contenu">{t['skip']}</a>
+<header class="site-header">
+<div class="site-header__in">
+<a class="site-header__logo" href="{url('Main', lang)}"><img src="/assets/logos/unaya-management-horizontal.svg" alt="Unaya Management" width="176" height="40"></a>
+<div class="site-header__actions">{langsw}</div>
+</div>
+</header>
+'''
     return f'''<a class="skip" href="#contenu">{t['skip']}</a>
 <header class="site-header">
 <div class="site-header__in">
@@ -291,7 +303,7 @@ def wa_url(lang, page):
     return f'https://wa.me/{WA_MAIN}?text={quote(wa_text(lang, page))}'
 WA_SVG = '<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.5 6.5 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.4Z"/></svg>'
 def wa_float(lang, page):
-    if page in ('Merci', 'Paiement'):
+    if page in NOINDEX:
         return ''
     lbl = 'Écrire sur WhatsApp' if lang == 'fr' else 'Chat on WhatsApp'
     return f'<a class="wa-float{" wa-float--bar" if page in BEDS24 else ""}" href="{wa_url(lang, page)}" target="_blank" rel="noopener" aria-label="{lbl}">{WA_SVG}<span>WhatsApp</span></a>'
@@ -623,7 +635,11 @@ def layout(lang, page, title, desc, body):
     def _ver(m):  # version des scripts de page (cache navigateur 7 jours)
         f = os.path.join(base, 'assets/js', m.group(1))
         return m.group(0) if not os.path.exists(f) else f'/assets/js/{m.group(1)}?v={hashlib.md5(open(f, "rb").read()).hexdigest()[:8]}"'
-    return re.sub(r'/assets/js/((?:arawa-charts|invest)\.js)"', _ver, out)
+    out = re.sub(r'/assets/js/((?:arawa-charts|invest|diagnostic)\.js)"', _ver, out)
+    if page == 'Diagnostic':
+        f = os.path.join(base, 'assets/css/diagnostic.css')
+        out = out.replace('/assets/css/diagnostic.css"', f'/assets/css/diagnostic.css?v={hashlib.md5(open(f, "rb").read()).hexdigest()[:8]}"')
+    return out
 
 def _layout(lang, page, title, desc, body):
     other = 'en' if lang == 'fr' else 'fr'
@@ -635,7 +651,7 @@ def _layout(lang, page, title, desc, body):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
-<link rel="canonical" href="{canon}">{'<meta name="robots" content="noindex">' if page in ('Merci','Paiement') else ''}{f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">' if GOOGLE_VERIFY else ''}
+<link rel="canonical" href="{canon}">{'<meta name="robots" content="noindex, nofollow">' if page == 'Diagnostic' else '<meta name="robots" content="noindex">' if page in NOINDEX else ''}{f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">' if GOOGLE_VERIFY else ''}
 <link rel="alternate" hreflang="{lang}" href="{canon}">
 <link rel="alternate" hreflang="{other}" href="{SITE + url(page, other)}">
 <link rel="alternate" hreflang="x-default" href="{SITE + url(page, 'en')}">
@@ -677,11 +693,13 @@ def build():
             path = os.path.join(DIST, url(page, lang).strip('/'), 'index.html')
             os.makedirs(os.path.dirname(path), exist_ok=True)
             open(path, 'w', encoding='utf-8').write(out)
-            if page not in ('Merci','Paiement'): urls.append((SITE + url(page, lang), SITE + url(page, 'fr'), SITE + url(page, 'en')))
+            if page not in NOINDEX: urls.append((SITE + url(page, lang), SITE + url(page, 'fr'), SITE + url(page, 'en')))
     today = __import__('datetime').date.today().isoformat()
     open(os.path.join(DIST, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + ''.join(f'<url><loc>{u}</loc><lastmod>{today}</lastmod><xhtml:link rel="alternate" hreflang="fr" href="{fr}"/><xhtml:link rel="alternate" hreflang="en" href="{en}"/><xhtml:link rel="alternate" hreflang="x-default" href="{en}"/></url>\n' for u, fr, en in urls) + '</urlset>\n')
     open(os.path.join(DIST, '_headers'), 'w').write(('/*\n  Strict-Transport-Security: max-age=31536000\n  X-Frame-Options: SAMEORIGIN\n  Content-Security-Policy: frame-ancestors \'self\'; base-uri \'self\'; object-src \'none\'\n  Permissions-Policy: geolocation=(), microphone=(), payment=(self)\n'
         '/assets/*\n  Cache-Control: public, max-age=604800\n'
+        '/diagnostic/\n  X-Robots-Tag: noindex, nofollow\n  Referrer-Policy: same-origin\n  Cache-Control: public, max-age=300\n'
+        '/fr/diagnostic/\n  X-Robots-Tag: noindex, nofollow\n  Referrer-Policy: same-origin\n  Cache-Control: public, max-age=300\n'
         '/api/svc/catalog.json\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: https://web-production-5f236.up.railway.app\n  Vary: Origin\n'))
     import svc_catalog; svc_catalog.build(DIST)  # catalogue des services pour l'espace voyageur de l'ERP (11/12/2026)
     open(os.path.join(DIST, INDEXNOW_KEY + '.txt'), 'w').write(INDEXNOW_KEY)  # clé publique IndexNow (Bing, Yandex…)
