@@ -389,8 +389,8 @@ def fill_alts(body, lang):
         return tag.replace('alt=""', f'alt="{html.escape(txt)}"', 1)
     return re.sub(r'<img [^>]*alt=""[^>]*>', one, body)
 
-# Chiffres réels (Beds24, réservations confirmées, calculés le 15/11/2026) — à mettre à jour de temps en temps
-STATS = dict(guests='263', countries='22', booking='9,8', since=('juillet 2026', 'July 2026'))
+# Chiffres réels (Beds24), valeurs de secours au 18/12/2026 : sur le site ils sont remplacés en direct par /api/stats
+STATS = dict(guests='319', countries='24', booking='9,8', since=('juillet 2026', 'July 2026'))
 def stats_band(lang):
     fr = lang == 'fr'
     items = [(STATS['guests'], f"voyageurs accueillis depuis {STATS['since'][0]}" if fr else f"guests welcomed since {STATS['since'][1]}"),
