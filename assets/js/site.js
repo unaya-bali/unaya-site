@@ -271,3 +271,18 @@ cards.forEach(function(c){var ok=z==='all'||c.getAttribute('data-zone')===z;c.hi
     if (r.top < window.innerHeight * 0.9) el.classList.add('is-in'); else io.observe(el);
   });
 })();
+
+/* Chiffres en direct (17/12/2026) : « voyageurs accueillis » et « nationalités » viennent de /api/stats (Beds24, cache 6 h).
+   Le chiffre écrit dans la page reste affiché si l'appel échoue. */
+(function () {
+  var els = document.querySelectorAll('[data-live]');
+  if (!els.length || !window.fetch) return;
+  fetch('/api/stats').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d) return;
+    var fr = (document.documentElement.lang || '').slice(0, 2) === 'fr';
+    Array.prototype.forEach.call(els, function (el) {
+      var v = Number(d[el.getAttribute('data-live')]);
+      if (v > 0) el.textContent = v.toLocaleString(fr ? 'fr-FR' : 'en-US');
+    });
+  }).catch(function () {});
+})();

@@ -396,7 +396,8 @@ def stats_band(lang):
     items = [(STATS['guests'], f"voyageurs accueillis depuis {STATS['since'][0]}" if fr else f"guests welcomed since {STATS['since'][1]}"),
              (STATS['countries'], 'nationalités' if fr else 'nationalities'),
              ((STATS['booking'] if fr else STATS['booking'].replace(',', '.')) + '/10', 'SUMA Bali sur Booking.com' if fr else 'SUMA Bali on Booking.com')]
-    li = ''.join(f'<div class="st-i"><strong>{n}</strong><span>{t}</span></div>' for n, t in items)
+    live = ['guests', 'countries', '']
+    li = ''.join(f'<div class="st-i"><strong{" data-live=" + chr(34) + live[i] + chr(34) if live[i] else ""}>{n}</strong><span>{t}</span></div>' for i, (n, t) in enumerate(items))
     return f'<section class="st-band" aria-label="{"Unaya en chiffres" if fr else "Unaya in numbers"}"><div class="st-in">{li}</div></section>\n'
 
 OWNER_NEXT = {
