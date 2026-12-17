@@ -494,6 +494,7 @@
 
     // période « 2026-10 → 2026-11 » → « oct. 2026 – nov. 2026 » ; note de l'ERP (en anglais, technique) → phrase courte dans la langue de la page
     var period = function (p) { return p.replace(/(\d{4})-(\d{2})/g, function (_, y, mm) { return new Date(Number(y), Number(mm) - 1, 15).toLocaleDateString(fr ? 'fr-FR' : 'en-US', { month: 'long', year: 'numeric' }); }).replace(/\s*(→|->)\s*/, ' – '); };
+    var vname = function (v) { v = String(v); return /^yuga\b/i.test(v) ? 'YUGA Bali' : /^suma\b/i.test(v) ? 'SUMA Bali' : v; }; // noms officiels sur le site
     var cnote = function (c) { var n = String(c.note || ''); if (/by the room/i.test(n)) return fr ? 'Cette villa se loue aussi chambre par chambre : les nuits et le prix moyen sont comptés par chambre.' : 'This villa is also rented by the room: nights and average price are counted per room.'; return d.demo ? n : ''; };
     // 12) cas réels UNAYA (seulement si l'ERP les fournit)
     var ch = '';
@@ -504,7 +505,7 @@
       if (num(c.owner) > 0) st.push([mio(c.owner), T.cW]);
       if (num(c.rating) > 0) st.push(['★ ' + dec(c.rating), T.cR + (num(c.reviews) > 0 ? ' (' + c.reviews + ' ' + T.rev + ')' : '')]);
       if (!st.length) return;
-      ch += '<div class="dg-casebox"><h3>' + esc(String(c.villa) + (c.area ? ', ' + c.area : '')) + '</h3><p class="dg-sub2">' + esc(T.since(c.period ? period(String(c.period)) : '')) + '</p><div class="dg-case">' +
+      ch += '<div class="dg-casebox"><h3>' + esc(vname(c.villa) + (c.area ? ', ' + c.area : '')) + '</h3><p class="dg-sub2">' + esc(T.since(c.period ? period(String(c.period)) : '')) + '</p><div class="dg-case">' +
         st.map(function (s) { return '<div class="dg-stat"><strong>' + esc(s[0]) + '</strong><span>' + esc(s[1]) + '</span></div>'; }).join('') + '</div>' + (cnote(c) ? '<p class="dg-note">' + esc(cnote(c)) + '</p>' : '') + '</div>'; });
     if (ch) { $('cases').innerHTML = ch; $('casehead').hidden = false; }
 
