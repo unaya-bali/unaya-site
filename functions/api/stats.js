@@ -51,7 +51,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
   let data, ok = true;
   try { data = await compute(env); } catch (e) { ok = false; data = { guests: 319, countries: BASE.countries.length, error: String(e.message || e).slice(0, 60) }; }
   const res = new Response(JSON.stringify({ updated: new Date().toISOString(), ...data }), {
-    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': `public, max-age=${ok ? TTL : 300}` },
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=300' },
   });
   if (ok) waitUntil(cache.put(key, res.clone()));
   return res;

@@ -277,7 +277,7 @@ cards.forEach(function(c){var ok=z==='all'||c.getAttribute('data-zone')===z;c.hi
 (function () {
   var els = document.querySelectorAll('[data-live]');
   if (!els.length || !window.fetch) return;
-  fetch('/api/stats').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+  fetch('/api/stats?v=' + Math.floor(Date.now() / 600000)).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
     if (!d) return;
     var fr = (document.documentElement.lang || '').slice(0, 2) === 'fr';
     Array.prototype.forEach.call(els, function (el) {
