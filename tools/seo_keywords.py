@@ -71,7 +71,7 @@ H1 = {
  ('en','Main'): 'Bali villa management & villa rentals',
  ('fr','Villas'): 'Location de villas avec piscine à Bali',
  ('en','Villas'): 'Private pool villa rentals in Bali',
- ('fr','Proprietaires'): 'Gestion de villa à Bali',
+ ('fr','Proprietaires'): 'Gestion de villa et gestion locative à Bali',
  ('en','Proprietaires'): 'Villa management in Bali',
  ('fr','ProprietairesServices'): 'Conciergerie et gestion de villa à Bali',
  ('en','ProprietairesServices'): 'Villa management services in Bali',
