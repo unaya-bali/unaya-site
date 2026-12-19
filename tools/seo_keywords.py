@@ -91,5 +91,5 @@ H1_TEXT = {
  ('fr','VillasAVendre'): ('Villas à vendre', 'Villas à vendre à Bali'),
  ('en','VillasAVendre'): ('Villas for sale', 'Villas for sale in Bali'),
  ('fr','Terrains'): ('Terrains à Bali', 'Terrains à vendre à Bali'),
- ('en','Terrains'): ('Land in Bali', 'Land for sale in Bali'),
+ ('en','Terrains'): ('Land in Bali', 'Land for sale and lease in Uluwatu, Bali'),
 }
