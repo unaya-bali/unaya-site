@@ -181,7 +181,7 @@ A['GuideGestion'] = dict(img='suma-chambre-1.jpg', min=9, iso='2026-12-09', date
    "<strong>Les dépenses</strong> : à partir de quel montant la société doit vous demander votre accord.",
    "<strong>La licence</strong> : au nom de qui la villa est louée, et qui s’occupe de la taxe sur les nuitées."]),
   ('Où trouver une société de gestion à Bali ?', [
-   "Choisissez une société présente près de votre villa : une équipe à 20 minutes intervient vite, une équipe à une heure de route beaucoup moins. Nous gérons des villas dans trois secteurs : <a href='/fr/zones/uluwatu-jimbaran/'>Uluwatu et Jimbaran</a>, <a href='/fr/zones/tanah-lot-canggu/'>Tanah Lot et Canggu</a>, et <a href='/fr/zones/seminyak-kerobokan/'>Seminyak et Kerobokan</a>.",
+   "Choisissez une société présente près de votre villa : une équipe à 20 minutes intervient vite, une équipe à une heure de route beaucoup moins. Nous proposons la <a href='/fr/zones/uluwatu-jimbaran/'>gestion de villa à Uluwatu et Jimbaran</a>, à <a href='/fr/zones/tanah-lot-canggu/'>Tanah Lot et Canggu</a> et à <a href='/fr/zones/seminyak-kerobokan/'>Seminyak et Kerobokan</a>.",
    "Avant de signer, demandez à voir des villas déjà gérées, leurs notes sur Airbnb et Booking, et un exemple de relevé mensuel. Les villas gérées par Unaya ont 4,93/5 sur Airbnb et SUMA Bali 9,8/10 sur Booking."]),
   ('Gérer seul, ou avec une société ?', [
    "Gérer seul, c’est garder la commission, mais aussi répondre aux voyageurs la nuit, en plusieurs langues, fixer les prix au jugé, recruter et encadrer l’équipe, payer les taxes et gérer la pompe de piscine en panne un samedi soir. Depuis l’étranger, c’est rarement tenable.",
@@ -238,7 +238,7 @@ A['GuideGestion'] = dict(img='suma-chambre-1.jpg', min=9, iso='2026-12-09', date
    "<strong>Expenses</strong>: above what amount the company must ask for your approval.",
    "<strong>The licence</strong>: in whose name the villa is rented out, and who handles the tax on nightly stays."]),
   ('Where to find a villa management company in Bali', [
-   "Choose a company based near your villa: a team 20 minutes away reacts fast, a team an hour’s drive away much less so. We manage villas in three areas: <a href='/areas/uluwatu-jimbaran/'>Uluwatu & Jimbaran</a>, <a href='/areas/tanah-lot-canggu/'>Tanah Lot & Canggu</a> and <a href='/areas/seminyak-kerobokan/'>Seminyak & Kerobokan</a>.",
+   "Choose a company based near your villa: a team 20 minutes away reacts fast, a team an hour’s drive away much less so. We offer <a href='/areas/uluwatu-jimbaran/'>villa management in Uluwatu & Jimbaran</a>, in <a href='/areas/tanah-lot-canggu/'>Tanah Lot & Canggu</a> and in <a href='/areas/seminyak-kerobokan/'>Seminyak & Kerobokan</a>.",
    "Before signing, ask to see villas already under management, their ratings on Airbnb and Booking, and a sample monthly statement. The villas managed by Unaya are rated 4.93/5 on Airbnb, and SUMA Bali 9.8/10 on Booking."]),
   ('Manage it yourself, or with a company?', [
    "Doing it yourself saves the commission, but means answering guests at night in several languages, guessing prices, hiring and supervising staff, paying taxes and dealing with a broken pool pump on a Saturday night. From abroad, it rarely works.",
