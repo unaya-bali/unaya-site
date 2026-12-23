@@ -614,7 +614,7 @@ def jsonld(lang, page, title, body):
     if page in _AR.A:
         a = _AR.A[page]; t = a[lang]
         graph.append({'@type': 'Article', '@id': canon + '#article', 'headline': t['h1'], 'description': t['desc'], 'image': SITE + '/assets/images/' + a['img'],
-                      'datePublished': a.get('pub', _AR.ISO), 'dateModified': a.get('iso', _AR.ISO), 'inLanguage': lang, 'mainEntityOfPage': canon, 'author': {'@id': ORG_ID}, 'publisher': {'@id': ORG_ID}})
+                      'datePublished': a.get('pub', _AR.ISO) + 'T00:00:00+08:00', 'dateModified': a.get('iso', _AR.ISO) + 'T00:00:00+08:00', 'inLanguage': lang, 'mainEntityOfPage': canon, 'author': {'@id': ORG_ID}, 'publisher': {'@id': ORG_ID}})
     if page in ('FAQ', 'Investir', 'Proprietaires', 'ConfierMaVilla', 'Terrains', 'GuideCout') or page.startswith('Zone'):
         qa = re.findall(r'<details(?![^>]*f-more)[^>]*>\s*<summary[^>]*>(.*?)</summary>(.*?)</details>', body, re.S)
         clean = lambda x: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', html.unescape(x))).strip()
