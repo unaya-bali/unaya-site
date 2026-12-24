@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Quel Bali est fait pour toi ?</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:'Cormorant Garamond';font-weight:600;font-display:swap;src:url(/assets/fonts/cormorant-garamond-v21-latin-600.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:400;font-display:swap;src:url(/assets/fonts/jost-v20-latin-regular.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:500 600;font-display:swap;src:url(/assets/fonts/jost-v20-latin-500.woff2) format('woff2')}
+:root{color-scheme:dark;--aub:#3f2a3a;--deep:#2b1b27;--or:#d2a48c;--perle:#f7f2ee;--mute:#cdbcc4}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;position:relative;background:var(--deep);color:var(--perle);font:17px/1.45 Jost,"Avenir Next",sans-serif;overflow-x:clip}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+button,a.btn{font:500 18px/1.2 Jost,sans-serif;min-height:54px;padding:16px 22px;border:0;border-radius:27px;cursor:pointer;text-align:center;text-decoration:none;display:block;width:100%;touch-action:manipulation}
+.main{background:var(--or);color:var(--deep)}
+.ghost{background:none;color:var(--perle);box-shadow:inset 0 0 0 1.5px #ffffff66}
+button:active,a.btn:active{transform:scale(.98)}
+:focus-visible{outline:3px solid var(--perle);outline-offset:3px}
+[hidden]{display:none!important}
+#lang{position:absolute;z-index:9;top:12px;right:12px;width:auto;min-height:44px;padding:8px 16px;font-size:15px;background:#2b1b27cc;color:var(--perle)}
+
+#home{position:relative;isolation:isolate;min-height:100%;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+#home .duo{position:absolute;inset:0 0 34%;display:grid;grid-template-columns:1fr 1fr;gap:4px;z-index:-2}
+#home .duo img{width:100%;height:100%;object-fit:cover}
+#home::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#2b1b2700 42%,#2b1b27 66%)}
+.logo{position:absolute;top:18px;left:18px;display:flex;align-items:center;gap:10px;font:600 21px "Cormorant Garamond",Georgia,serif;letter-spacing:.2em;background:#2b1b27cc;padding:8px 14px 8px 12px;border-radius:24px}
+.logo svg{height:26px}
+.intro{width:100%;max-width:560px;margin:auto auto 0;padding:200px 22px 30px;display:grid;gap:16px}
+.intro h1{font-size:clamp(44px,13vw,66px)}
+
+#quiz{height:100%;min-height:520px;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.top{padding:12px 84px 14px 16px;min-height:116px;display:grid;align-content:start;gap:10px}
+.prog{display:flex;align-items:center;gap:10px;height:44px}
+#back{width:44px;min-height:44px;padding:0;font-size:24px;flex:none;background:var(--aub);color:var(--perle)}
+#bars{flex:1;display:flex;gap:5px}#bars i{flex:1;height:5px;border-radius:3px;background:#ffffff40}#bars i.on{background:var(--or)}
+.top h2{font-size:clamp(28px,8vw,36px);margin-right:-68px}
+#opts{display:grid;grid-template-rows:1fr 1fr;gap:4px;min-height:0}
+#opts button{position:relative;border-radius:0;padding:0;overflow:hidden;background:var(--aub);min-height:0;height:100%}
+#opts button:active{transform:none}
+#opts img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+#opts span{position:absolute;left:0;right:0;bottom:0;padding:60px 18px 16px;text-align:left;font-size:21px;color:#fff;background:linear-gradient(#2b1b2700,#2b1b27e6)}
+#opts .off{opacity:.3;transition:opacity .25s}
+#opts .pick img{transform:scale(1.06)}
+#opts .pick{box-shadow:none;outline:5px solid var(--or);outline-offset:-5px}
+#opts .pick::after{content:"";position:absolute;inset:0;border:5px solid var(--or)}
+#opts button:focus-visible{outline-offset:-6px}
+@media(min-width:760px){#opts{grid-template:1fr/1fr 1fr}.top h2{font-size:44px}}
+
+.hero{position:relative;height:62vh;min-height:360px;background:var(--aub);overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;display:block}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#2b1b2700 45%,#2b1b27)}
+.hero div{position:absolute;z-index:1;left:0;right:0;bottom:8px;max-width:560px;margin:auto;padding:0 22px}
+.hero h1{font-size:clamp(42px,12.5vw,62px)}
+.wrap{max-width:560px;margin:0 auto;padding:12px 22px 36px;display:grid;gap:14px}
+.villa{display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:center;background:var(--aub);border-radius:16px;padding:12px;color:inherit;text-decoration:none}
+.villa img{width:92px;height:92px;object-fit:cover;border-radius:10px}
+.villa strong{font:600 26px/1.1 "Cormorant Garamond",Georgia,serif;display:block}
+.villa span{color:var(--mute);font-size:16px}
+#txt{width:100%;font:16px/1.4 Jost,sans-serif;background:var(--aub);color:var(--perle);border:0;border-radius:12px;padding:12px;height:112px;resize:none}
+#prev{width:100%;max-width:300px;margin:auto;border-radius:12px;display:block}
+.fine{font-size:14px;color:var(--mute);text-align:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<button id="lang" type="button"></button>
+<main id="home">
+  <div class="duo"><img src="/assets/images/zone-uluwatu-jimbaran.jpg" alt=""><img src="/jeu/img/cover.jpg" alt=""></div>
+  <div class="logo"><svg viewBox="17.5 11.5 65 75" aria-hidden="true"><g fill="none" stroke="#D2A48C" stroke-linecap="round"><path d="M20 14V54A30 30 0 0 0 80 54V14" stroke-width="5"/><path d="M34 14V53A16 16 0 0 0 66 53V14" stroke-width="2.4"/></g><circle cx="50" cy="30" r="5" fill="#D2A48C"/></svg> UNAYA</div>
+  <div class="intro"><h1 data-t="title"></h1><p data-t="sub"></p><button id="start" class="main" type="button" data-t="play"></button></div>
+</main>
+<main id="quiz" hidden>
+  <div class="top"><div class="prog"><button id="back" type="button">‹</button><div id="bars"></div></div><h2 id="q" tabindex="-1"></h2></div>
+  <div id="opts"></div>
+</main>
+<main id="end" hidden>
+  <div class="hero"><img id="him" alt=""><div><p data-t="yours"></p><h1 id="rt"></h1></div></div>
+  <div class="wrap">
+    <p id="rp"></p>
+    <a id="villa" class="villa"><img id="vi" alt=""><div><span data-t="base"></span><strong id="vn"></strong><span id="vd"></span></div></a>
+    <button id="story" class="main" type="button" data-t="story"></button>
+    <p id="help" class="fine" data-t="help" hidden></p>
+    <img id="prev" alt="" hidden>
+    <button id="friend" class="ghost" type="button"></button>
+    <textarea id="txt" readonly hidden></textarea>
+    <button id="again" class="ghost" type="button" data-t="again"></button>
+    <p class="fine" data-t="fine"></p>
+  </div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+// Tant que le jeu est privé, le lien partagé reprend la clé du visiteur (cookie posé par functions/_middleware.js)
+const CLE=(document.cookie.match(/(?:^|; )unaya_jeu=([a-z0-9]+)/)||[])[1];
+const GAME_URL='https://unayabali.com/jeu/bali/'+(CLE?'?cle='+CLE:'');
+const STORY_URL='unayabali.com'; // quand le jeu sera public : 'unayabali.com/jeu/bali'
+const U=(id)=>`https://images.unsplash.com/photo-${id}?w=1000&q=65&fm=webp&fit=crop`;
+// b = Balangan/Uluwatu (SUMA) · n = Nyanyi (YUGA) · j = jardin à Balangan (Rumah Jambu) · c = Canggu (YUGA)
+const Q=[
+ {fr:'Six heures du matin, tu es où ?',en:'It’s 6 am. Where are you?',o:[
+  {i:U('1618491286109-109f7b653b93'),fr:'J’y vais, planche sous le bras',en:'Off to surf, board under my arm',s:{b:2,c:1}},
+  {i:U('1730697897470-0efaee4922de'),fr:'Un café face aux rizières',en:'Coffee facing the rice fields',s:{n:2,j:1}}]},
+ {fr:'Ta plage, elle ressemble à quoi ?',en:'What does your beach look like?',o:[
+  {i:'/assets/images/zone-uluwatu-jimbaran.jpg',fr:'Au pied des falaises',en:'At the foot of the cliffs',s:{b:2,j:1}},
+  {i:'/assets/images/zone-tanah-lot-canggu.jpg',fr:'Un temple et le soleil qui se couche',en:'A temple and the setting sun',s:{n:2,c:1}}]},
+ {fr:'On mange quoi à midi ?',en:'What’s for lunch?',o:[
+  {i:U('1519918706225-f47735b82d0e'),fr:'Un bowl dans un café',en:'A bowl in a café',s:{c:2,b:1}},
+  {i:U('1569058242252-623df46b5025'),fr:'Riz et sambal qui pique, au warung',en:'Rice and hot sambal at a warung',s:{j:2,n:1}}]},
+ {fr:'Et le soir ?',en:'And in the evening?',o:[
+  {i:'/assets/images/zone-seminyak-kerobokan.jpg',fr:'Du monde, de la musique, un verre',en:'People, music, a drink',s:{c:2,b:1}},
+  {i:'/jeu/img/yv1.jpg',fr:'Un plongeon et les grillons',en:'A dip and the crickets',s:{n:2,j:1}}]},
+ {fr:'Tu bouges comment ?',en:'How do you get around?',o:[
+  {i:U('1619523704113-0a8c9596a89f'),fr:'En scooter, on verra bien',en:'By scooter, we’ll see where it goes',s:{c:2,b:1}},
+  {i:U('1742677356591-a897fde84414'),fr:'Un chauffeur, et je regarde dehors',en:'With a driver, looking out the window',s:{n:1,j:2}}]},
+ {fr:'Ta maison à Bali ?',en:'Your home in Bali?',o:[
+  {i:'/jeu/img/sv3.jpg',fr:'Une grande piscine pour toute la bande',en:'A big pool for the whole gang',s:{b:3,c:1}},
+  {i:'/jeu/img/rj1.jpg',fr:'Un jardin plein de fleurs, au calme',en:'A quiet garden full of flowers',s:{j:3,n:2}}]}
+];
+const R={
+ b:{u:'suma',v:'SUMA Bali',vi:'/jeu/img/sv3.jpg',fr:['Balangan','Les falaises et les vagues','Une plage entre deux falaises, le surf à Bingin et Padang Padang, et le coucher de soleil tous les soirs. Tu veux la mer et tes amis pas loin.','5 chambres autour d’une grande piscine'],en:['Balangan','Cliffs and waves','A beach between two cliffs, surf at Bingin and Padang Padang, and a sunset every evening. You want the sea, and your friends close by.','5 bedrooms around a big pool']},
+ n:{u:'yuga',v:'YUGA Bali',vi:'/jeu/img/yv1.jpg',fr:['Nyanyi','Les rizières et le silence','Du vert partout, une plage de sable noir et le temple de Tanah Lot pas loin. Ici, le bruit le plus fort, c’est les grenouilles.','4 chambres, piscine, au bord des rizières'],en:['Nyanyi','Rice fields and silence','Green everywhere, a black sand beach, and Tanah Lot temple close by. The loudest thing around here is the frogs.','4 bedrooms, pool, next to the rice fields']},
+ j:{u:'rumah-jambu',v:'Rumah Jambu',vi:'/jeu/img/rj1.jpg',fr:['Balangan, côté jardin','Le Bali tranquille','Tu préfères le warung du coin au restaurant à la mode, et un jardin à une foule. La plage est là quand tu en as envie.','2 chambres, un grand jardin, animaux acceptés'],en:['Balangan, the garden side','Easy-going Bali','You’d pick the local warung over the trendy restaurant, and a garden over a crowd. The beach is there when you feel like it.','2 bedrooms, a big garden, pets welcome']},
+ c:{u:'yuga',v:'YUGA Bali',vi:'/jeu/img/yv1.jpg',fr:['Canggu','Les cafés, le surf et la fête','Un bowl le matin, une session de surf, un verre le soir. Le truc : dormir un peu à l’écart, à Nyanyi, à un quart d’heure de là.','4 chambres et une piscine, au calme'],en:['Canggu','Cafés, surf and nights out','A bowl in the morning, a surf, a drink at night. The trick: sleep just outside, in Nyanyi, fifteen minutes away.','4 bedrooms and a pool, away from the noise']}
+};
+const T={
+fr:{title:'Quel Bali est fait pour toi ?',sub:'6 questions en photos. À la fin, ton coin de Bali et la villa qui va avec.',play:'C’est parti',yours:'Ton Bali, c’est',base:'Ta base là-bas',story:'Partager en story',help:'Appuie longtemps sur l’image pour l’enregistrer, puis ajoute-la à ta story.',friend:'Copier le lien pour un ami',done:'Copié, colle-le dans WhatsApp',again:'Recommencer',back:'Question précédente',fine:'Certaines photos d’ambiance viennent d’Unsplash. Celles des villas sont les nôtres.',mine:'Mon Bali, c’est',you:'Et toi ?',msg:n=>`Mon Bali, c’est ${n}. Et toi ?\n${GAME_URL}`},
+en:{title:'Which Bali is made for you?',sub:'6 questions in photos. At the end: your corner of Bali and the villa to match.',play:'Let’s go',yours:'Your Bali is',base:'Your base there',story:'Share as a story',help:'Press and hold the image to save it, then add it to your story.',friend:'Copy the link for a friend',done:'Copied, paste it in WhatsApp',again:'Start again',back:'Previous question',fine:'Some mood photos come from Unsplash. The villa photos are our own.',mine:'My Bali is',you:'What’s yours?',msg:n=>`My Bali is ${n}. What’s yours?\n${GAME_URL}`}
+};
+let v='home',a=[],l=/^fr/i.test(navigator.language)?'fr':'en',busy=false,blob=null,job=0;
+const win=a=>{const s={c:0,j:0,n:0,b:0};a.forEach((x,i)=>{for(const [k,p] of Object.entries(Q[i].o[x].s))s[k]+=p});return Object.keys(s).reduce((m,k)=>s[k]>s[m]?k:m)};
+const img=s=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=s});
+// Image 1080 × 1920 pour la story
+async function makeStory(k){
+ const n=++job;blob=null;$('story').disabled=true;
+ try{
+  const L=T[l],w=R[k][l],F='"Cormorant Garamond",Georgia,serif',c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
+  const [p]=await Promise.all([img(`img/${k}.jpg`),document.fonts.load('600 100px "Cormorant Garamond"'),document.fonts.load('400 40px Jost'),document.fonts.load('500 40px Jost')]);
+  x.drawImage(p,0,0,1080,1920);
+  const g=x.createLinearGradient(0,750,0,1500);g.addColorStop(0,'#2b1b2700');g.addColorStop(.45,'#2b1b27b8');g.addColorStop(1,'#2b1b27f5');x.fillStyle=g;x.fillRect(0,750,1080,1170);
+  const wrap=(t,m)=>{const o=[];let q='';for(const z of t.split(' ')){const y=q?q+' '+z:z;if(x.measureText(y).width>m&&q){o.push(q);q=z}else q=y}return[...o,q]};
+  x.fillStyle='#f7f2ee';x.font='400 46px Jost,sans-serif';x.fillText(L.mine,90,1130);
+  let y=1130,s=150;do{x.font=`600 ${s}px ${F}`;s-=6}while((wrap(w[0],900).length>2||wrap(w[0],900).some(r=>x.measureText(r).width>900))&&s>70);
+  for(const r of wrap(w[0],900)){y+=s+4;x.fillText(r,86,y)}
+  x.fillStyle='#e6bda7';x.font='400 50px Jost,sans-serif';y+=20;for(const r of wrap(w[1],900)){y+=64;x.fillText(r,90,y)}
+  x.fillStyle='#d2a48c';x.beginPath();x.roundRect(90,1590,900,120,60);x.fill();
+  x.fillStyle='#2b1b27';x.textAlign='center';x.font='500 46px Jost,sans-serif';x.fillText(L.you+'  '+STORY_URL,540,1666);
+  x.textAlign='left';x.fillStyle='#2b1b27cc';x.beginPath();x.roundRect(62,218,432,130,65);x.fill();x.save();x.translate(90,240);x.scale(1.15,1.15);x.strokeStyle='#f7f2ee';x.lineCap='round';
+  x.translate(-17.5,-11.5);x.lineWidth=5;x.stroke(new Path2D('M20 14V54A30 30 0 0 0 80 54V14'));x.lineWidth=2.4;x.stroke(new Path2D('M34 14V53A16 16 0 0 0 66 53V14'));x.fillStyle='#f7f2ee';x.beginPath();x.arc(50,30,5,0,7);x.fill();x.restore();
+  x.font=`600 60px ${F}`;x.fillStyle='#f7f2ee';if('letterSpacing' in x)x.letterSpacing='12px';x.fillText('UNAYA',190,304);
+  const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));if(n===job)blob=b;
+ }catch(e){console.warn(e)}
+ if(n===job)$('story').disabled=false;
+}
+function draw(){
+ const L=T[l];document.documentElement.lang=l;document.title=L.title;
+ for(const e of document.querySelectorAll('[data-t]'))e.textContent=L[e.dataset.t];
+ $('lang').textContent=l==='fr'?'EN':'FR';$('lang').setAttribute('aria-label',l==='fr'?'Switch to English':'Passer en français');
+ for(const k of ['home','quiz','end'])$(k).hidden=v!==k;
+ if(v==='quiz'){
+  const i=a.length,q=Q[i];$('q').textContent=q[l];$('back').setAttribute('aria-label',L.back);
+  $('bars').innerHTML=Q.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('');
+  $('opts').innerHTML=q.o.map(o=>`<button type="button"><img src="${o.i}" alt=""><span>${o[l]}</span></button>`).join('');
+  [...$('opts').children].forEach((b,j)=>b.onclick=()=>pick(b,j));
+  const n=Q[i+1];if(n)n.o.forEach(o=>{new Image().src=o.i});
+ }
+ if(v==='end'){
+  const k=win(a),r=R[k],w=r[l];$('him').src=`img/${k}.jpg`;$('rt').textContent=w[0];$('rp').textContent=w[2];
+  $('vi').src=r.vi;$('vn').textContent=r.v;$('vd').textContent=w[3];$('villa').href='/'+(l==='fr'?'fr/':'')+'villas/'+r.u+'/';
+  $('friend').textContent=L.friend;$('txt').hidden=$('prev').hidden=$('help').hidden=true;makeStory(k);
+ }
+}
+function pick(b,j){
+ if(busy)return;busy=true;b.className='pick';[...$('opts').children].find(x=>x!==b).className='off';
+ setTimeout(()=>{busy=false;a.push(j);if(a.length===Q.length)v='end';draw();scrollTo(0,0);if(v==='quiz')$('q').focus({preventScroll:true})},380);
+}
+const begin=()=>{a=[];v='quiz';draw();scrollTo(0,0)};
+$('start').onclick=$('again').onclick=begin;
+$('back').onclick=()=>{if(busy)return;if(a.length)a.pop();else v='home';draw()};
+$('lang').onclick=()=>{if(busy)return;l=l==='fr'?'en':'fr';draw()};
+$('story').onclick=async()=>{
+ const show=()=>{$('prev').src=blob?URL.createObjectURL(blob):`img/${win(a)}.jpg`;$('prev').hidden=$('help').hidden=false;$('prev').scrollIntoView({block:'center'})};
+ if(!blob)return show();
+ const f=new File([blob],'mon-bali-unaya.jpg',{type:'image/jpeg'});
+ if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
+ show();
+};
+$('friend').onclick=async()=>{const m=T[l].msg(R[win(a)][l][0]);try{await navigator.clipboard.writeText(m);$('friend').textContent=T[l].done}catch(e){$('txt').value=m;$('txt').hidden=false;$('txt').select()}};
+draw();
+}
+</script>
+</body>
+</html>
