@@ -114,7 +114,7 @@ button,.btn{font:500 18px/1.2 Jost,sans-serif;min-height:54px;padding:16px 22px;
 
 <main id="end" hidden><div class="wrap">
   <p id="sc"></p><h1 id="et" tabindex="-1"></h1><p id="es"></p>
-  <div class="duo"><div><img src="img/avant.jpg" alt=""><span data-t="av"></span></div><div><img src="img/apres.jpg" alt=""><span data-t="ap"></span></div></div>
+  <div class="duo"><div><img src="/jeu/dessins/avant.svg" alt=""><span data-t="av"></span></div><div><img src="/jeu/dessins/apres.svg" alt=""><span data-t="ap"></span></div></div>
   <p class="fine" data-t="same"></p>
   <div class="cta"><h2 data-t="ch"></h2><p data-t="cp"></p><a id="wa" class="btn" target="_blank" rel="noopener" data-t="cw"></a><a id="fo" class="t" data-t="cf"></a></div>
   <h2 class="s" data-t="lh"></h2><ul id="list"></ul>
@@ -185,7 +185,7 @@ let l=/^fr/i.test(navigator.language)?'fr':'en',view='home',ok=[],aide=new Set()
 function zones(){
  const L=T[l],o=k=>ok.includes(k),z=(k,h,c='')=>`<button type="button" class="z ${c}${o(k)?' ok':faux.has(k)?' bon':''}" data-k="${k}">${h}</button>`;
  $('ad').innerHTML=`<p class="ex">${L.ex}</p>`+
- z('photo',`<img src="img/${o('photo')?'apres':'avant'}.jpg" alt=""><span>1 / 24</span>`,'photo')+
+ z('photo',`<img src="/jeu/dessins/${o('photo')?'apres':'avant'}.svg" alt=""><span>1 / 24</span>`,'photo')+
  z('titre',`<h2>${o('titre')?L.t1:L.t0}</h2>`)+z('faits',L.faits)+z('note',L.note)+
  z('hote',`<h3>${L.hote}</h3>${o('hote')?L.h1:L.h0}`)+z('desc',`<h3>${L.dh}</h3>${L.desc}`)+
  z('prix',`<h3>${L.ph}</h3>${o('prix')?L.p1:L.p0}<span class="bars">${SAIS.map(h=>`<i style="height:${o('prix')?h:62}%"></i>`).join('')}</span><span class="mois">${[...L.mois].map(m=>`<span>${m}</span>`).join('')}</span>`)+
@@ -224,7 +224,7 @@ addEventListener('keydown',e=>{if(!ouvert)return;if(e.key==='Escape')ferme();if(
 $('share').onclick=async()=>{const m=T[l].msg+GAME_URL;
  if(navigator.share&&/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){try{await navigator.share({text:m});return}catch(e){if(e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(m);$('share').textContent=T[l].done}catch(e){$('txt').value=m;$('txt').hidden=false;$('txt').select()}};
-new Image().src='img/apres.jpg';texts();
+new Image().src='/jeu/dessins/apres.svg';texts();
 }
 </script>
 <script src="/assets/js/fete.js?v=5" data-n="#sc" data-paliers="3,5,7" data-pluie="petale"></script>

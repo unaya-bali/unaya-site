@@ -101,9 +101,9 @@ const STORY_URL='unayabali.com/jeu';
 
 // ---- Les trois trajets : longueur (m), vitesse, temps avant la nuit (s), écart entre obstacles ----
 const LV=[
- {len:900,v:26,t:41,gap:[34,25],g:['#79b544','#69a53b'],sea:0,deco:['palm','hut','palm','rice','shrine','rice','penjor'],ob:['dog','hen','hole','hen','canang'],u:'yuga',n:'YUGA Bali',img:'/jeu/bali/img/n.jpg',fr:'De Canggu à Nyanyi',en:'Canggu to Nyanyi'},
- {len:1150,v:30,t:47,gap:[31,22],g:['#c4b063','#b5a157'],sea:1,deco:['palm','bush','shrine','palm','bush','penjor'],ob:['dog','hole','bike','hen','canang','hole'],u:'suma',n:'SUMA Bali',img:'/jeu/bali/img/b.jpg',fr:'De Jimbaran à Balangan',en:'Jimbaran to Balangan'},
- {len:1400,v:34,t:50,gap:[29,20],g:['#5b9450','#4f8646'],sea:1,deco:['palm','bush','palm','shrine','penjor','bush','palm'],ob:['monkey','dog','bike','hole','monkey','hen','canang'],u:'rumah-jambu',n:'Rumah Jambu',img:'/jeu/bali/img/j.jpg',fr:'D’Uluwatu à Balangan',en:'Uluwatu to Balangan'}
+ {len:900,v:26,t:41,gap:[34,25],g:['#79b544','#69a53b'],sea:0,deco:['palm','hut','palm','rice','shrine','rice','penjor'],ob:['dog','hen','hole','hen','canang'],u:'yuga',n:'YUGA Bali',img:'/jeu/dessins/res-n.jpg',fr:'De Canggu à Nyanyi',en:'Canggu to Nyanyi'},
+ {len:1150,v:30,t:47,gap:[31,22],g:['#c4b063','#b5a157'],sea:1,deco:['palm','bush','shrine','palm','bush','penjor'],ob:['dog','hole','bike','hen','canang','hole'],u:'suma',n:'SUMA Bali',img:'/jeu/dessins/res-b.jpg',fr:'De Jimbaran à Balangan',en:'Jimbaran to Balangan'},
+ {len:1400,v:34,t:50,gap:[29,20],g:['#5b9450','#4f8646'],sea:1,deco:['palm','bush','palm','shrine','penjor','bush','palm'],ob:['monkey','dog','bike','hole','monkey','hen','canang'],u:'rumah-jambu',n:'Rumah Jambu',img:'/jeu/dessins/res-j.jpg',fr:'D’Uluwatu à Balangan',en:'Uluwatu to Balangan'}
 ];
 const T={
 fr:{sub:'Rentre à la villa avant le coucher du soleil.',how1:'Touche à gauche ou à droite, ou glisse, pour changer de file.',how2:'Évite les chiens, les poules et les trous. Ramasse les noix de coco. Et contourne les offrandes.',play:'Démarrer',pts:'points',best:'Ton record : ',on:'Son',off:'Muet',ready:'Trajet',left:' s',paused:'Pause',resume:'Reprendre',
@@ -295,7 +295,7 @@ function texts(){
  const L=T[l];document.documentElement.lang=l;for(const e of document.querySelectorAll('[data-t]'))e.textContent=L[e.dataset.t];
  $('lang').textContent=l==='fr'?'EN':'FR';$('lang').setAttribute('aria-label',l==='fr'?'Switch to English':'Passer en français');$('snd').textContent=mute?L.off:L.on;$('ps').setAttribute('aria-label',L.paused);$('snd').setAttribute('aria-pressed',String(!mute));
  const b=best();$('best').hidden=!b;$('best').textContent=L.best+num(b);const base='/'+(l==='fr'?'fr/':'')+'villas/';$('book').href=base;$('friend').textContent=L.friend;
- if(scr==='stop'){const V=LV[G.lv];$('sp').src=won?V.img:'/assets/images/zone-tanah-lot-canggu.jpg';$('st').textContent=won?L.ok:L.ko;$('sx').textContent=won?(G.lv===2?L.okj:L.okp)(V.n):L.kop(Math.max(1,Math.round(V.len-G.dist)));
+ if(scr==='stop'){const V=LV[G.lv];$('sp').src=won?V.img:'/jeu/dessins/tanahlot.svg';$('st').textContent=won?L.ok:L.ko;$('sx').textContent=won?(G.lv===2?L.okj:L.okp)(V.n):L.kop(Math.max(1,Math.round(V.len-G.dist)));
   const p=pts(G),row=(a,v,c='')=>`<div class="${c}"><span>${a}</span><b>${v}</b></div>`;$('ss').innerHTML=won?row(L.s1+' × '+G.nuts,'+'+num(p.nut))+row(L.s2,'+'+num(p.sun))+(p.clean?row(L.s3,'+'+num(p.clean)):'')+(p.off?row(L.s4,'−'+num(-p.off)):'')+row(L.sum,num(total()),'sum'):'';
   $('go').textContent=won?(G.lv<2?L.next:L.fin):L.retry;$('sv').hidden=!won;$('sv').textContent=L.see(V.n);$('sv').href=base+V.u+'/'}
  if(scr==='end'){const s=total(),k=s>=8500?0:s>=6000?1:s>=3500?2:3;$('total').textContent=num(s);$('rank').textContent=L.rank[k][0];$('rankp').textContent=L.rank[k][1];$('txt').hidden=$('prev').hidden=$('help').hidden=true;makeStory()}
