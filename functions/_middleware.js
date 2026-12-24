@@ -1,16 +1,14 @@
 // Redirige l'ancienne adresse (unaya-site.pages.dev) et www vers le domaine principal unayabali.com.
 // Les fonctions de paiement (/api/pay/...) ne sont pas redirigées, pour ne pas casser Beds24 / Midtrans pendant la transition.
 
-// Jeux (24/12/2026) : /jeu/ et 6 jeux sont publics depuis l'accord de Seb (24/12, 16 h 50).
-// Restent privés, avec une clé dans le lien (?cle=…, ici seulement son empreinte) : /jeu/tresor/ (voyageurs dans la villa) et /jeu/annonce/ (propriétaires).
-// Sans la clé → page 404. JEU_HASH = clé générale de Seb, ouvre les deux.
+// Jeux (24/12/2026) : /jeu/ et 7 jeux sont publics, accord de Seb (« Trouve l'erreur » = /jeu/annonce/, ajouté le 24/12 à 18 h).
+// Reste privé, avec une clé dans le lien (?cle=…, ici seulement son empreinte) : /jeu/tresor/ (voyageurs dans la villa).
+// Sans la clé → page 404. JEU_HASH = clé générale de Seb.
 const JEU_HASH = '2c2b5b1355c500df0f3ba8a7e375283cae8e3355b36ca8da675c8bba254d9cb3';
 // Chasse au trésor : 2e clé, imprimée sur les cartes QR des villas. Elle n'ouvre que /jeu/tresor/, pas les autres jeux.
 // NE PAS LA CHANGER : les cartes déjà imprimées ne marcheraient plus.
-// Même principe pour « Trouve l'erreur » (/jeu/annonce/) : clé à envoyer aux propriétaires, elle n'ouvre que ce jeu.
 const INVITES = {
   tresor: '45b023b02a03b5594ebc1546533a07a91e41a685e99e34a155dc944b37c1c7d4',
-  annonce: '0f1e526c783eadfd04bc540898664681ccd024c5c6e3c805c3e6d57d0d514d45',
 };
 async function cleOk(k, hash) {
   if (!k) return false;
@@ -24,7 +22,7 @@ async function jeu(request, url, chemin, next) {
   const parLien = await cleOk(k, JEU_HASH);
   let ouvert = parLien || (await cleOk(c, JEU_HASH));
   let invite = false;
-  const seul = (url.pathname.match(/^\/jeu\/(tresor|annonce)\//) || [])[1];
+  const seul = (url.pathname.match(/^\/jeu\/(tresor)\//) || [])[1];
   if (seul && chemin === url.pathname) { // même si le visiteur a déjà la clé générale : le lien qu'il partage reprend la clé réservée
     const t = (cookies.match(new RegExp('(?:^|;\\s*)unaya_' + seul + '=([a-z0-9]+)')) || [])[1];
     invite = await cleOk(k, INVITES[seul]);
@@ -50,7 +48,7 @@ export async function onRequest({ request, next }) {
   }
   let chemin = url.pathname;
   try { for (let i = 0; i < 5; i++) chemin = decodeURIComponent(chemin); } catch (e) { /* adresse mal formée : on garde ce qui est décodé */ }
-  if (/[\\/]jeu([\\/.]|$)/i.test(chemin) && /[\\/](tresor|annonce)([\\/.]|$)/i.test(chemin)) return jeu(request, url, chemin, next);
+  if (/[\\/]jeu([\\/.]|$)/i.test(chemin) && /[\\/]tresor([\\/.]|$)/i.test(chemin)) return jeu(request, url, chemin, next);
   // Ancienne adresse de l'annonce de Bingin (renommée « Heart of Bingin Villa » le 10/12/2026)
   const MOVED = {
     '/villas-for-sale/senara-oasis-bingin': '/villas-for-sale/heart-of-bingin-villa/',

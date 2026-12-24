@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Les jeux d’UNAYA à Bali</title>
-<meta name="description" content="Six quick games about Bali, on your phone. Free, no app, no sign-up.">
+<meta name="description" content="Seven quick games about Bali, on your phone. Free, no app, no sign-up.">
 <link rel="canonical" href="https://unayabali.com/jeu/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Unaya Bali"><meta property="og:title" content="Six quick games about Bali"><meta property="og:description" content="On your phone, free, no app, no sign-up."><meta property="og:url" content="https://unayabali.com/jeu/"><meta property="og:image" content="https://unayabali.com/jeu/partage/jeux.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Unaya Bali"><meta property="og:title" content="Seven quick games about Bali"><meta property="og:description" content="On your phone, free, no app, no sign-up."><meta property="og:url" content="https://unayabali.com/jeu/"><meta property="og:image" content="https://unayabali.com/jeu/partage/jeux.jpg?v=3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="darkreader-lock">
 <link rel="icon" href="/assets/logos/symbole.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -33,6 +33,8 @@ header p{margin:10px auto 0;max-width:26em}
 .g img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s}
 .g a::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#2b1b2700 46%,#2b1b27d9 76%,#2b1b27)}
 .g a:hover img{transform:scale(1.04)}
+.g a:last-child{grid-column:1/-1;aspect-ratio:1.6}.g a:last-child img{object-position:50% 20%}
+@media(min-width:720px){.g a:last-child{aspect-ratio:2.25}}
 .g div{padding:12px 13px 14px}
 .g h2{font-size:clamp(24px,6.6vw,30px)}
 .g p{font-size:15px;line-height:1.3;color:#eaddd8;margin-top:4px}
@@ -57,20 +59,20 @@ header p{margin:10px auto 0;max-width:26em}
 <script>
 {
 const $=i=>document.getElementById(i);
-const J=['prix','bali','scooter','vrai-faux','ma-villa','singe'];
+const J=['prix','bali','scooter','vrai-faux','ma-villa','singe','annonce'];
 const T={
-fr:{t:'Les jeux d’UNAYA à Bali',h:'On joue à Bali ?',p:'Six petits jeux sur ton téléphone. Gratuits, sans appli, sans inscription.',
- j:[['Devine le prix','5 villas, 5 prix à trouver'],['Quel Bali est fait pour toi ?','6 questions en photos'],['Scooter Bali','Évite les chiens, attrape les cocos'],['Vrai ou faux ?','10 affirmations sur Bali'],['Gère ta villa','12 mois, un imprévu par mois'],['Le singe d’Uluwatu','Il a pris tes lunettes']],
+fr:{t:'Les jeux d’UNAYA à Bali',h:'On joue à Bali ?',p:'Sept petits jeux sur ton téléphone. Gratuits, sans appli, sans inscription.',
+ j:[['Devine le prix','5 villas, 5 prix à trouver'],['Quel Bali est fait pour toi ?','6 questions en photos'],['Scooter Bali','Évite les chiens, attrape les cocos'],['Vrai ou faux ?','10 affirmations sur Bali'],['Gère ta villa','12 mois, un imprévu par mois'],['Le singe d’Uluwatu','Il a pris tes lunettes'],['Trouve l’erreur','7 erreurs dans une annonce de villa']],
  q:'C’est qui, UNAYA ?',qp:'On s’occupe de villas à Bali, à Balangan et à Nyanyi. Les jeux, c’est pour le plaisir.',v:'Voir nos villas',o:'Tu as une villa à Bali ?'},
-en:{t:'UNAYA’s Bali games',h:'Fancy a game in Bali?',p:'Six quick games on your phone. Free, no app, no sign-up.',
- j:[['Guess the price','5 villas, 5 prices to find'],['Which Bali is made for you?','6 questions in photos'],['Scooter Bali','Dodge the dogs, catch the coconuts'],['True or false?','10 statements about Bali'],['Run your villa','12 months, one surprise a month'],['The Uluwatu monkey','He took your sunglasses']],
+en:{t:'UNAYA’s Bali games',h:'Fancy a game in Bali?',p:'Seven quick games on your phone. Free, no app, no sign-up.',
+ j:[['Guess the price','5 villas, 5 prices to find'],['Which Bali is made for you?','6 questions in photos'],['Scooter Bali','Dodge the dogs, catch the coconuts'],['True or false?','10 statements about Bali'],['Run your villa','12 months, one surprise a month'],['The Uluwatu monkey','He took your sunglasses'],['Spot the mistake','7 mistakes in a villa listing']],
  q:'Who’s UNAYA?',qp:'We look after villas in Bali, in Balangan and Nyanyi. The games are just for fun.',v:'See our villas',o:'Do you own a villa in Bali?'}
 };
 let l=/^fr/i.test(navigator.language)?'fr':'en';
 function draw(){const L=T[l],b=l==='fr'?'/fr':'';document.documentElement.lang=l;document.title=L.t;
  for(const e of document.querySelectorAll('[data-t]'))e.textContent=L[e.dataset.t];
  $('lang').textContent=l==='fr'?'EN':'FR';$('lang').setAttribute('aria-label',l==='fr'?'Switch to English':'Passer en français');
- $('g').innerHTML=J.map((k,i)=>`<a href="/jeu/${k}/"><img src="/jeu/partage/c-${k}.jpg?v=2" alt="" width="480" height="636"><div><h2>${L.j[i][0]}</h2><p>${L.j[i][1]}</p></div></a>`).join('');
+ $('g').innerHTML=J.map((k,i)=>`<a href="/jeu/${k}/"><img src="/jeu/partage/c-${k}.jpg?v=3" alt="" width="480" height="636"><div><h2>${L.j[i][0]}</h2><p>${L.j[i][1]}</p></div></a>`).join('');
  $('home').href=b+'/';$('v').href=b+'/villas/';$('o').href=l==='fr'?'/fr/proprietaires/confier-ma-villa/':'/owners/list-your-villa/'}
 $('lang').onclick=()=>{l=l==='fr'?'en':'fr';draw()};draw();
 }
