@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Quel Bali est fait pour toi ?</title>
 <meta name="robots" content="noindex, nofollow">
+<meta name="darkreader-lock">
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -26,8 +27,8 @@ button:active,a.btn:active{transform:scale(.98)}
 
 #home{position:relative;isolation:isolate;min-height:100%;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
 #home .duo{position:absolute;inset:0 0 34%;display:grid;grid-template-columns:1fr 1fr;gap:4px;z-index:-2}
-#home .duo img{width:100%;height:100%;object-fit:cover}
-#home::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#2b1b2700 42%,#2b1b27 66%)}
+#home .duo img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+#home::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#2b1b2700 48%,#2b1b27 66%)}
 .logo{position:absolute;top:18px;left:18px;display:flex;align-items:center;gap:10px;font:600 21px "Cormorant Garamond",Georgia,serif;letter-spacing:.2em;background:#2b1b27cc;padding:8px 14px 8px 12px;border-radius:24px}
 .logo svg{height:26px}
 .intro{width:100%;max-width:560px;margin:auto auto 0;padding:200px 22px 30px;display:grid;gap:16px}
@@ -70,7 +71,7 @@ button:active,a.btn:active{transform:scale(.98)}
 <body>
 <button id="lang" type="button"></button>
 <main id="home">
-  <div class="duo"><img src="/assets/images/zone-uluwatu-jimbaran.jpg" alt=""><img src="/jeu/img/cover.jpg" alt=""></div>
+  <div class="duo"><img src="img/accueil-mer.jpg" alt=""><img src="img/accueil-rizieres.jpg" alt=""></div>
   <div class="logo"><svg viewBox="17.5 11.5 65 75" aria-hidden="true"><g fill="none" stroke="#D2A48C" stroke-linecap="round"><path d="M20 14V54A30 30 0 0 0 80 54V14" stroke-width="5"/><path d="M34 14V53A16 16 0 0 0 66 53V14" stroke-width="2.4"/></g><circle cx="50" cy="30" r="5" fill="#D2A48C"/></svg> UNAYA</div>
   <div class="intro"><h1 data-t="title"></h1><p data-t="sub"></p><button id="start" class="main" type="button" data-t="play"></button></div>
 </main>
