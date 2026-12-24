@@ -34,9 +34,8 @@ button,.btn{font:500 18px/1.2 Jost,sans-serif;min-height:54px;padding:16px 22px;
 
 #home{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 .shot{position:relative;flex:1 1 0;min-height:270px;overflow:hidden}
-.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(#2b1b2700 55%,#2b1b27)}
-.shot svg{position:absolute;z-index:1;left:50%;top:52%;width:176px;height:176px;margin:-88px 0 0 -80px;filter:drop-shadow(0 3px 8px #2b1b2799)}
 #home h1{font-size:clamp(50px,15vw,74px);margin-top:-6px}
 #home .wrap{width:100%}
 
@@ -101,7 +100,7 @@ button,.btn{font:500 18px/1.2 Jost,sans-serif;min-height:54px;padding:16px 22px;
 <button id="lang" type="button"></button>
 
 <main id="home">
-  <div class="shot"><img src="img/avant.jpg" alt=""><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M61 61 88 88" stroke="#ff7a5c" stroke-width="11" stroke-linecap="round"/><circle cx="40" cy="40" r="29" fill="#ffffff1c" stroke="#ff7a5c" stroke-width="6"/></svg></div>
+  <div class="shot"><img src="/jeu/partage/accueil-annonce.svg" alt=""></div>
   <div class="logo"><svg viewBox="17.5 11.5 65 75" aria-hidden="true"><g fill="none" stroke="#D2A48C" stroke-linecap="round"><path d="M20 14V54A30 30 0 0 0 80 54V14" stroke-width="5"/><path d="M34 14V53A16 16 0 0 0 66 53V14" stroke-width="2.4"/></g><circle cx="50" cy="30" r="5" fill="#D2A48C"/></svg>UNAYA</div>
   <div class="wrap"><h1 data-t="title"></h1><p data-t="sub"></p><button id="start" class="main" type="button" data-t="play"></button><p class="fine" data-t="fake"></p></div>
 </main>
