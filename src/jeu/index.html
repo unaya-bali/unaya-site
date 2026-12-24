@@ -5,7 +5,7 @@
 <title>Les jeux d’UNAYA à Bali</title>
 <meta name="description" content="Six quick games about Bali, on your phone. Free, no app, no sign-up.">
 <link rel="canonical" href="https://unayabali.com/jeu/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Unaya Bali"><meta property="og:title" content="Six quick games about Bali"><meta property="og:description" content="On your phone, free, no app, no sign-up."><meta property="og:url" content="https://unayabali.com/jeu/"><meta property="og:image" content="https://unayabali.com/jeu/partage/jeux.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Unaya Bali"><meta property="og:title" content="Six quick games about Bali"><meta property="og:description" content="On your phone, free, no app, no sign-up."><meta property="og:url" content="https://unayabali.com/jeu/"><meta property="og:image" content="https://unayabali.com/jeu/partage/jeux.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="darkreader-lock">
 <link rel="icon" href="/assets/logos/symbole.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -31,7 +31,7 @@ header p{margin:10px auto 0;max-width:26em}
 @media(min-width:720px){.g{grid-template-columns:repeat(3,1fr);gap:18px}}
 .g a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:4/5.3;border-radius:18px;overflow:hidden;text-decoration:none;isolation:isolate;background:var(--aub)}
 .g img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s}
-.g a::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#2b1b2700 38%,#2b1b27e0 72%,#2b1b27)}
+.g a::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#2b1b2700 46%,#2b1b27d9 76%,#2b1b27)}
 .g a:hover img{transform:scale(1.04)}
 .g div{padding:12px 13px 14px}
 .g h2{font-size:clamp(24px,6.6vw,30px)}
@@ -70,7 +70,7 @@ let l=/^fr/i.test(navigator.language)?'fr':'en';
 function draw(){const L=T[l],b=l==='fr'?'/fr':'';document.documentElement.lang=l;document.title=L.t;
  for(const e of document.querySelectorAll('[data-t]'))e.textContent=L[e.dataset.t];
  $('lang').textContent=l==='fr'?'EN':'FR';$('lang').setAttribute('aria-label',l==='fr'?'Switch to English':'Passer en français');
- $('g').innerHTML=J.map((k,i)=>`<a href="/jeu/${k}/"><img src="/jeu/partage/c-${k}.jpg" alt="" width="480" height="636"><div><h2>${L.j[i][0]}</h2><p>${L.j[i][1]}</p></div></a>`).join('');
+ $('g').innerHTML=J.map((k,i)=>`<a href="/jeu/${k}/"><img src="/jeu/partage/c-${k}.jpg?v=2" alt="" width="480" height="636"><div><h2>${L.j[i][0]}</h2><p>${L.j[i][1]}</p></div></a>`).join('');
  $('home').href=b+'/';$('v').href=b+'/villas/';$('o').href=l==='fr'?'/fr/proprietaires/confier-ma-villa/':'/owners/list-your-villa/'}
 $('lang').onclick=()=>{l=l==='fr'?'en':'fr';draw()};draw();
 }
