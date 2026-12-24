@@ -585,6 +585,7 @@ SEO_TITLES = {
 }
 SEO_TITLES.update(KW.TITLES)
 DESC.update(KW.DESCS)
+import lastmod as _LM
 import zones as _ZN, articles as _AR, yuga_sale as _YS
 for _m in (_ZN.META, _AR.META, _YS.META):
     for _k, (_t, _d) in _m.items(): SEO_TITLES[_k] = _t; DESC[_k] = _d
@@ -679,7 +680,7 @@ def _layout(lang, page, title, desc, body):
 def build():
     if os.path.exists(DIST): shutil.rmtree(DIST)
     shutil.copytree(os.path.join(ROOT, 'assets'), os.path.join(DIST, 'assets'))
-    urls = []
+    urls = []; fps = {}
     for lang in ('fr', 'en'):
         d = os.path.join(SRC, 'pages', lang)
         for fn in sorted(os.listdir(d)):
@@ -694,9 +695,11 @@ def build():
             path = os.path.join(DIST, url(page, lang).strip('/'), 'index.html')
             os.makedirs(os.path.dirname(path), exist_ok=True)
             open(path, 'w', encoding='utf-8').write(out)
-            if page not in NOINDEX: urls.append((SITE + url(page, lang), SITE + url(page, 'fr'), SITE + url(page, 'en')))
-    today = __import__('datetime').date.today().isoformat()
-    open(os.path.join(DIST, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + ''.join(f'<url><loc>{u}</loc><lastmod>{today}</lastmod><xhtml:link rel="alternate" hreflang="fr" href="{fr}"/><xhtml:link rel="alternate" hreflang="en" href="{en}"/><xhtml:link rel="alternate" hreflang="x-default" href="{en}"/></url>\n' for u, fr, en in urls) + '</urlset>\n')
+            if page not in NOINDEX: urls.append((SITE + url(page, lang), SITE + url(page, 'fr'), SITE + url(page, 'en'))); fps[SITE + url(page, lang)] = _LM.fingerprint(out)
+    import datetime as _dt
+    today = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=8))).date().isoformat()  # jour à Bali
+    lastmod = _LM.update(os.path.join(SRC, 'lastmod.json'), fps, today)  # vraie date de dernier changement du contenu principal (24/12/2026)
+    open(os.path.join(DIST, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + ''.join(f'<url><loc>{u}</loc><lastmod>{lastmod[u]}</lastmod><xhtml:link rel="alternate" hreflang="fr" href="{fr}"/><xhtml:link rel="alternate" hreflang="en" href="{en}"/><xhtml:link rel="alternate" hreflang="x-default" href="{en}"/></url>\n' for u, fr, en in urls) + '</urlset>\n')
     open(os.path.join(DIST, '_headers'), 'w').write(('/*\n  Strict-Transport-Security: max-age=31536000\n  X-Frame-Options: SAMEORIGIN\n  Content-Security-Policy: frame-ancestors \'self\'; base-uri \'self\'; object-src \'none\'\n  Permissions-Policy: geolocation=(), microphone=(), payment=(self)\n'
         '/assets/*\n  Cache-Control: public, max-age=604800\n'
         '/diagnostic/\n  X-Robots-Tag: noindex, nofollow\n  Referrer-Policy: same-origin\n  Cache-Control: public, max-age=300\n'
