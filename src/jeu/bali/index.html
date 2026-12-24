@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Quel Bali est fait pour toi ?</title>
-<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="6 questions in photos. At the end: your corner of Bali.">
+<link rel="canonical" href="https://unayabali.com/jeu/bali/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Unaya Bali"><meta property="og:title" content="Which Bali is made for you?"><meta property="og:description" content="6 questions in photos. At the end: your corner of Bali."><meta property="og:url" content="https://unayabali.com/jeu/bali/"><meta property="og:image" content="https://unayabali.com/jeu/partage/bali.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="darkreader-lock">
-<link rel="icon" href="data:,">
+<link rel="icon" href="/assets/logos/symbole.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:'Cormorant Garamond';font-weight:600;font-display:swap;src:url(/assets/fonts/cormorant-garamond-v21-latin-600.woff2) format('woff2')}
@@ -90,16 +92,15 @@ button:active,a.btn:active{transform:scale(.98)}
     <button id="friend" class="ghost" type="button"></button>
     <textarea id="txt" readonly hidden></textarea>
     <button id="again" class="ghost" type="button" data-t="again"></button>
+    <a class="btn ghost" href="/jeu/" data-t="other"></a>
     <p class="fine" data-t="fine"></p>
   </div>
 </main>
 <script>
 {
 const $=i=>document.getElementById(i);
-// Tant que le jeu est privé, le lien partagé reprend la clé du visiteur (cookie posé par functions/_middleware.js)
-const CLE=(document.cookie.match(/(?:^|; )unaya_jeu=([a-z0-9]+)/)||[])[1];
-const GAME_URL='https://unayabali.com/jeu/bali/'+(CLE?'?cle='+CLE:'');
-const STORY_URL='unayabali.com'; // quand le jeu sera public : 'unayabali.com/jeu/bali'
+const GAME_URL='https://unayabali.com/jeu/bali/';
+const STORY_URL='unayabali.com/jeu';
 const U=(id)=>`https://images.unsplash.com/photo-${id}?w=1000&q=65&fm=webp&fit=crop`;
 // b = Balangan/Uluwatu (SUMA) · n = Nyanyi (YUGA) · j = jardin à Balangan (Rumah Jambu) · c = Canggu (YUGA)
 const Q=[
@@ -129,8 +130,8 @@ const R={
  c:{u:'yuga',v:'YUGA Bali',vi:'/jeu/img/yv1.jpg',fr:['Canggu','Les cafés, le surf et la fête','Un bowl le matin, une session de surf, un verre le soir. Le truc : dormir un peu à l’écart, à Nyanyi, à un quart d’heure de là.','4 chambres et une piscine, au calme'],en:['Canggu','Cafés, surf and nights out','A bowl in the morning, a surf, a drink at night. The trick: sleep just outside, in Nyanyi, fifteen minutes away.','4 bedrooms and a pool, away from the noise']}
 };
 const T={
-fr:{title:'Quel Bali est fait pour toi ?',sub:'6 questions en photos. À la fin, ton coin de Bali et la villa qui va avec.',play:'C’est parti',yours:'Ton Bali, c’est',base:'Ta base là-bas',story:'Partager en story',help:'Appuie longtemps sur l’image pour l’enregistrer, puis ajoute-la à ta story.',friend:'Copier le lien pour un ami',done:'Copié, colle-le dans WhatsApp',again:'Recommencer',back:'Question précédente',fine:'Certaines photos d’ambiance viennent d’Unsplash. Celles des villas sont les nôtres.',mine:'Mon Bali, c’est',you:'Et toi ?',msg:n=>`Mon Bali, c’est ${n}. Et toi ?\n${GAME_URL}`},
-en:{title:'Which Bali is made for you?',sub:'6 questions in photos. At the end: your corner of Bali and the villa to match.',play:'Let’s go',yours:'Your Bali is',base:'Your base there',story:'Share as a story',help:'Press and hold the image to save it, then add it to your story.',friend:'Copy the link for a friend',done:'Copied, paste it in WhatsApp',again:'Start again',back:'Previous question',fine:'Some mood photos come from Unsplash. The villa photos are our own.',mine:'My Bali is',you:'What’s yours?',msg:n=>`My Bali is ${n}. What’s yours?\n${GAME_URL}`}
+fr:{title:'Quel Bali est fait pour toi ?',other:'Voir les autres jeux',sub:'6 questions en photos. À la fin, ton coin de Bali et la villa qui va avec.',play:'C’est parti',yours:'Ton Bali, c’est',base:'Ta base là-bas',story:'Partager en story',help:'Appuie longtemps sur l’image pour l’enregistrer, puis ajoute-la à ta story.',friend:'Copier le lien pour un ami',done:'Copié, colle-le dans WhatsApp',again:'Recommencer',back:'Question précédente',fine:'Certaines photos d’ambiance viennent d’Unsplash. Celles des villas sont les nôtres.',mine:'Mon Bali, c’est',you:'Et toi ?',msg:n=>`Mon Bali, c’est ${n}. Et toi ?\n${GAME_URL}`},
+en:{title:'Which Bali is made for you?',other:'See the other games',sub:'6 questions in photos. At the end: your corner of Bali and the villa to match.',play:'Let’s go',yours:'Your Bali is',base:'Your base there',story:'Share as a story',help:'Press and hold the image to save it, then add it to your story.',friend:'Copy the link for a friend',done:'Copied, paste it in WhatsApp',again:'Start again',back:'Previous question',fine:'Some mood photos come from Unsplash. The villa photos are our own.',mine:'My Bali is',you:'What’s yours?',msg:n=>`My Bali is ${n}. What’s yours?\n${GAME_URL}`}
 };
 let v='home',a=[],l=/^fr/i.test(navigator.language)?'fr':'en',busy=false,blob=null,job=0;
 const win=a=>{const s={c:0,j:0,n:0,b:0};a.forEach((x,i)=>{for(const [k,p] of Object.entries(Q[i].o[x].s))s[k]+=p});return Object.keys(s).reduce((m,k)=>s[k]>s[m]?k:m)};

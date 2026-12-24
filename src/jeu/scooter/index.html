@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Scooter Bali</title>
-<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Dodge the dogs, catch the coconuts, get to the villa on time.">
+<link rel="canonical" href="https://unayabali.com/jeu/scooter/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Unaya Bali"><meta property="og:title" content="Scooter Bali"><meta property="og:description" content="Dodge the dogs, catch the coconuts, get to the villa on time."><meta property="og:url" content="https://unayabali.com/jeu/scooter/"><meta property="og:image" content="https://unayabali.com/jeu/partage/scooter.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="darkreader-lock">
-<link rel="icon" href="data:,">
+<link rel="icon" href="/assets/logos/symbole.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:'Cormorant Garamond';font-weight:600;font-display:swap;src:url(/assets/fonts/cormorant-garamond-v21-latin-600.woff2) format('woff2')}
@@ -86,7 +88,7 @@ button:active,a.btn:active{transform:scale(.98)}
       <button id="friend" class="ghost" type="button"></button><textarea id="txt" readonly hidden></textarea>
       <button id="again" class="ghost" type="button" data-t="again"></button>
       <a class="btn ghost" id="book" data-t="book"></a>
-      <a class="btn ghost" href="/jeu/bali/" data-t="other"></a>
+      <a class="btn ghost" href="/jeu/" data-t="other"></a>
       <p class="fine" data-t="safe"></p>
     </div>
   </main>
@@ -94,10 +96,8 @@ button:active,a.btn:active{transform:scale(.98)}
 <script>
 {
 const $=i=>document.getElementById(i);
-// Tant que le jeu est privé, le lien partagé reprend la clé du visiteur (cookie posé par functions/_middleware.js)
-const CLE=(document.cookie.match(/(?:^|; )unaya_jeu=([a-z0-9]+)/)||[])[1];
-const GAME_URL='https://unayabali.com/jeu/scooter/'+(CLE?'?cle='+CLE:'');
-const STORY_URL='unayabali.com'; // quand le jeu sera public : 'unayabali.com/jeu'
+const GAME_URL='https://unayabali.com/jeu/scooter/';
+const STORY_URL='unayabali.com/jeu';
 
 // ---- Les trois trajets : longueur (m), vitesse, temps avant la nuit (s), écart entre obstacles ----
 const LV=[
@@ -110,13 +110,13 @@ fr:{sub:'Rentre à la villa avant le coucher du soleil.',how1:'Touche à gauche 
  hit:{dog:'Un chien !',hen:'La poule !',hole:'Nid-de-poule !',bike:'Un scooter en face !',monkey:'Un singe !',canang:'Aïe, l’offrande'},steal:'Il t’a pris une noix de coco',respect:'On passe à côté',
  ok:'Arrivé avant la nuit',okp:n=>`Te voilà à ${n}. Pose le scooter, la piscine est ouverte.`,okj:n=>`Te voilà à ${n}. Pose le scooter, le jardin est à toi.`,ko:'La nuit est tombée',kop:m=>`Il restait ${m} m. Les nids-de-poule, ça ralentit.`,
  s1:'Noix de coco',s2:'Avance sur le soleil',s3:'Sans un seul choc',s4:'Offrandes écrasées',sum:'Total',next:'Trajet suivant',fin:'Voir mon score',retry:'Réessayer',see:n=>`Voir ${n}`,
- story:'Partager en story',help:'Appuie longtemps sur l’image pour l’enregistrer, puis ajoute-la à ta story.',friend:'Copier le défi pour un ami',done:'Copié, colle-le dans WhatsApp',again:'Rejouer',book:'Voir les trois villas',other:'Autre jeu : quel Bali est fait pour toi ?',safe:'Dans la vraie vie : casque, permis moto, et on roule doucement.',
+ story:'Partager en story',help:'Appuie longtemps sur l’image pour l’enregistrer, puis ajoute-la à ta story.',friend:'Copier le défi pour un ami',done:'Copié, colle-le dans WhatsApp',again:'Rejouer',book:'Voir les trois villas',other:'Voir les autres jeux',safe:'Dans la vraie vie : casque, permis moto, et on roule doucement.',
  rank:[['Tu livres des nasi goreng ou quoi ?','Aucun trou ne te résiste.'],['Vraie conduite locale','Encore un peu et tu doubles les ojek.'],['Pas mal du tout','Tu arrives entier, c’est le principal.'],['Prends plutôt un chauffeur','On peut t’en trouver un.']],you:'Et toi ?',mine:'Mon score',msg:s=>`J’ai fait ${s} points à Scooter Bali. Tu fais mieux ?\n${GAME_URL}`},
 en:{sub:'Get back to the villa before sunset.',how1:'Tap left or right, or swipe, to change lanes.',how2:'Dodge dogs, hens and potholes. Grab the coconuts. And steer around the offerings.',play:'Start',pts:'points',best:'Your best: ',on:'Sound',off:'Muted',ready:'Ride',left:' s',paused:'Paused',resume:'Resume',
  hit:{dog:'A dog!',hen:'Mind the hen!',hole:'Pothole!',bike:'Oncoming scooter!',monkey:'A monkey!',canang:'Oh no, the offering'},steal:'It took one of your coconuts',respect:'Go around them',
  ok:'Home before dark',okp:n=>`Welcome to ${n}. Park the scooter, the pool is open.`,okj:n=>`Welcome to ${n}. Park the scooter, the garden is yours.`,ko:'Night has fallen',kop:m=>`${m} m to go. Potholes do slow you down.`,
  s1:'Coconuts',s2:'Ahead of the sun',s3:'Not a single bump',s4:'Offerings run over',sum:'Total',next:'Next ride',fin:'See my score',retry:'Try again',see:n=>`See ${n}`,
- story:'Share as a story',help:'Press and hold the image to save it, then add it to your story.',friend:'Copy the challenge for a friend',done:'Copied, paste it in WhatsApp',again:'Play again',book:'See the three villas',other:'Another game: which Bali is made for you?',safe:'In real life: helmet, motorbike licence, and take it slow.',
+ story:'Share as a story',help:'Press and hold the image to save it, then add it to your story.',friend:'Copy the challenge for a friend',done:'Copied, paste it in WhatsApp',again:'Play again',book:'See the three villas',other:'See the other games',safe:'In real life: helmet, motorbike licence, and take it slow.',
  rank:[['Do you deliver nasi goreng?','No pothole can stop you.'],['Proper local driving','A bit more and you’ll overtake the ojeks.'],['Not bad at all','You got there in one piece, that’s what counts.'],['Maybe take a driver','We can find you one.']],you:'What about you?',mine:'My score',msg:s=>`I scored ${s} points at Scooter Bali. Can you beat me?\n${GAME_URL}`}
 };
 let l=/^fr/i.test(navigator.language)?'fr':'en',mute=false,scr='home';

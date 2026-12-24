@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Le singe d’Uluwatu</title>
-<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="He took your sunglasses, your phone and your flip-flop. Get them back.">
+<link rel="canonical" href="https://unayabali.com/jeu/singe/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Unaya Bali"><meta property="og:title" content="The Uluwatu monkey"><meta property="og:description" content="He took your sunglasses, your phone and your flip-flop. Get them back."><meta property="og:url" content="https://unayabali.com/jeu/singe/"><meta property="og:image" content="https://unayabali.com/jeu/partage/singe.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="darkreader-lock">
-<link rel="icon" href="data:,">
+<link rel="icon" href="/assets/logos/symbole.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:'Cormorant Garamond';font-weight:600;font-display:swap;src:url(/assets/fonts/cormorant-garamond-v21-latin-600.woff2) format('woff2')}
@@ -96,6 +98,7 @@ button,a.btn{font:500 18px/1.2 Jost,sans-serif;min-height:54px;padding:16px 22px
     <div class="in">
       <div id="loot"></div>
       <button id="again" class="main" type="button" data-t="again"></button>
+    <a class="btn ghost" href="/jeu/" data-t="other"></a>
       <button id="story" class="ghost" type="button" data-t="story"></button>
       <p id="help" class="fine" data-t="help" hidden></p><img id="prev" alt="" hidden>
       <button id="friend" class="ghost" type="button"></button><textarea id="txt" readonly hidden></textarea>
@@ -107,12 +110,10 @@ button,a.btn{font:500 18px/1.2 Jost,sans-serif;min-height:54px;padding:16px 22px
 <script>
 {
 const $=i=>document.getElementById(i),st=$('stage');
-// Tant que le jeu est privé, le lien partagé reprend la clé du visiteur
-const CLE=(document.cookie.match(/(?:^|; )unaya_jeu=([a-z0-9]+)/)||[])[1];
-const GAME_URL='https://unayabali.com/jeu/singe/'+(CLE?'?cle='+CLE:'');
-const STORY_URL='unayabali.com'; // quand le jeu sera public : 'unayabali.com/jeu/singe'
+const GAME_URL='https://unayabali.com/jeu/singe/';
+const STORY_URL='unayabali.com/jeu';
 const T={
-fr:{title:'Le singe d’Uluwatu',sub:'Il t’a tout pris. Récupère tes affaires avant qu’il file.',play:'Rends-moi ça !',
+fr:{title:'Le singe d’Uluwatu',other:'Voir les autres jeux',sub:'Il t’a tout pris. Récupère tes affaires avant qu’il file.',play:'Rends-moi ça !',
  how:['Touche un singe pour reprendre ton objet','Laisse tranquille celui qui mange sa banane','Le chef : touche-le 3 fois'],
  paused:'Pause',resume:'Continuer',again:'Rejouer',
  t1:'Touche-le, vite !',t2:'Lui, il mange. Ne le touche pas !',t3:'Le chef ! Touche-le 3 fois',
@@ -123,7 +124,7 @@ fr:{title:'Le singe d’Uluwatu',sub:'Il t’a tout pris. Récupère tes affaire
  msg:n=>`J’ai repris ${n} objet${n>1?'s':''} aux singes d’Uluwatu. Tu fais mieux ? ${GAME_URL}`,
  fh:'Et c’est vrai, en plus',fact:'Au temple d’Uluwatu, les singes volent les affaires des visiteurs, puis les rendent contre à manger. Des chercheurs l’ont étudié : les adultes savent très bien qu’un téléphone vaut plus qu’un chapeau. Avant d’entrer, range tes lunettes et ton téléphone. Et s’il t’en prend un, laisse faire le personnel du temple.',
  villa:'Dormir près d’Uluwatu : SUMA Bali',mine:'J’ai repris aux singes d’Uluwatu',you:'Et toi ?',s1:'Couper le son',s0:'Mettre le son'},
-en:{title:'The Uluwatu monkey',sub:'He took everything. Get your things back before he runs.',play:'Give that back!',
+en:{title:'The Uluwatu monkey',other:'See the other games',sub:'He took everything. Get your things back before he runs.',play:'Give that back!',
  how:['Tap a monkey to get your thing back','Leave the one eating his banana alone','The boss: tap him 3 times'],
  paused:'Paused',resume:'Keep going',again:'Play again',
  t1:'Tap him, quick!',t2:'This one’s eating. Don’t touch him!',t3:'The boss! Tap him 3 times',

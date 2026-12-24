@@ -1,8 +1,9 @@
 // Redirige l'ancienne adresse (unaya-site.pages.dev) et www vers le domaine principal unayabali.com.
 // Les fonctions de paiement (/api/pay/...) ne sont pas redirigées, pour ne pas casser Beds24 / Midtrans pendant la transition.
 
-// Jeu « Devine le prix » (24/12/2026) : page privée. Lien d'accès : /jeu/?cle=… (la clé n'est pas ici, seulement son empreinte).
-// Sans la clé → page 404. Pour ouvrir le jeu à tout le monde : enlever l'appel à jeu() plus bas.
+// Jeux (24/12/2026) : /jeu/ et 6 jeux sont publics depuis l'accord de Seb (24/12, 16 h 50).
+// Restent privés, avec une clé dans le lien (?cle=…, ici seulement son empreinte) : /jeu/tresor/ (voyageurs dans la villa) et /jeu/annonce/ (propriétaires).
+// Sans la clé → page 404. JEU_HASH = clé générale de Seb, ouvre les deux.
 const JEU_HASH = '2c2b5b1355c500df0f3ba8a7e375283cae8e3355b36ca8da675c8bba254d9cb3';
 // Chasse au trésor : 2e clé, imprimée sur les cartes QR des villas. Elle n'ouvre que /jeu/tresor/, pas les autres jeux.
 // NE PAS LA CHANGER : les cartes déjà imprimées ne marcheraient plus.
@@ -49,7 +50,7 @@ export async function onRequest({ request, next }) {
   }
   let chemin = url.pathname;
   try { for (let i = 0; i < 5; i++) chemin = decodeURIComponent(chemin); } catch (e) { /* adresse mal formée : on garde ce qui est décodé */ }
-  if (/[\\/]jeu([\\/.]|$)/i.test(chemin)) return jeu(request, url, chemin, next);
+  if (/[\\/]jeu([\\/.]|$)/i.test(chemin) && /[\\/](tresor|annonce)([\\/.]|$)/i.test(chemin)) return jeu(request, url, chemin, next);
   // Ancienne adresse de l'annonce de Bingin (renommée « Heart of Bingin Villa » le 10/12/2026)
   const MOVED = {
     '/villas-for-sale/senara-oasis-bingin': '/villas-for-sale/heart-of-bingin-villa/',

@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Vrai ou faux : Bali</title>
-<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="10 statements about Bali. Not many people get 10 out of 10.">
+<link rel="canonical" href="https://unayabali.com/jeu/vrai-faux/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Unaya Bali"><meta property="og:title" content="True or false: Bali"><meta property="og:description" content="10 statements about Bali. Not many people get 10 out of 10."><meta property="og:url" content="https://unayabali.com/jeu/vrai-faux/"><meta property="og:image" content="https://unayabali.com/jeu/partage/vrai-faux.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="darkreader-lock">
-<link rel="icon" href="data:,">
+<link rel="icon" href="/assets/logos/symbole.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:'Cormorant Garamond';font-weight:600;font-display:swap;src:url(/assets/fonts/cormorant-garamond-v21-latin-600.woff2) format('woff2')}
@@ -88,17 +90,15 @@ button:active,a.btn:active{transform:scale(.98)}
     <button id="again" class="ghost" type="button" data-t="again"></button>
     <div id="miss" class="miss"></div>
     <a id="svc" class="btn ghost" data-t="svc"></a>
-    <a class="btn ghost" href="/jeu/bali/" data-t="other"></a>
+    <a class="btn ghost" href="/jeu/" data-t="other"></a>
     <p class="fine" data-t="fine"></p>
   </div>
 </main>
 <script>
 {
 const $=i=>document.getElementById(i);
-// Tant que le jeu est privé, le lien partagé reprend la clé du visiteur (cookie posé par functions/_middleware.js)
-const CLE=(document.cookie.match(/(?:^|; )unaya_jeu=([a-z0-9]+)/)||[])[1];
-const GAME_URL='https://unayabali.com/jeu/vrai-faux/'+(CLE?'?cle='+CLE:'');
-const STORY_URL='unayabali.com'; // quand le jeu sera public : 'unayabali.com/jeu'
+const GAME_URL='https://unayabali.com/jeu/vrai-faux/';
+const STORY_URL='unayabali.com/jeu';
 const U=id=>`https://images.unsplash.com/photo-${id}?w=1000&q=65&fm=webp&fit=crop`;
 const NYEPI=Date.now()<Date.parse('2027-03-08T00:00:00+08:00'); // date à changer chaque année
 // a = réponse (1 vrai, 0 faux) ; textes vérifiés le 24/12/2026, sources dans CARNET_DE_BORD.md
@@ -118,11 +118,11 @@ const N=Q.length;
 const T={
 fr:{title:'Vrai ou faux : Bali',sub:'10 affirmations. Fais glisser la carte : à droite si c’est vrai, à gauche si c’est faux.',play:'Jouer',v:'Vrai',f:'Faux',isv:'C’est vrai.',isf:'C’est faux.',good:'Bien vu',bad:'Raté',nx:'Suivante',fin:'Voir mon score',
  rank:[['Tu as vécu ici, non ?','Rien à redire. C’est toi le guide.'],['Tu connais bien l’île','Encore un voyage et tu fais un sans-faute.'],['Pas mal','Tu éviteras déjà pas mal de surprises.'],['Bali va te surprendre','Lis les réponses juste en dessous avant de partir, ça te servira.']],
- story:'Partager en story',help:'Appuie longtemps sur l’image pour l’enregistrer, puis ajoute-la à ta story.',friend:'Copier le défi pour un ami',done:'Copié, colle-le dans WhatsApp',again:'Rejouer',miss:'À retenir avant de partir',svc:'Chauffeur, scooter, transfert : voir nos services',other:'Autre jeu : quel Bali est fait pour toi ?',fine:'Infos vérifiées en décembre 2026. Certaines photos viennent d’Unsplash.',
+ story:'Partager en story',help:'Appuie longtemps sur l’image pour l’enregistrer, puis ajoute-la à ta story.',friend:'Copier le défi pour un ami',done:'Copié, colle-le dans WhatsApp',again:'Rejouer',miss:'À retenir avant de partir',svc:'Chauffeur, scooter, transfert : voir nos services',other:'Voir les autres jeux',fine:'Infos vérifiées en décembre 2026. Certaines photos viennent d’Unsplash.',
  st:['Vrai ou faux : Bali','J’ai eu','Et toi ?'],msg:s=>`J’ai eu ${s}/${N} à « Vrai ou faux : Bali ». Tu fais mieux ?\n${GAME_URL}`},
 en:{title:'True or false: Bali',sub:'10 statements. Swipe the card: right if it’s true, left if it’s false.',play:'Play',v:'True',f:'False',isv:'It’s true.',isf:'It’s false.',good:'Well done',bad:'Not this time',nx:'Next',fin:'See my score',
  rank:[['You’ve lived here, haven’t you?','Nothing to add. You’re the guide.'],['You know the island well','One more trip and you’ll get them all.'],['Not bad','You’ll already avoid quite a few surprises.'],['Bali will surprise you','Read the answers below before you leave, they’ll come in handy.']],
- story:'Share as a story',help:'Press and hold the image to save it, then add it to your story.',friend:'Copy the challenge for a friend',done:'Copied, paste it in WhatsApp',again:'Play again',miss:'Good to know before you go',svc:'Driver, scooter, transfer: see our services',other:'Another game: which Bali is made for you?',fine:'Checked in December 2026. Some photos come from Unsplash.',
+ story:'Share as a story',help:'Press and hold the image to save it, then add it to your story.',friend:'Copy the challenge for a friend',done:'Copied, paste it in WhatsApp',again:'Play again',miss:'Good to know before you go',svc:'Driver, scooter, transfer: see our services',other:'See the other games',fine:'Checked in December 2026. Some photos come from Unsplash.',
  st:['True or false: Bali','I got','What about you?'],msg:s=>`I got ${s}/${N} at “True or false: Bali”. Can you beat me?\n${GAME_URL}`}
 };
 let v='home',i=0,g=[],l=/^fr/i.test(navigator.language)?'fr':'en',blob=null,job=0,sx=null,dx=0;
