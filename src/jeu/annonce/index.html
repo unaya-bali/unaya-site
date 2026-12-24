@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Trouve l’erreur</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:'Cormorant Garamond';font-weight:600;font-display:swap;src:url(/assets/fonts/cormorant-garamond-v21-latin-600.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:400;font-display:swap;src:url(/assets/fonts/jost-v20-latin-regular.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:500 600;font-display:swap;src:url(/assets/fonts/jost-v20-latin-500.woff2) format('woff2')}
+:root{--aub:#3f2a3a;--deep:#2b1b27;--or:#d2a48c;--perle:#f7f2ee;--mute:#cdbcc4;--gris:#6b5762;--vert:#2f6b4f;--rouge:#b23a26}
+*{box-sizing:border-box;min-width:0}
+html{height:100%;scroll-padding:90px 0 40vh}
+body{margin:0;min-height:100%;position:relative;background:var(--deep);color:var(--perle);font:17px/1.45 Jost,"Avenir Next",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1:focus,h2:focus{outline:0}
+p,ul{margin:0;text-wrap:pretty}
+button,.btn{font:500 18px/1.2 Jost,sans-serif;min-height:54px;padding:16px 22px;border:0;border-radius:27px;cursor:pointer;text-align:center;text-decoration:none;display:block;width:100%;touch-action:manipulation;color:inherit}
+.main{background:var(--or);color:var(--deep)}
+.ghost{background:none;color:var(--perle);box-shadow:inset 0 0 0 1.5px #ffffff66}
+.main:active,.ghost:active{transform:scale(.98)}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+[hidden]{display:none!important}
+#lang{position:absolute;z-index:4;top:12px;right:12px;width:auto;min-height:44px;padding:8px 16px;font-size:15px;background:#2b1b27cc;color:var(--perle)}
+.logo{position:absolute;z-index:2;top:12px;left:16px;height:44px;display:flex;align-items:center;gap:10px;font:600 21px "Cormorant Garamond",Georgia,serif;letter-spacing:.2em;background:#2b1b27cc;padding:0 14px 0 12px;border-radius:24px}
+.logo svg{height:26px}
+.wrap{max-width:560px;margin:0 auto;padding:0 22px 34px;display:grid;gap:16px}
+.fine{font-size:15px;color:var(--mute)}
+
+#home{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.shot{position:relative;flex:1 1 0;min-height:270px;overflow:hidden}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(#2b1b2700 55%,#2b1b27)}
+.shot svg{position:absolute;z-index:1;left:50%;top:52%;width:176px;height:176px;margin:-88px 0 0 -80px;filter:drop-shadow(0 3px 8px #2b1b2799)}
+#home h1{font-size:clamp(50px,15vw,74px);margin-top:-6px}
+#home .wrap{width:100%}
+
+/* barre du haut */
+#bar{position:sticky;top:0;z-index:3;background:var(--deep);box-shadow:0 1px #ffffff1f}
+#bar div{max-width:620px;margin:auto;display:flex;align-items:center;gap:12px;padding:9px 14px}
+#cnt{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+#dots{flex:1;display:flex;gap:4px}#dots i{flex:1;height:6px;border-radius:3px;background:#ffffff33}#dots i.on{background:var(--or)}
+#hint{width:auto;min-height:44px;padding:8px 18px;font-size:16px;background:var(--aub);color:var(--perle)}
+
+/* l'annonce */
+#ad{max-width:620px;margin:0 auto;background:var(--perle);color:var(--deep);padding-bottom:120px}
+#ad.lit{padding-bottom:75vh}
+#ad .ex{background:#ecdcd0;color:var(--aub);font-size:15px;padding:8px 18px;text-align:center}
+.z{display:block;width:100%;text-align:left;background:none;border-radius:0;padding:15px 18px;font:400 17px/1.45 Jost,sans-serif;color:var(--deep);min-height:0;position:relative;box-shadow:inset 0 -1px #2b1b271f;transition:background .2s}
+.z h2{font-size:31px}.z h3{font:500 18px/1.3 Jost,sans-serif;margin-bottom:5px}
+.z small{font-size:15px;color:var(--gris);display:block}
+.z.bon{background:#e9ebe4}
+.z.bon::after,.z.ok::after{content:"✓";position:absolute;right:12px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--vert);color:#fff;font:500 17px/28px Jost,sans-serif;text-align:center}
+.z.bon::after{background:#8c9a86}
+.z.bon h2,.z.bon h3,.z.ok h2,.z.ok h3{padding-right:34px}
+.z.ok{background:#dcebdf}
+.z.look{animation:look 1s 3}
+@keyframes look{50%{background:#f6c9a8;box-shadow:inset 0 0 0 4px var(--or)}}
+.photo{padding:0}.photo img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.photo span{position:absolute;right:12px;bottom:12px;background:#2b1b27cc;color:#fff;font-size:15px;padding:3px 11px;border-radius:12px}
+.photo.look{animation:lookp 1s 3}@keyframes lookp{50%{filter:brightness(1.7)}}
+.bars{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;height:92px;margin-top:10px}
+.bars i{background:#b9a5ad;border-radius:3px 3px 0 0;transition:height .6s}.ok .bars i{background:var(--vert)}
+.mois{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;font-size:14px;color:var(--gris);text-align:center;margin-top:3px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0 8px}
+.cal i{font:400 15px/30px Jost,sans-serif;height:30px;text-align:center;border-radius:6px;background:var(--aub);color:#fff}
+.cal i.v{background:none;box-shadow:inset 0 0 0 1.5px #b9a5ad;color:var(--gris)}.cal i.n{background:var(--vert)}
+.rep{display:block;border-left:3px solid var(--vert);padding-left:12px;margin-top:9px}
+
+/* explication */
+#sheet{position:fixed;z-index:6;left:0;right:0;bottom:0;max-width:620px;margin:auto;max-height:82vh;overflow:auto;background:var(--deep);color:var(--perle);border-radius:22px 22px 0 0;padding:20px 22px 22px;display:grid;gap:10px;box-shadow:0 -14px 44px #2b1b2788;animation:up .3s cubic-bezier(.2,.8,.3,1)}
+@keyframes up{from{transform:translateY(60%);opacity:0}}
+#sheet h2{font-size:32px}#sheet .n{color:var(--or);font-weight:500}
+#sheet .f{background:var(--aub);border-radius:14px;padding:12px 15px}#sheet .f b{display:block;font-weight:500;color:var(--or)}
+#toast{position:fixed;z-index:5;left:16px;right:16px;bottom:22px;max-width:560px;margin:auto;background:var(--deep);color:var(--perle);border-radius:16px;padding:13px 17px;box-shadow:0 8px 30px #2b1b2799;animation:up .25s}
+
+/* fin */
+#end{padding-top:72px}
+#end h1{font-size:clamp(40px,11.5vw,56px)}
+#sc{font:600 clamp(80px,25vw,116px)/.85 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;color:var(--or)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:14px;overflow:hidden}
+.duo div{position:relative}.duo img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.duo span{position:absolute;left:8px;bottom:8px;background:#2b1b27d9;font-size:15px;padding:2px 10px;border-radius:11px}
+.cta{background:var(--or);color:var(--deep);border-radius:18px;padding:20px 18px;display:grid;gap:12px}
+.cta h2{font-size:34px}.cta .btn{background:var(--deep);color:var(--perle)}
+.cta a.t{color:var(--deep);text-align:center;min-height:44px;display:grid;place-items:center;text-underline-offset:4px}
+#list{list-style:none;padding:0;display:grid;gap:12px}
+#list li{display:grid;grid-template-columns:28px 1fr;gap:10px}
+#list li::before{content:"";width:24px;height:24px;border-radius:7px;box-shadow:inset 0 0 0 2px var(--or);margin-top:1px}
+#end h2.s{font-size:31px;margin-top:8px}
+#txt{width:100%;font:16px/1.4 Jost,sans-serif;background:var(--aub);color:var(--perle);border:0;border-radius:12px;padding:12px;height:118px;resize:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;transition:none!important}.z.look{outline:4px solid var(--or);outline-offset:-4px}}
+</style>
+</head>
+<body>
+<button id="lang" type="button"></button>
+
+<main id="home">
+  <div class="shot"><img src="img/avant.jpg" alt=""><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M61 61 88 88" stroke="#ff7a5c" stroke-width="11" stroke-linecap="round"/><circle cx="40" cy="40" r="29" fill="#ffffff1c" stroke="#ff7a5c" stroke-width="6"/></svg></div>
+  <div class="logo"><svg viewBox="17.5 11.5 65 75" aria-hidden="true"><g fill="none" stroke="#D2A48C" stroke-linecap="round"><path d="M20 14V54A30 30 0 0 0 80 54V14" stroke-width="5"/><path d="M34 14V53A16 16 0 0 0 66 53V14" stroke-width="2.4"/></g><circle cx="50" cy="30" r="5" fill="#D2A48C"/></svg>UNAYA</div>
+  <div class="wrap"><h1 data-t="title"></h1><p data-t="sub"></p><button id="start" class="main" type="button" data-t="play"></button><p class="fine" data-t="fake"></p></div>
+</main>
+
+<main id="play" hidden>
+  <div id="bar"><div><span id="cnt" role="status"></span><span id="dots" aria-hidden="true"></span><button id="hint" type="button" data-t="hint"></button></div></div>
+  <div id="ad"></div>
+</main>
+<div id="toast" role="status" hidden></div>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh" hidden><p class="n" id="sn"></p><h2 id="sh" tabindex="-1"></h2><p id="sw"></p><div class="f"><b data-t="fix"></b><span id="sf"></span></div><button id="next" class="main" type="button"></button></div>
+
+<main id="end" hidden><div class="wrap">
+  <p id="sc"></p><h1 id="et" tabindex="-1"></h1><p id="es"></p>
+  <div class="duo"><div><img src="img/avant.jpg" alt=""><span data-t="av"></span></div><div><img src="img/apres.jpg" alt=""><span data-t="ap"></span></div></div>
+  <p class="fine" data-t="same"></p>
+  <div class="cta"><h2 data-t="ch"></h2><p data-t="cp"></p><a id="wa" class="btn" target="_blank" rel="noopener" data-t="cw"></a><a id="fo" class="t" data-t="cf"></a></div>
+  <h2 class="s" data-t="lh"></h2><ul id="list"></ul>
+  <button id="share" class="ghost" type="button"></button><textarea id="txt" readonly hidden></textarea>
+  <button id="again" class="ghost" type="button" data-t="again"></button>
+</div></main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+// Clé du visiteur : clé générale des jeux, ou clé réservée à ce jeu (à envoyer aux propriétaires). Voir functions/_middleware.js
+const CLE=(document.cookie.match(/(?:^|; )unaya_annonce=([a-z0-9]+)/)||document.cookie.match(/(?:^|; )unaya_jeu=([a-z0-9]+)/)||[])[1];
+const GAME_URL='https://unayabali.com/jeu/annonce/'+(CLE?'?cle='+CLE:'');
+const WA='6285190211324';
+// Les 7 erreurs, dans l'ordre de l'annonce : t titre · w pourquoi · f ce qu'on met à la place · c ligne de la liste finale
+// Code villa : 55193 (liste 2020) → 55203 (liste 2025), voir 00_SAVOIR/Lois/01. Ne pas écrire « ta villa sera retirée » : pas prouvé.
+const E={
+fr:{
+ photo:{t:'La première photo',w:'Sombre, de travers, et on devine à peine la piscine. C’est la seule photo qu’un voyageur voit dans la liste. S’il ne clique pas là, il ne lira jamais le reste.',f:'La même piscine, de jour, bien droite, avec toute la maison derrière.',c:'Ma première photo est claire, droite, et montre le meilleur de la villa.'},
+ titre:{t:'Le titre',w:'Des majuscules, des points d’exclamation, et rien qui donne envie. Le wifi et la clim, tout le monde les a. Les rizières, non.',f:'Ce qu’on ne trouve pas ailleurs, et où c’est : les rizières, la piscine, Canggu à 15 minutes.',c:'Mon titre dit ce que ma villa a de spécial, et où elle est.'},
+ hote:{t:'Deux jours pour répondre',w:'Un voyageur écrit à cinq villas le même soir. Quand tu réponds deux jours après, il a déjà réservé ailleurs.',f:'Une réponse dans l’heure, tous les jours, avec quelqu’un qui prend le relais quand tu dors.',c:'Je réponds aux messages dans l’heure, même le week-end.'},
+ prix:{t:'Le même prix toute l’année',w:'Trop cher en février, donc vide. Pas assez cher en août et à Noël, donc pleine, mais tu laisses de l’argent sur la table.',f:'Un prix par saison, revu chaque semaine en regardant les villas autour.',c:'Mes prix changent selon la saison.'},
+ cal:{t:'Le séjour minimum',w:'5 nuits minimum, et des trous de 2 ou 3 nuits entre deux réservations. Personne ne peut les réserver : ces nuits-là sont perdues d’avance.',f:'On baisse le minimum à 2 nuits quand il reste un trou, et on le garde long à Noël.',c:'Mon séjour minimum baisse quand il reste un trou.'},
+ avis:{t:'L’avis sans réponse',w:'Une panne de wifi, ça arrive. Mais sans réponse, celui qui lit se dit que ce sera pareil pour lui.',f:'Une réponse courte : on s’excuse, et on dit ce qui a été réparé.',c:'Je réponds à tous les avis, surtout aux mauvais.'},
+ code:{t:'L’ancien code d’activité',w:'55193, c’est le code « villa » de l’ancienne liste. Dans la nouvelle, c’est 55203. Depuis août 2026, les plateformes retirent des annonces sans licence valable, et un contrôle automatique est prévu vers juin 2027.',f:'Le dossier vérifié avec un notaire, et le code à jour sur l’annonce. Mieux vaut le faire avant tout le monde.',c:'Mon numéro NIB et mon code d’activité sont affichés et à jour.'}},
+en:{
+ photo:{t:'The first photo',w:'Dark, crooked, and you can barely make out the pool. It’s the only photo a traveller sees in the list. If they don’t click there, they’ll never read the rest.',f:'The same pool, in daylight, nice and straight, with the whole house behind it.',c:'My first photo is bright, straight and shows the villa at its best.'},
+ titre:{t:'The title',w:'Capital letters, exclamation marks, and nothing that makes you want to go. Everyone has wifi and AC. Not everyone has rice fields.',f:'What you can’t find elsewhere, and where it is: the rice fields, the pool, Canggu 15 minutes away.',c:'My title says what’s special about my villa, and where it is.'},
+ hote:{t:'Two days to reply',w:'A traveller writes to five villas the same evening. By the time you reply two days later, they’ve booked somewhere else.',f:'A reply within the hour, every day, with someone taking over while you sleep.',c:'I reply to messages within the hour, weekends included.'},
+ prix:{t:'The same price all year',w:'Too expensive in February, so it’s empty. Too cheap in August and at Christmas, so it’s full, but you’re leaving money on the table.',f:'One price per season, reviewed every week against the villas around you.',c:'My prices change with the season.'},
+ cal:{t:'The minimum stay',w:'5 nights minimum, with gaps of 2 or 3 nights between bookings. Nobody can book them: those nights are lost before they start.',f:'Drop the minimum to 2 nights when there’s a gap, and keep it long at Christmas.',c:'My minimum stay drops when there’s a gap to fill.'},
+ avis:{t:'The review with no reply',w:'Wifi breaks down, it happens. But with no reply, whoever reads this thinks it’ll be the same for them.',f:'A short reply: say sorry, and say what was fixed.',c:'I reply to every review, especially the bad ones.'},
+ code:{t:'The old business code',w:'55193 is the “villa” code from the old list. In the new one it’s 55203. Since August 2026, platforms have been removing listings without a valid licence, and an automatic check is planned for around June 2027.',f:'The paperwork checked with a notary, and the current code on the listing. Better to do it before everyone else.',c:'My NIB number and business code are shown and up to date.'}}
+};
+const ORD=['photo','titre','hote','prix','cal','avis','code'];
+const BON={ // zones sans erreur : ce qu'on répond
+fr:{faits:'Là, rien à dire : tout est clair en une ligne.',note:'La note, c’est le résultat. La cause est ailleurs dans l’annonce.',desc:'Non, ce texte est bien : court, précis, et on s’y voit déjà.',equip:'Rien à redire. La liste est complète, et le parking est dessus.',avis1:'Bon avis, réponse polie : rien à changer.',regles:'Des règles simples et claires. C’est très bien comme ça.'},
+en:{faits:'Nothing wrong here: it’s all clear in one line.',note:'The rating is the result. The cause is somewhere else in the listing.',desc:'No, this text is good: short, precise, and you can already picture yourself there.',equip:'Nothing to fault. The list is complete, and parking is on it.',avis1:'Good review, polite reply: nothing to change.',regles:'Simple, clear rules. That’s just right.'}
+};
+const T={
+fr:{title:'Trouve l’erreur',sub:'Cette annonce de villa a 7 erreurs qui font fuir les voyageurs. Tu les vois ? Touche-les.',play:'Ouvrir l’annonce',fake:'Annonce inventée. Mais ces erreurs-là, on les voit souvent à Bali.',
+ hint:'Un indice',fix:'Ce qu’on met à la place',next:n=>n?`Continuer, encore ${n}`:'Voir mon résultat',no:n=>`Erreur ${n} sur 7`,
+ ex:'Annonce inventée. Touche ce qui ne va pas.',
+ t0:'VILLA 3BR POOL WIFI AC PROMO!!!',t1:'Villa avec piscine au bord des rizières, à 15 min de Canggu',faits:'3 chambres · 6 voyageurs · 3 salles de bain · piscine privée',note:'★ 4,4 · 31 avis',hote:'Contacter le propriétaire',h0:'Répond en général en 2 jours',h1:'Répond en général en moins d’une heure',
+ dh:'La villa',desc:'Le matin, le café se prend face aux rizières. La piscine est au soleil jusqu’à 16 h. Le warung du coin est à 3 minutes à pied, la plage à 10 minutes en scooter.',eh:'Équipements',eq:'Piscine privée · cuisine équipée · climatisation dans les 3 chambres · wifi · lave-linge · parking pour 2 scooters et une voiture',
+ ph:'Prix de la nuit',p0:'3 000 000 Rp, toute l’année',p1:'De 2 400 000 Rp en février à 4 800 000 Rp à Noël',mois:'JFMAMJJASOND',kh:'Disponibilités en mars',k0:'Séjour minimum : 5 nuits',k1:'Séjour minimum : 2 nuits pour remplir un trou',kl:'Plein : réservé. Vide : libre.',kv:'En vert : les trous qu’on peut enfin louer.',
+ a1:'« On a adoré le petit-déjeuner face aux rizières. »',r1:'Merci ! La table vous attend pour la prochaine fois.',a2:'« Jolie villa, mais le wifi est tombé en panne pendant 3 jours. »',r2:'Pardon pour le wifi. La box a été changée le lendemain, et il y a maintenant une ligne de secours.',an:'Pas de réponse du propriétaire',rp:'Réponse : ',
+ gh:'Règlement',reg:'Arrivée à partir de 15 h, départ avant 11 h. Non-fumeur. Enfants bienvenus. Calme après 22 h.',nh:'Détails de l’enregistrement',n0:'NIB affiché · KBLI 55193',n1:'NIB affiché · KBLI 55203',
+ r:['Un deuxième regard ne ferait pas de mal','Bon œil','Tu pourrais faire notre métier'],sc:(s,w,h)=>`${s} erreur${s>1?'s':''} trouvée${s>1?'s':''} tout seul${h?`, ${h} avec un indice`:''}${w?`, et ${w} fausse${w>1?'s':''} alerte${w>1?'s':''}`:''}.`,
+ av:'Avant',ap:'Après',same:'C’est la même piscine. On a juste abîmé la première photo exprès.',ch:'Et ton annonce à toi ?',cp:'Envoie-nous le lien. On la regarde comme un voyageur et on te dit ce qu’on changerait. C’est gratuit, et ça ne t’engage à rien.',cw:'Envoyer mon annonce sur WhatsApp',cf:'Ou remplir le formulaire',
+ lh:'À vérifier sur ton annonce',share:'Envoyer à un propriétaire',done:'C’est copié, colle-le dans ton message',again:'Recommencer',
+ wa:s=>`Bonjour, j’ai trouvé ${s} erreur${s>1?'s':''} sur 7 dans votre jeu. Vous pouvez regarder mon annonce ? Voici le lien : `,msg:'Il y a 7 erreurs dans cette annonce de villa. Tu les trouves toutes ? '},
+en:{title:'Spot the mistake',sub:'This villa listing has 7 mistakes that put travellers off. Can you see them? Tap them.',play:'Open the listing',fake:'A made-up listing. But we often see these mistakes in Bali.',
+ hint:'A hint',fix:'What goes there instead',next:n=>n?`Keep going, ${n} left`:'See my result',no:n=>`Mistake ${n} of 7`,
+ ex:'Made-up listing. Tap whatever looks wrong.',
+ t0:'VILLA 3BR POOL WIFI AC PROMO!!!',t1:'Villa with pool by the rice fields, 15 min from Canggu',faits:'3 bedrooms · 6 guests · 3 bathrooms · private pool',note:'★ 4.4 · 31 reviews',hote:'Contact the owner',h0:'Usually replies within 2 days',h1:'Usually replies within an hour',
+ dh:'The villa',desc:'In the morning you have your coffee facing the rice fields. The pool gets the sun until 4 pm. The local warung is a 3-minute walk, the beach 10 minutes by scooter.',eh:'Amenities',eq:'Private pool · full kitchen · air conditioning in all 3 bedrooms · wifi · washing machine · parking for 2 scooters and a car',
+ ph:'Price per night',p0:'Rp 3,000,000, all year round',p1:'From Rp 2,400,000 in February to Rp 4,800,000 at Christmas',mois:'JFMAMJJASOND',kh:'Availability in March',k0:'Minimum stay: 5 nights',k1:'Minimum stay: 2 nights to fill a gap',kl:'Solid: booked. Outlined: free.',kv:'In green: the gaps you can finally rent out.',
+ a1:'“We loved breakfast facing the rice fields.”',r1:'Thank you! The table is waiting for you next time.',a2:'“Nice villa, but the wifi was down for 3 days.”',r2:'Sorry about the wifi. The router was replaced the next day, and there is now a backup line.',an:'No reply from the owner',rp:'Reply: ',
+ gh:'House rules',reg:'Check-in from 3 pm, check-out before 11 am. No smoking. Children welcome. Quiet after 10 pm.',nh:'Registration details',n0:'NIB shown · KBLI 55193',n1:'NIB shown · KBLI 55203',
+ r:['A second look wouldn’t hurt','Good eye','You could do our job'],sc:(s,w,h)=>`${s} mistake${s===1?'':'s'} found on your own${h?`, ${h} with a hint`:''}${w?`, and ${w} false alarm${w>1?'s':''}`:''}.`,
+ av:'Before',ap:'After',same:'It’s the same pool. We just ruined the first photo on purpose.',ch:'What about your listing?',cp:'Send us the link. We’ll look at it the way a traveller would and tell you what we’d change. It’s free, no strings attached.',cw:'Send my listing on WhatsApp',cf:'Or fill in the form',
+ lh:'To check on your own listing',share:'Send to a villa owner',done:'Copied, paste it in your message',again:'Start again',
+ wa:s=>`Hello, I found ${s} of the 7 mistakes in your game. Could you take a look at my listing? Here is the link: `,msg:'There are 7 mistakes in this villa listing. Can you find them all? '}
+};
+const SAIS=[70,50,55,62,60,72,92,90,68,60,55,100]; // hauteur des barres, prix par saison (exemple)
+const LIB=[4,5,12,13,14,20,21,27,28]; // nuits libres de mars dans l'annonce
+let l=/^fr/i.test(navigator.language)?'fr':'en',view='home',ok=[],aide=new Set(),faux=new Set(),ouvert=null,tm=0;
+function zones(){
+ const L=T[l],o=k=>ok.includes(k),z=(k,h,c='')=>`<button type="button" class="z ${c}${o(k)?' ok':faux.has(k)?' bon':''}" data-k="${k}">${h}</button>`;
+ $('ad').innerHTML=`<p class="ex">${L.ex}</p>`+
+ z('photo',`<img src="img/${o('photo')?'apres':'avant'}.jpg" alt=""><span>1 / 24</span>`,'photo')+
+ z('titre',`<h2>${o('titre')?L.t1:L.t0}</h2>`)+z('faits',L.faits)+z('note',L.note)+
+ z('hote',`<h3>${L.hote}</h3>${o('hote')?L.h1:L.h0}`)+z('desc',`<h3>${L.dh}</h3>${L.desc}`)+
+ z('prix',`<h3>${L.ph}</h3>${o('prix')?L.p1:L.p0}<span class="bars">${SAIS.map(h=>`<i style="height:${o('prix')?h:62}%"></i>`).join('')}</span><span class="mois">${[...L.mois].map(m=>`<span>${m}</span>`).join('')}</span>`)+
+ z('equip',`<h3>${L.eh}</h3>${L.eq}`)+
+ z('cal',`<h3>${L.kh}</h3>${o('cal')?L.k1:L.k0}<span class="cal">${Array.from({length:31},(_,i)=>`<i class="${LIB.includes(i+1)?(o('cal')?'n':'v'):''}">${i+1}</i>`).join('')}</span><small>${o('cal')?L.kv:L.kl}</small>`)+
+ z('avis1',`★★★★★<br>${L.a1}<span class="rep">${L.rp}${L.r1}</span>`)+z('avis',`★★★<br>${L.a2}${o('avis')?`<span class="rep">${L.rp}${L.r2}</span>`:`<small>${L.an}</small>`}`)+
+ z('regles',`<h3>${L.gh}</h3>${L.reg}`)+z('code',`<h3>${L.nh}</h3>${o('code')?L.n1:L.n0}`);
+ for(const b of $('ad').querySelectorAll('.z'))b.onclick=()=>touche(b.dataset.k);
+}
+function toast(x){$('toast').textContent=x;$('toast').hidden=true;$('toast').offsetWidth;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('toast').hidden=true,3600)}
+function barre(){$('cnt').textContent=ok.length+' / 7';$('dots').innerHTML=ORD.map((_,i)=>`<i class="${i<ok.length?'on':''}"></i>`).join('')}
+function touche(k){
+ if(ouvert)return;
+ if(E[l][k]){const deja=ok.includes(k);if(!deja){ok.push(k);try{navigator.vibrate?.(40)}catch(e){}zones();barre()}$('toast').hidden=true;ouvert=k;feuille();$('sh').focus({preventScroll:true});
+  $('ad').querySelector(`[data-k="${k}"]`).scrollIntoView({block:'start',behavior:'smooth'})}
+ else{faux.add(k);$('ad').querySelector(`[data-k="${k}"]`).classList.add('bon');toast(BON[l][k])}
+}
+function feuille(){$('ad').className='lit';const e=E[l][ouvert],L=T[l];$('sn').textContent=L.no(ok.indexOf(ouvert)+1);$('sh').textContent=e.t;$('sw').textContent=e.w;$('sf').textContent=e.f;$('next').textContent=L.next(7-ok.length);$('sheet').hidden=false}
+function ferme(){const k=ouvert;ouvert=null;$('sheet').hidden=true;$('ad').className='';if(ok.length===7){view='end';texts();scrollTo(0,0);$('et').focus({preventScroll:true})}else $('ad').querySelector(`[data-k="${k}"]`).focus({preventScroll:true})}
+const seul=()=>ok.filter(k=>!aide.has(k)).length;
+function texts(){
+ const L=T[l];document.documentElement.lang=l;document.title=L.title;
+ for(const e of document.querySelectorAll('[data-t]'))e.textContent=L[e.dataset.t];
+ $('lang').textContent=l==='fr'?'EN':'FR';$('lang').setAttribute('aria-label',l==='fr'?'Switch to English':'Passer en français');$('lang').hidden=view==='play';
+ for(const k of ['home','play','end'])$(k).hidden=view!==k;
+ if(view==='play'){zones();barre()}
+ if(view==='end'){const s=seul(),n=aide.size;$('sc').textContent=s+' / 7';$('et').textContent=L.r[s===7&&faux.size<2?2:s>=5?1:0];$('es').textContent=L.sc(s,faux.size,n);
+  $('list').innerHTML=ORD.map(k=>`<li><span>${E[l][k].c}</span></li>`).join('');$('share').textContent=L.share;$('txt').hidden=true;
+  $('wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(L.wa(s))}`;$('fo').href=l==='fr'?'/fr/proprietaires/confier-ma-villa/':'/owners/list-your-villa/'}
+}
+const begin=()=>{ok=[];aide=new Set();faux=new Set();ouvert=null;view='play';texts();scrollTo(0,0)};
+$('start').onclick=$('again').onclick=begin;$('next').onclick=ferme;
+$('lang').onclick=()=>{l=l==='fr'?'en':'fr';texts()};
+$('hint').onclick=()=>{if(ouvert)return;const k=ORD.find(k=>!ok.includes(k));if(!k)return;aide.add(k);const b=$('ad').querySelector(`[data-k="${k}"]`);b.classList.remove('look');b.offsetWidth;b.classList.add('look');b.scrollIntoView({block:'center',behavior:'smooth'})};
+addEventListener('keydown',e=>{if(!ouvert)return;if(e.key==='Escape')ferme();if(e.key==='Tab'){e.preventDefault();$('next').focus()}});
+$('share').onclick=async()=>{const m=T[l].msg+GAME_URL;
+ if(navigator.share&&/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){try{await navigator.share({text:m});return}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(m);$('share').textContent=T[l].done}catch(e){$('txt').value=m;$('txt').hidden=false;$('txt').select()}};
+new Image().src='img/apres.jpg';texts();
+}
+</script>
+</body>
+</html>

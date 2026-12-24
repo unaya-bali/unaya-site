@@ -6,7 +6,11 @@
 const JEU_HASH = '2c2b5b1355c500df0f3ba8a7e375283cae8e3355b36ca8da675c8bba254d9cb3';
 // Chasse au trésor : 2e clé, imprimée sur les cartes QR des villas. Elle n'ouvre que /jeu/tresor/, pas les autres jeux.
 // NE PAS LA CHANGER : les cartes déjà imprimées ne marcheraient plus.
-const TRESOR_HASH = '45b023b02a03b5594ebc1546533a07a91e41a685e99e34a155dc944b37c1c7d4';
+// Même principe pour « Trouve l'erreur » (/jeu/annonce/) : clé à envoyer aux propriétaires, elle n'ouvre que ce jeu.
+const INVITES = {
+  tresor: '45b023b02a03b5594ebc1546533a07a91e41a685e99e34a155dc944b37c1c7d4',
+  annonce: '0f1e526c783eadfd04bc540898664681ccd024c5c6e3c805c3e6d57d0d514d45',
+};
 async function cleOk(k, hash) {
   if (!k) return false;
   const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(k));
@@ -19,10 +23,11 @@ async function jeu(request, url, chemin, next) {
   const parLien = await cleOk(k, JEU_HASH);
   let ouvert = parLien || (await cleOk(c, JEU_HASH));
   let invite = false;
-  if (!ouvert && /^\/jeu\/tresor\//.test(url.pathname) && chemin === url.pathname) {
-    const t = (cookies.match(/(?:^|;\s*)unaya_tresor=([a-z0-9]+)/) || [])[1];
-    invite = await cleOk(k, TRESOR_HASH);
-    ouvert = invite || (await cleOk(t, TRESOR_HASH));
+  const seul = (url.pathname.match(/^\/jeu\/(tresor|annonce)\//) || [])[1];
+  if (seul && chemin === url.pathname) { // même si le visiteur a déjà la clé générale : le lien qu'il partage reprend la clé réservée
+    const t = (cookies.match(new RegExp('(?:^|;\\s*)unaya_' + seul + '=([a-z0-9]+)')) || [])[1];
+    invite = await cleOk(k, INVITES[seul]);
+    ouvert = ouvert || invite || (await cleOk(t, INVITES[seul]));
   }
   if (!ouvert) return next(new Request(url.origin + '/page-introuvable/'));
   const r = await next();
@@ -31,7 +36,7 @@ async function jeu(request, url, chemin, next) {
   out.headers.set('Referrer-Policy', 'same-origin');
   out.headers.set('Cache-Control', /\.jpg$/.test(url.pathname) ? 'private, max-age=86400' : 'private, no-store');
   if (parLien) out.headers.append('Set-Cookie', `unaya_jeu=${k}; Path=/jeu; Max-Age=7776000; Secure; SameSite=Lax`);
-  if (invite) out.headers.append('Set-Cookie', `unaya_tresor=${k}; Path=/jeu/tresor; Max-Age=7776000; Secure; SameSite=Lax`);
+  if (invite) out.headers.append('Set-Cookie', `unaya_${seul}=${k}; Path=/jeu/${seul}; Max-Age=7776000; Secure; SameSite=Lax`);
   return out;
 }
 
