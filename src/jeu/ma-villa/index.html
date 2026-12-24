@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Gère ta villa à Bali</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:'Cormorant Garamond';font-weight:600;font-display:swap;src:url(/assets/fonts/cormorant-garamond-v21-latin-600.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:400;font-display:swap;src:url(/assets/fonts/jost-v20-latin-regular.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:500 600;font-display:swap;src:url(/assets/fonts/jost-v20-latin-500.woff2) format('woff2')}
+:root{color-scheme:dark;--aub:#3f2a3a;--deep:#2b1b27;--or:#d2a48c;--perle:#f7f2ee;--mute:#cdbcc4}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;position:relative;background:var(--deep);color:var(--perle);font:17px/1.45 Jost,"Avenir Next",sans-serif;overflow-x:clip}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+button,a.btn{font:500 18px/1.2 Jost,sans-serif;min-height:54px;padding:16px 22px;border:0;border-radius:27px;cursor:pointer;text-align:center;text-decoration:none;display:block;width:100%;touch-action:manipulation}
+.main{background:var(--or);color:var(--deep)}
+.ghost{background:none;color:var(--perle);box-shadow:inset 0 0 0 1.5px #ffffff66}
+button:active,a.btn:active{transform:scale(.98)}
+:focus-visible{outline:3px solid var(--perle);outline-offset:3px}
+[hidden]{display:none!important}
+#lang{position:absolute;z-index:9;top:12px;right:12px;width:auto;min-height:44px;padding:8px 16px;font-size:15px;background:#2b1b27cc;color:var(--perle)}
+#app{max-width:620px;margin:auto;min-height:100%;display:flex;flex-direction:column}
+.logo{position:absolute;z-index:2;top:18px;left:18px;display:flex;align-items:center;gap:10px;font:600 21px "Cormorant Garamond",Georgia,serif;letter-spacing:.2em;background:#2b1b27cc;padding:8px 14px 8px 12px;border-radius:24px}
+.logo svg{height:26px}
+#view{position:relative;flex:none;height:30vh;min-height:190px;max-height:320px;overflow:hidden;background:#8cc4d6}
+.at-home #view{height:52vh;max-height:none}
+#view>svg{width:100%;height:100%;display:block}
+.stars{position:absolute;left:12px;top:12px;display:flex;gap:8px}
+.stars span{background:#2b1b27cc;border-radius:22px;padding:9px 14px;font-weight:500;font-size:16px;font-variant-numeric:tabular-nums}
+.stars b{color:var(--or);font-weight:500}
+main{padding:16px 20px 26px;display:grid;gap:14px;align-content:start}
+#yr{display:flex;gap:4px}#yr i{flex:1;height:6px;border-radius:3px;background:#ffffff2b;overflow:hidden}#yr b{display:block;height:100%;background:var(--or)}#yr .now{background:var(--perle)}
+#home h1{font-size:clamp(44px,13.5vw,66px)}
+.mh{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.mh h2{font-size:36px}.mh span{color:var(--mute);font-size:16px;text-align:right}
+.ev{font-weight:500;font-size:18px}
+.ch{display:grid;gap:8px}
+.ch button{background:var(--aub);color:var(--perle);text-align:left;border-radius:14px;font-weight:400;font-size:17px;line-height:1.3;min-height:52px;padding:12px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.ch button[aria-pressed=true]{background:var(--or);color:var(--deep)}
+.ch em{font-style:normal;white-space:nowrap;font-size:16px;opacity:.85}
+.pr{display:grid;gap:4px}
+.pr .l{display:flex;justify-content:space-between;align-items:baseline}.pr .l b{font:600 32px/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.rail{position:relative;padding-bottom:24px}
+#p{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:none;display:block;touch-action:pan-y;position:relative;z-index:1}
+#p::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#ffffff40}#p::-moz-range-track{height:8px;border-radius:4px;background:#ffffff40}
+#p::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-13px;border-radius:50%;background:var(--or);border:4px solid var(--perle)}
+#p::-moz-range-thumb{box-sizing:border-box;width:34px;height:34px;border-radius:50%;background:var(--or);border:4px solid var(--perle)}
+#nb{position:absolute;top:8px;width:3px;height:36px;margin-left:-1.5px;border-radius:2px;background:#fff}
+#nb span{position:absolute;top:36px;white-space:nowrap;transform:translateX(-50%);left:50%;font-size:14px;color:var(--mute)}
+button:disabled{opacity:.45;cursor:default}
+#cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+#cal i{font-style:normal;height:31px;border-radius:8px;display:grid;place-items:center;font-size:14px;background:#ffffff12;color:#ffffff80}
+#cal .on{background:var(--or);color:var(--deep);font-weight:500;animation:pop .22s backwards}
+#cal .x{background:repeating-linear-gradient(45deg,#ffffff10 0 5px,#ffffff30 5px 10px);color:#fff9}
+@keyframes pop{from{transform:scale(.6);background:#ffffff12;color:#ffffff80}}
+.sum{display:grid;gap:7px}.sum div{display:flex;justify-content:space-between;gap:14px}.sum b{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sum .t{padding-top:8px;box-shadow:0 -1px #ffffff2b;font-weight:500}.sum .t b{color:var(--or);font-size:20px}
+.say{background:var(--aub);border-radius:14px;padding:13px 16px}
+.score{background:var(--or);color:var(--deep);padding:66px 22px 24px;text-align:center}
+.score b{display:block;font:600 clamp(64px,19vw,96px)/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;white-space:nowrap}
+.score h1{font-size:33px;margin:10px 0 4px}
+.bars{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;height:132px}
+.bars div{display:grid;grid-template-rows:1fr auto;justify-items:center;gap:4px;font-size:13px;color:var(--mute);min-height:0}
+.bars i{position:relative;width:100%;height:100%;background:#ffffff14;border-radius:5px;overflow:hidden}.bars b{position:absolute;bottom:0;left:0;right:0;background:var(--or)}
+.own{background:var(--perle);color:#2e2429;border-radius:20px;padding:22px 18px;display:grid;gap:12px}.own h2{font-size:33px;color:var(--aub)}.own .btn{background:var(--aub);color:var(--perle)}
+.own .g{background:none;color:var(--aub);box-shadow:inset 0 0 0 1.5px var(--aub)}
+#txt{width:100%;font:16px/1.4 Jost,sans-serif;background:var(--aub);color:var(--perle);border:0;border-radius:12px;padding:12px;height:112px;resize:none}
+#prev{width:100%;max-width:280px;margin:auto;border-radius:12px;display:block}
+.fine{font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<button id="lang" type="button"></button>
+<div id="app">
+ <div id="view"></div>
+ <main id="home"><h1 data-t="title"></h1><p data-t="sub"></p><button id="start" class="main" type="button" data-t="play"></button><p class="fine" data-t="model"></p></main>
+ <main id="turn" hidden>
+  <div id="yr"></div>
+  <div class="mh"><h2 id="mn"></h2><span id="ms"></span></div>
+  <p id="ev" class="ev"></p><div id="ch" class="ch"></div>
+  <div class="pr"><div class="l"><span data-t="price"></span><b id="pv"></b></div><div class="rail"><input id="p" type="range" min="1500" max="6000" step="100"><div id="nb"><span id="nt"></span></div></div></div>
+  <button id="ok" class="main" type="button"></button>
+ </main>
+ <main id="res" hidden>
+  <div class="mh"><h2 id="rn"></h2><span id="ro"></span></div>
+  <div id="cal"></div><p id="say" class="say"></p><div id="sum" class="sum"></div><button id="nx" class="main" type="button"></button>
+ </main>
+ <section id="end" hidden>
+  <div class="score"><span data-t="left"></span><b id="net"></b><h1 id="rank"></h1><p id="rankp"></p></div>
+  <main>
+   <div class="bars" id="bars" role="img"></div>
+   <div class="sum" id="tot"></div>
+   <p id="tip" class="say"></p>
+   <div class="own"><h2 data-t="ownh"></h2><p data-t="ownp"></p><a class="btn" id="est" data-t="ownb"></a><a class="btn g" id="gui" data-t="gui"></a></div>
+   <button id="story" class="main" type="button" data-t="story"></button>
+   <p id="help" class="fine" data-t="help" hidden></p><img id="prev" alt="" hidden>
+   <button id="friend" class="ghost" type="button"></button><textarea id="txt" readonly hidden></textarea>
+   <button id="again" class="ghost" type="button" data-t="again"></button>
+   <p class="fine" data-t="model"></p>
+  </main>
+ </section>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i);
+// Tant que le jeu est privé, le lien partagé reprend la clé du visiteur (cookie posé par functions/_middleware.js)
+const CLE=(document.cookie.match(/(?:^|; )unaya_jeu=([a-z0-9]+)/)||[])[1];
+const GAME_URL='https://unayabali.com/jeu/ma-villa/'+(CLE?'?cle='+CLE:'');
+const STORY_URL='unayabali.com'; // quand le jeu sera public : 'unayabali.com/jeu'
+
+/* ---- LE MODÈLE (jeu, pas une estimation) ----
+   Réglé sur l'exemple du guide « Combien rapporte une villa à Bali » (16/11/2026) : 3 M la nuit, 65 % de nuits louées, 711 M brut ;
+   plateformes 15 %, PBJT 10 % comprise dans le prix, charges ≈ 20 % du brut (ici 8,9 M par mois + 0,15 M par nuit louée).
+   m = prix des villas voisines (milliers de Rp), o = remplissage de base (× 0,87), e = sensibilité au prix, s = saison (0 creuse, 1 moyenne, 2 haute) */
+const M=[[31,2700,.60,1.3,1],[28,2400,.52,1.6,0],[31,2400,.50,1.6,0],[30,2800,.60,1.2,1],[31,2900,.62,1.2,1],[30,3200,.70,1,1],[31,3900,.84,.7,2],[31,3900,.84,.7,2],[30,3200,.72,1,1],[31,2800,.62,1.2,1],[30,2400,.52,1.6,0],[31,3500,.72,.8,2]].map(([d,m,o,e,s])=>({d,m,o,e,s}));
+// Un événement par mois. c = coût (millions), r = effet sur la note, v = visibilité (dure), n = nuits perdues, w = nuit coupée
+const E=[
+ {o:[{c:4,v:.09,g:1},{v:-.03}],fr:['Tes photos ont été prises au téléphone, un jour gris.',['Appeler un photographe','Les nouvelles photos font la différence : plus de monde clique.'],['Les garder','Les gens font défiler et passent à la villa d’à côté.']],en:['Your photos were taken on a phone, on a grey day.',['Hire a photographer','The new photos do the job: more people click.'],['Keep them','People scroll past and pick the villa next door.']]},
+ {o:[{c:6,r:.06,g:1},{r:-.2}],fr:['Grosse averse. Ça goutte dans la chambre du fond.',['Réparer le toit tout de suite','Sec en deux jours. Les clients n’ont rien vu.'],['Mettre un seau et attendre l’été','Le seau est en photo dans un avis.']],en:['Heavy rain. The back bedroom is dripping.',['Fix the roof now','Dry in two days. The guests never noticed.'],['Put a bucket down until summer','The bucket stars in a guest’s review photo.']]},
+ {o:[{r:.05,n:1,g:1},{r:-.18,n:2}],fr:['Un client veut arriver le jour de Nyepi. L’aéroport sera fermé.',['Le prévenir et décaler d’un jour','Il te remercie : personne ne lui avait dit.'],['Ne rien dire, il verra bien','Il découvre ça à l’aéroport. Remboursement et mauvais avis.']],en:['A guest wants to arrive on Nyepi. The airport will be closed.',['Warn them and move it a day','They thank you: nobody had told them.'],['Say nothing, they’ll find out','They find out at the airport. Refund and a bad review.']]},
+ {o:[{r:.05,w:1,g:1},{r:-.1}],fr:['3 h 12 du matin : « Hello, wifi not working ».',['Se lever et répondre','Box redémarrée à 3 h 20. Cinq étoiles, et des cernes.'],['Répondre au petit-déjeuner','Six messages t’attendent au réveil. Le dernier n’est pas aimable.']],en:['3:12 am: “Hello, wifi not working”.',['Get up and reply','Router restarted at 3:20. Five stars, and bags under your eyes.'],['Reply at breakfast','Six messages are waiting. The last one isn’t friendly.']]},
+ {o:[{c:8,g:1},{later:1}],fr:['Les plateformes contrôlent les licences des villas.',['Mettre les papiers en ordre','C’est long et pas drôle, mais c’est fait.'],['On verra plus tard','Pour l’instant, il ne se passe rien. Pour l’instant.']],en:['The platforms are checking villa licences.',['Get the paperwork in order','Slow and no fun, but it’s done.'],['Deal with it later','Nothing happens for now. For now.']]},
+ {o:[{b:.06,g:1},{b:-.02}],fr:['Il reste des trous de 2 nuits entre les séjours.',['Accepter les séjours de 2 nuits','Les trous se remplissent. Un peu plus de ménage, c’est tout.'],['Garder 5 nuits minimum','Les trous restent des trous.']],en:['There are 2-night gaps between stays.',['Allow 2-night stays','The gaps fill up. A bit more cleaning, that’s all.'],['Keep a 5-night minimum','The gaps stay gaps.']]},
+ {pool:1,o:[{c:1.5,r:.05,g:1},{r:-.25}],fr:['La piscine est verte et les clients arrivent ce soir.',['Pisciniste en urgence','Bleue à 17 h. Ils arrivent à 18 h.'],['Leur dire que c’est naturel','Ils n’ont pas trouvé ça drôle.']],en:['The pool is green and guests arrive tonight.',['Emergency pool service','Blue by 5 pm. They arrive at 6.'],['Tell them it’s natural','They didn’t find it funny.']]},
+ {o:[{c:5,g:1},{r:-.22,v:-.04}],fr:['Airbnb et Booking ont vendu la même semaine à deux familles.',['Reloger l’une des deux, à tes frais','Ça pique, mais tout le monde dort quelque part.'],['Annuler la deuxième','Plein mois d’août, avec trois enfants. Ils l’ont écrit partout.']],en:['Airbnb and Booking sold the same week to two families.',['Rehouse one of them at your cost','It hurts, but everyone has a bed.'],['Cancel the second one','Mid-August, with three kids. They wrote about it everywhere.']]},
+ {o:[{c:1,r:.04,g:1},{r:-.12,v:-.03}],fr:['Trois étoiles : « le coq du voisin chante à 5 h ».',['Répondre avec humour et offrir des bouchons d’oreilles','Les suivants lisent ta réponse et réservent quand même.'],['Répondre que c’est Bali, pas le Ritz','Les suivants lisent ta réponse et passent leur chemin.']],en:['Three stars: “the neighbour’s rooster crows at 5 am”.',['Reply with humour and leave earplugs','The next guests read your reply and book anyway.'],['Reply that it’s Bali, not the Ritz','The next guests read your reply and move on.']]},
+ {o:[{c:3,r:.05,g:1},{r:-.25}],fr:['La personne qui fait le ménage a reçu une meilleure offre.',['L’augmenter','Elle reste, et la villa brille.'],['Chercher quelqu’un de moins cher','Trois remplaçants en un mois. Il y a du sable dans les lits.']],en:['Your housekeeper has had a better offer.',['Give a raise','They stay, and the villa shines.'],['Find someone cheaper','Three replacements in a month. There’s sand in the beds.']]},
+ {o:[{c:5,r:.1,g:1},{r:-.25,v:-.02}],fr:['Mois calme. La clim fait un bruit de scooter.',['Faire l’entretien maintenant','Tout est prêt pour les fêtes.'],['Attendre qu’elle lâche','Elle a lâché le 28 novembre.']],en:['Quiet month. The air-con sounds like a scooter.',['Service it now','Everything is ready for the holidays.'],['Wait until it breaks','It broke on 28 November.']]},
+ {o:[{g:1},{n:9,cous:1}],fr:['Tes cousins demandent la villa pour Noël. Gratuitement.',['Leur proposer février','Ils boudent un peu. La villa est louée.'],['Dire oui, c’est la famille','Ils ont adoré. Neuf nuits au meilleur prix de l’année, offertes.']],en:['Your cousins want the villa for Christmas. For free.',['Offer them February','They sulk a bit. The villa is booked.'],['Say yes, it’s family','They loved it. Nine of the best-priced nights of the year, on the house.']]}
+];
+const T={
+fr:{title:'Gère ta villa à Bali',sub:'Tu as une villa de 3 chambres pendant un an. Chaque mois : un imprévu à régler et un prix à fixer. Combien va-t-il te rester ?',play:'Prendre les clés',model:'Modèle simplifié pour jouer, réglé sur l’exemple de notre guide. Ce n’est pas une estimation de ta villa.',
+ mo:['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'],se:['Saison creuse','Saison moyenne','Haute saison'],price:'Ton prix par nuit',nb:v=>`Voisines : ${v}`,ok:'Ouvrir le mois',pick:'Choisis d’abord une réponse',nx:'Mois suivant',fin:'Faire les comptes',nights:(a,b)=>`${a} nuits louées sur ${b}`,rate:'Note',till:'Caisse',mm:' M',
+ g:'Encaissé',pf:'Plateformes et taxe',ch:'Personnel, énergie, entretien',ex:'Ta décision',net:'Reste ce mois-ci',free:'Gratuit',
+ hi:' Ton prix était bien au-dessus des voisines : beaucoup de nuits sont restées vides.',lo:' Tu étais complet ou presque : tu pouvais demander plus.',lic:' Et ton annonce a été retirée 12 jours, à cause des papiers laissés de côté en mai.',
+ left:'Il te reste, pour l’année',rank:[['Tu devrais en gérer d’autres','Bons prix, bons réflexes. Chapeau.'],['Belle année','La villa tourne. Il reste un peu à gagner sur les prix.'],['Ça passe','La villa vit, mais elle pouvait rapporter plus.'],['Année compliquée','Gérer une villa, c’est un vrai métier.']],
+ fill:'Nuits louées dans l’année',gross:'Encaissé',plat:'Plateformes (15 %) et taxe (10 %)',cost:'Charges de la villa',dec:'Tes décisions',rat:'Note finale',wake:'Nuits coupées par un message',
+ tip:(f,n)=>`Dans notre guide, une villa bien placée est louée 65 % de l’année à 3 M la nuit. Avec la gestion complète d’Unaya, ça laisse environ 300 M Rp au propriétaire, avant impôts, sans répondre à 3 h du matin. Toi : ${f} % et ${n} M Rp, mais tu as tout fait toi-même.`,
+ ownh:'Et ta vraie villa ?',ownp:'Dis-nous où elle est et combien elle a de chambres. On compare avec les villas autour et on te donne une estimation gratuite sous 24 h.',ownb:'Demander mon estimation',gui:'Combien rapporte une villa : le guide',
+ story:'Partager en story',help:'Appuie longtemps sur l’image pour l’enregistrer, puis ajoute-la à ta story.',friend:'Copier le défi pour un ami',done:'Copié, colle-le dans WhatsApp',again:'Rejouer une année',st:['J’ai géré une villa à Bali pendant un an',f=>`louée ${f} % de l’année`,'Et toi ?','Il me reste'],msg:(n,f)=>`J’ai géré une villa à Bali pendant un an : louée ${f} % du temps, il me reste ${n} M Rp. Tu fais mieux ?\n${GAME_URL}`},
+en:{title:'Run your villa in Bali',sub:'You own a 3-bedroom villa for a year. Every month: one surprise to handle and one price to set. How much will you have left?',play:'Take the keys',model:'Simplified model for play, tuned to the example in our guide. This is not an estimate for your villa.',
+ mo:['January','February','March','April','May','June','July','August','September','October','November','December'],se:['Low season','Mid season','High season'],price:'Your price per night',nb:v=>`Neighbours: ${v}`,ok:'Open the month',pick:'Pick an answer first',nx:'Next month',fin:'Do the accounts',nights:(a,b)=>`${a} of ${b} nights booked`,rate:'Rating',till:'Till',mm:'M',
+ g:'Takings',pf:'Platforms and tax',ch:'Staff, power, upkeep',ex:'Your decision',net:'Left this month',free:'Free',
+ hi:' Your price was well above the neighbours: many nights stayed empty.',lo:' You were full or nearly: you could have asked for more.',lic:' And your listing was taken down for 12 days, because of the paperwork you skipped in May.',
+ left:'You’re left with, for the year',rank:[['You should run a few more','Good prices, good instincts. Well done.'],['A good year','The villa works. There’s a little more to gain on prices.'],['Not bad','The villa gets by, but it could have earned more.'],['A tough year','Running a villa is a real job.']],
+ fill:'Nights booked in the year',gross:'Takings',plat:'Platforms (15%) and tax (10%)',cost:'Villa running costs',dec:'Your decisions',rat:'Final rating',wake:'Nights broken by a message',
+ tip:(f,n)=>`In our guide, a well-located villa is booked 65% of the year at Rp 3M a night. With Unaya’s full management, that leaves the owner about Rp 300M, before income tax, without answering at 3 am. You: ${f}% and Rp ${n}M, but you did it all yourself.`,
+ ownh:'And your real villa?',ownp:'Tell us where it is and how many bedrooms it has. We compare it with the villas around it and send you a free estimate within 24 hours.',ownb:'Get my estimate',gui:'What a villa really earns: the guide',
+ story:'Share as a story',help:'Press and hold the image to save it, then add it to your story.',friend:'Copy the challenge for a friend',done:'Copied, paste it in WhatsApp',again:'Play another year',st:['I ran a villa in Bali for a year',f=>`booked ${f}% of the year`,'What about you?','I’m left with'],msg:(n,f)=>`I ran a villa in Bali for a year: booked ${f}% of the time, Rp ${n}M left. Can you beat me?\n${GAME_URL}`}
+};
+let l=/^fr/i.test(navigator.language)?'fr':'en',v='home',G=null,pick=-1;
+const nf=(n,d=0)=>n.toLocaleString(l==='fr'?'fr-FR':'en-US',{minimumFractionDigits:d,maximumFractionDigits:d}).replace(/[\u202f\u00a0]/g,'\u00a0').replace('-','−');
+const rp=k=>l==='fr'?nf(k*1000)+'\u00a0Rp':'Rp\u00a0'+nf(k*1000),mi=(n,d=1)=>l==='fr'?nf(n,d)+'\u00a0M':nf(n,d)+'M';
+const fresh=()=>({i:0,p:3000,r:4.55,vis:1,cash:0,later:0,wake:0,h:[],last:null});
+// Un mois : renvoie le résultat et met la partie à jour
+function month(G,c,p,rnd=Math.random){
+ const m=M[G.i],o=E[G.i].o[c],x=p/m.m;let blocked=o.n||0,lic=0;
+ if(o.later)G.later=1;if(G.later&&G.i===7){blocked+=12;lic=1;G.later=0}
+ G.r=Math.max(3.6,Math.min(4.95,G.r+(o.r||0)));G.vis+=o.v||0;
+ const want=(m.o*.87+(o.b||0))*Math.exp(-m.e*(x-1))*(1+(G.r-4.6)*.45)*G.vis*(.96+rnd()*.08);
+ const open=m.d-blocked,n=Math.max(0,Math.min(open,Math.round(open*Math.min(.97,want))));
+ const gross=n*p/1000,pf=gross*.15+gross/11,ch=8.9+n*.15,ex=o.c||0,net=gross-pf-ch-ex;
+ G.r=Math.max(3.6,Math.min(4.95,G.r+(x>1.35?-.05:n>10?.015:0)));G.cash+=net;if(o.w)G.wake++;G.p=p;
+ const R={i:G.i,c,p,n,d:m.d,blocked,gross,pf,ch,ex,net,x,want,lic,cous:o.cous};G.h.push(R);G.i++;return R}
+const tot=()=>{const s=k=>G.h.reduce((a,b)=>a+b[k],0);return{n:s('n'),d:s('d'),g:s('gross'),pf:s('pf'),ch:s('ch'),ex:s('ex'),net:s('net'),f:Math.round(100*s('n')/s('d'))}};
+
+// La villa dessinée : le temps suit la saison, la piscine suit l'imprévu
+function scene(i,full){
+ const wet=[0,1,2,10,11].includes(i),e=E[i],green=e&&e.pool&&v==='turn',sk=i<0?['#5b4a78','#f7a868']:wet?['#7f9bab','#cfd9d6']:['#58a9cc','#fbe6bd'],lit=i<0||full>.5;
+ const palm=(x,y,s,f=1)=>`<g transform="translate(${x} ${y}) scale(${s*f} ${s})"><path d="M-4 0Q-2-70 10-128l9 2Q8-66 9 0Z" fill="#7b5a3f"/>${[[-52,-150,-88,-96],[-46,-186,-92,-164],[-8,-206,-20,-216],[52,-196,96,-170],[70,-150,104,-92],[-30,-110,-52,-50],[40,-110,58,-44]].map(([a,b,c,d],k)=>`<path d="M14-128Q${a} ${b} ${c} ${d}Q${a+6} ${b+22} 14-120Z" fill="${k%2?'#3f7f3f':'#569a46'}"/>`).join('')}</g>`;
+ return `<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${sk[0]}"/><stop offset="1" stop-color="${sk[1]}"/></linearGradient><linearGradient id="po" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${green?'#8fae4a':'#63c3c9'}"/><stop offset="1" stop-color="${green?'#5d7d2e':'#2a8f9d'}"/></linearGradient></defs>
+ <rect y="-240" width="400" height="430" fill="${sk[0]}"/><rect width="400" height="180" fill="url(#sk)"/>
+ ${wet&&i>=0?'<g fill="#eef2f1" opacity=".75"><ellipse cx="96" cy="44" rx="54" ry="13"/><ellipse cx="124" cy="34" rx="32" ry="15"/><ellipse cx="300" cy="62" rx="62" ry="12"/><ellipse cx="276" cy="52" rx="30" ry="13"/></g>':`<circle cx="300" cy="${i<0?112:52}" r="25" fill="${i<0?'#ffd9a0':'#fff4d0'}"/>`}
+ <path d="M0 150Q60 118 122 74l12 6 12-8Q210 128 290 142T400 150V190H0Z" fill="${i<0?'#54406b':'#93aeb5'}" opacity=".8"/>
+ <path d="M0 158Q50 146 100 156T210 152T320 157T400 150V200H0Z" fill="#6ca957"/><path d="M0 172Q80 162 160 172T320 168T400 172V200H0Z" fill="#5b9549"/>
+ ${palm(52,196,.78)}${palm(360,198,.92,-1)}
+ <path d="M96 128Q150 112 172 68H262Q284 112 336 128Z" fill="#7d6248"/><path d="M217 68H262Q284 112 336 128H217Z" fill="#69503a"/><rect x="166" y="62" width="102" height="9" rx="4" fill="#4f3d30"/>
+ <rect x="112" y="126" width="208" height="70" fill="#f4ebe1"/><rect x="112" y="126" width="208" height="9" fill="#d8c8b7"/>
+ ${[134,198,262].map(x=>`<path d="M${x} 196V160Q${x} 144 ${x+18} 144T${x+36} 160V196Z" fill="${lit?'#ffdf9b':'#8a9da0'}"/><path d="M${x+18} 145V196M${x} 170H${x+36}" stroke="#8f5d37" stroke-width="3" fill="none"/>`).join('')}
+ <rect y="196" width="400" height="70" fill="#7fb35c"/><path d="M40 204H362L392 264H8Z" fill="#c9a27c"/><path d="M72 212H330L352 254H48Z" fill="#f7f2ee"/><path d="M80 216H322L341 250H59Z" fill="url(#po)"/>
+ ${green?'<g fill="#cfe08a"><ellipse cx="130" cy="232" rx="9" ry="3"/><ellipse cx="226" cy="240" rx="11" ry="3"/><ellipse cx="280" cy="226" rx="7" ry="2.5"/></g>':'<path d="M110 228q14-5 28 0t28 0M210 240q14-5 28 0t28 0" stroke="#fff" stroke-opacity=".55" stroke-width="2" fill="none"/>'}
+ ${full>.55?'<ellipse cx="200" cy="230" rx="21" ry="8" fill="#e8628a"/><ellipse cx="200" cy="229" rx="10" ry="3.4" fill="#3aa0ab"/>':''}
+ <g><path d="M20 206V176M20 176Q-6 178-8 188Q20 180 48 188Q46 178 20 176Z" fill="#d2784f" stroke="#7b5a3f" stroke-width="2.5"/><path d="M380 206V176M380 176Q354 178 352 188Q380 180 408 188Q406 178 380 176Z" fill="#d2784f" stroke="#7b5a3f" stroke-width="2.5"/></g>
+ ${wet&&i>=0&&i<3?`<path d="${Array.from({length:44},(_,k)=>`M${(k*67)%404} ${(k*41)%236}l-4 13`).join('')}" stroke="#eaf4f7" stroke-opacity=".6" stroke-width="1.6"/>`:''}</svg>${i>=0?`<div class="stars"><span>${T[l].rate} <b>${nf(G.r,1)}</b></span><span>${T[l].till} <b>${mi(G.cash,0)}</b></span></div>`:`<div class="logo"><svg viewBox="17.5 11.5 65 75" aria-hidden="true"><g fill="none" stroke="#D2A48C" stroke-linecap="round"><path d="M20 14V54A30 30 0 0 0 80 54V14" stroke-width="5"/><path d="M34 14V53A16 16 0 0 0 66 53V14" stroke-width="2.4"/></g><circle cx="50" cy="30" r="5" fill="#D2A48C"/></svg> UNAYA</div>`}`}
+const yr=()=>M.map((m,k)=>`<i class="${k===G.i?'now':''}">${G.h[k]?`<b style="width:${100*G.h[k].n/G.h[k].d}%"></b>`:''}</i>`).join('');
+const base=()=>l==='fr'?'/fr/':'/';
+function price(){const p=+$('p').value;$('pv').textContent=rp(p);$('p').setAttribute('aria-valuetext',rp(p));const m=M[G.i].m,k=(m-1500)/4500;$('nb').style.left=`calc(17px + (100% - 34px) * ${k})`;$('nt').textContent=T[l].nb(mi(m/1000));}
+function draw(still){
+ const L=T[l];document.documentElement.lang=l;document.title=L.title;$('app').className=v==='home'?'at-home':'';
+ for(const e of document.querySelectorAll('[data-t]'))e.textContent=L[e.dataset.t];
+ $('lang').textContent=l==='fr'?'EN':'FR';$('lang').setAttribute('aria-label',l==='fr'?'Switch to English':'Passer en français');
+ for(const k of ['home','turn','res','end'])$(k).hidden=v!==k;$('view').hidden=v==='end';
+ const R=G&&G.last;$('view').innerHTML=v==='home'?scene(-1,1):v==='turn'?scene(G.i,.3):v==='res'?scene(R.i,R.n/R.d):'';
+ if(v==='turn'){const m=M[G.i],e=E[G.i][l];$('yr').innerHTML=yr();$('mn').textContent=L.mo[G.i];$('ms').textContent=L.se[m.s];$('ev').textContent=e[0];
+  $('ch').innerHTML=([1,2,4,7,9,10].includes(G.i)?[1,0]:[0,1]).map(k=>{const c=E[G.i].o[k].c;return `<button type="button" data-k="${k}" aria-pressed="${pick===k}"><span>${e[k+1][0]}</span><em>${c?'−'+mi(c,c%1?1:0):L.free}</em></button>`}).join('');
+  [...$('ch').children].forEach(b=>b.onclick=()=>{pick=+b.dataset.k;draw(true)});$('p').setAttribute('aria-label',L.price);if(!still)$('p').value=G.p;price();$('ok').disabled=pick<0;$('ok').textContent=pick<0?L.pick:L.ok}
+ if(v==='res'){const m=M[R.i];$('rn').textContent=L.mo[R.i];$('ro').textContent=L.nights(R.n,R.d);
+  // nuits louées réparties par petits séjours, toujours pareil pour un même mois
+  const seq=[...Array(R.d).keys()],off=new Set(),bl=new Set();for(let k=0;k<R.blocked;k++)bl.add(R.cous?R.d-3-k:R.lic?4+k:14+k);let free=R.d-R.blocked-R.n,q=(R.i*7+3)%R.d,g=0;while(free>0&&g++<999){if(!bl.has(q)&&!off.has(q)){off.add(q);free--}q=(q+(g%3===2?6:1))%R.d}
+  let t=0;$('cal').innerHTML=seq.map(k=>bl.has(k)?`<i class="x">${k+1}</i>`:off.has(k)?`<i>${k+1}</i>`:`<i class="on" style="animation-delay:${still?0:(t++)*28}ms">${k+1}</i>`).join('');
+  $('say').textContent=E[R.i][l][R.c+1][1]+(R.lic?L.lic:R.x>1.22&&R.n/(R.d-R.blocked)<.6?L.hi:R.want>1.02&&R.x<1.1?L.lo:'');
+  const row=(a,b,c='')=>`<div class="${c}"><span>${a}</span><b>${b}</b></div>`,sg=n=>(n<0?'−':'+')+mi(Math.abs(n));
+  $('sum').innerHTML=row(L.g,sg(R.gross))+row(L.pf,sg(-R.pf))+row(L.ch,sg(-R.ch))+(R.ex?row(L.ex,sg(-R.ex)):'')+row(L.net,sg(R.net),'t');$('nx').textContent=G.i<12?L.nx:L.fin}
+ if(v==='end'){const t=tot(),n=Math.round(t.net),k=n>=380?0:n>=310?1:n>=210?2:3;$('net').textContent=l==='fr'?nf(n)+'\u00a0M\u00a0Rp':'Rp\u00a0'+nf(n)+'M';$('rank').textContent=L.rank[k][0];$('rankp').textContent=L.rank[k][1];
+  $('bars').innerHTML=G.h.map((h,q)=>`<div><i><b style="height:${100*h.n/h.d}%"></b></i>${L.mo[q][0]}</div>`).join('');$('bars').setAttribute('aria-label',G.h.map((h,q)=>L.mo[q]+' '+Math.round(100*h.n/h.d)+' %').join(', '));
+  const row=(a,b)=>`<div><span>${a}</span><b>${b}</b></div>`;$('tot').innerHTML=row(L.fill,t.f+(l==='fr'?'\u00a0%':'%'))+row(L.gross,mi(t.g,0))+row(L.plat,'−'+mi(t.pf,0))+row(L.cost,'−'+mi(t.ch,0))+row(L.dec,'−'+mi(t.ex,0))+row(L.rat,nf(G.r,1))+(G.wake?row(L.wake,G.wake):'');
+  $('tip').textContent=L.tip(t.f,nf(n));$('est').href=base()+(l==='fr'?'proprietaires/confier-ma-villa/':'owners/list-your-villa/');$('gui').href=base()+(l==='fr'?'guides/combien-rapporte-une-villa-a-bali/':'guides/bali-villa-rental-income/');
+  $('friend').textContent=L.friend;$('txt').hidden=$('prev').hidden=$('help').hidden=true;makeStory()}
+}
+$('start').onclick=$('again').onclick=()=>{G=fresh();pick=-1;v='turn';draw();scrollTo(0,0)};
+$('p').oninput=price;
+$('ok').onclick=()=>{if(pick<0)return;G.last=month(G,pick,+$('p').value);v='res';draw();scrollTo(0,0)};
+$('nx').onclick=()=>{pick=-1;v=G.i<12?'turn':'end';draw();scrollTo(0,0)};
+$('lang').onclick=()=>{const p=$('p').value;l=l==='fr'?'en':'fr';draw(true);if(v==='turn'){$('p').value=p;price()}};
+
+const img=s=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=s});
+let blob=null,job=0;
+// Image 1080 × 1920 pour la story
+async function makeStory(){
+ const n=++job;blob=null;$('story').disabled=true;
+ try{
+  const S=T[l].st,t=tot(),F='"Cormorant Garamond",Georgia,serif',c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
+  const [p]=await Promise.all([img('/jeu/bali/img/b.jpg'),document.fonts.load('600 100px "Cormorant Garamond"'),document.fonts.load('400 40px Jost'),document.fonts.load('500 40px Jost')]);
+  x.drawImage(p,0,0,1080,1920);const h=x.createLinearGradient(0,640,0,1400);h.addColorStop(0,'#2b1b2700');h.addColorStop(.45,'#2b1b27c8');h.addColorStop(1,'#2b1b27fa');x.fillStyle=h;x.fillRect(0,640,1080,1280);
+  x.fillStyle='#f7f2ee';x.font='400 46px Jost,sans-serif';x.fillText(S[0],90,1090);x.fillStyle='#e6bda7';x.fillText(S[3],90,1190);
+  let s=210;const a=$('net').textContent;do x.font=`600 ${s-=6}px ${F}`;while(x.measureText(a).width>900);x.fillStyle='#f7f2ee';x.fillText(a,84,1380);x.fillStyle='#e6bda7';x.font='400 50px Jost,sans-serif';x.fillText(S[1](t.f),90,1480);
+  x.fillStyle='#d2a48c';x.beginPath();x.roundRect(90,1590,900,120,60);x.fill();x.fillStyle='#2b1b27';x.textAlign='center';x.font='500 46px Jost,sans-serif';x.fillText(S[2]+'  '+STORY_URL,540,1666);x.textAlign='left';
+  x.fillStyle='#2b1b27cc';x.beginPath();x.roundRect(62,218,432,130,65);x.fill();
+  x.save();x.translate(90,240);x.scale(1.15,1.15);x.strokeStyle='#f7f2ee';x.lineCap='round';x.translate(-17.5,-11.5);x.lineWidth=5;x.stroke(new Path2D('M20 14V54A30 30 0 0 0 80 54V14'));x.lineWidth=2.4;x.stroke(new Path2D('M34 14V53A16 16 0 0 0 66 53V14'));x.fillStyle='#f7f2ee';x.beginPath();x.arc(50,30,5,0,7);x.fill();x.restore();
+  x.fillStyle='#f7f2ee';x.font=`600 60px ${F}`;if('letterSpacing' in x)x.letterSpacing='12px';x.fillText('UNAYA',190,304);
+  const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));if(n===job)blob=b;
+ }catch(e){console.warn(e)}
+ if(n===job)$('story').disabled=false;
+}
+$('story').onclick=async()=>{
+ if(!blob)return;const show=()=>{$('prev').src=URL.createObjectURL(blob);$('prev').hidden=$('help').hidden=false;$('prev').scrollIntoView({block:'center'})};
+ const f=new File([blob],'ma-villa-bali-unaya.jpg',{type:'image/jpeg'});
+ if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
+ show();
+};
+$('friend').onclick=async()=>{const t=tot(),m=T[l].msg(nf(Math.round(t.net)),t.f);try{await navigator.clipboard.writeText(m);$('friend').textContent=T[l].done}catch(e){$('txt').value=m;$('txt').hidden=false;$('txt').select()}};
+draw();
+// Essais automatiques, seulement sur l'ordinateur de test
+if(location.hostname==='localhost')window.essai={M,E,fresh,month};
+}
+</script>
+</body>
+</html>
