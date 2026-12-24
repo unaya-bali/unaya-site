@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Le singe d’Uluwatu</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:'Cormorant Garamond';font-weight:600;font-display:swap;src:url(/assets/fonts/cormorant-garamond-v21-latin-600.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:400;font-display:swap;src:url(/assets/fonts/jost-v20-latin-regular.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:500 600;font-display:swap;src:url(/assets/fonts/jost-v20-latin-500.woff2) format('woff2')}
+:root{color-scheme:dark;--aub:#3f2a3a;--deep:#2b1b27;--or:#d2a48c;--perle:#f7f2ee;--mute:#cdbcc4}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--deep);color:var(--perle);font:17px/1.45 Jost,"Avenir Next",sans-serif;overflow:hidden}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+button,a.btn{font:500 18px/1.2 Jost,sans-serif;min-height:54px;padding:16px 22px;border:0;border-radius:27px;cursor:pointer;text-align:center;text-decoration:none;display:block;width:100%;touch-action:manipulation}
+.main{background:var(--or);color:var(--deep)}
+.ghost{background:none;color:var(--perle);box-shadow:inset 0 0 0 1.5px #ffffff66}
+.panel button:active,a.btn:active{transform:scale(.98)}
+:focus-visible{outline:3px solid var(--perle);outline-offset:3px}
+[hidden]{display:none!important}
+#stage{position:relative;height:100%;max-width:620px;margin:auto;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:#e9a27c center/100% 100%}
+.top{position:absolute;z-index:8;top:12px;right:12px;display:flex;gap:8px}
+.top button{width:auto;min-width:48px;min-height:44px;padding:8px 14px;font-size:15px;background:#2b1b27cc;color:var(--perle)}
+.logo{position:absolute;z-index:7;top:12px;left:16px;height:44px;display:flex;align-items:center;gap:10px;font:600 21px "Cormorant Garamond",Georgia,serif;letter-spacing:.2em;background:#2b1b27cc;padding:0 14px 0 12px;border-radius:24px}
+.logo svg{height:26px}
+
+/* jeu */
+#hud{position:absolute;z-index:5;top:12px;left:12px;height:44px;display:flex;align-items:center;gap:12px;background:#2b1b27cc;border-radius:24px;padding:0 16px;pointer-events:none}
+#sc{font:600 32px/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums tabular-nums;min-width:1.1em}
+#li{display:flex;gap:4px}#li svg{width:21px;height:21px;fill:#ff9d86}#li svg.no{fill:#ffffff38}
+.hole{position:absolute;width:31.6%;height:24%;padding:0;min-height:0;border-radius:0;background:none;clip-path:inset(-20% -28% 0 -28%);touch-action:none;-webkit-tap-highlight-color:transparent;outline-offset:-4px}
+.hole svg{position:absolute;bottom:0;left:50%;height:80%;transform:translate(-50%,104%);transition:transform .15s cubic-bezier(.2,.9,.3,1.25);overflow:visible;pointer-events:none}
+.hole.up svg{transform:translate(-50%,0)}
+.hole.big svg{height:98%}.hole.up{z-index:1}
+.hole.out svg{transition:transform .2s ease-in}
+.hole.hit svg{animation:hit .16s}
+@keyframes hit{50%{transform:translate(-50%,6%) scale(1.06,.93)}}
+.m .o,.m .tg{visibility:hidden}.ouch .m .o{visibility:visible}.ouch .m .sm{visibility:hidden}
+.flee .m .tg{visibility:visible}.flee .m .sm{visibility:hidden}
+.got .it{visibility:hidden}
+.fly{position:absolute;z-index:4;width:62px;height:62px;margin:-31px;pointer-events:none;animation:fly .55s cubic-bezier(.4,-.3,.7,1) forwards}
+@keyframes fly{30%{transform:translate(0,-34px) scale(1.25) rotate(-14deg)}to{transform:translate(var(--x),var(--y)) scale(.35) rotate(200deg);opacity:.6}}
+.pop{position:absolute;z-index:4;pointer-events:none;transform:translate(-50%,0);font-weight:500;font-size:19px;white-space:nowrap;background:#2b1b27;padding:3px 13px;border-radius:16px;animation:pop 1s forwards}
+.pop.bad{background:#a5301f}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,14px)}15%,70%{opacity:1;transform:translate(-50%,-8px)}to{opacity:0;transform:translate(-50%,-30px)}}
+#tip{position:absolute;z-index:5;left:16px;right:16px;top:70px;text-align:center;pointer-events:none}
+#tip span{display:inline-block;background:#2b1b27e6;padding:9px 17px;border-radius:20px;font-weight:500}
+#stage.aie{animation:aie .3s}@keyframes aie{25%{transform:translateX(-7px)}60%{transform:translateX(6px)}}
+
+.panel{position:absolute;z-index:6;inset:0;overflow:auto;display:flex;flex-direction:column}
+.in{padding:18px 22px 28px;display:grid;gap:14px}
+#home{background:linear-gradient(#2b1b2700 30%,#2b1b27cc 62%)}
+#home .in{background:linear-gradient(#2b1b2700,#2b1b27 90px);margin-top:-34px;padding-top:44px;position:relative}
+#home h1{font-size:clamp(48px,14.5vw,72px)}
+#show{flex:1 1 0;min-height:150px;padding-top:66px;display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
+#show svg{height:100%;max-height:330px;filter:drop-shadow(0 10px 18px #2b1b2766)}
+.how{display:grid;gap:9px}.how div{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;line-height:1.3}
+.how svg{width:44px;height:48px}
+#pause{background:#2b1b27d9;justify-content:center;text-align:center}#pause h2{font-size:48px}
+.solid{background:var(--deep)}
+.score{background:var(--or);color:var(--deep);padding:66px 22px 22px;text-align:center}
+.score b{display:block;font:600 clamp(84px,26vw,120px)/.85 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums}
+.score h2{font-size:35px;margin:12px 0 4px}
+#loot{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-weight:500;font-variant-numeric:tabular-nums}
+#loot span{display:flex;align-items:center;gap:5px}#loot svg{width:38px;height:38px}
+.fact{background:var(--aub);border-radius:16px;padding:14px 16px}
+.fact strong{display:block;font:600 25px/1.15 "Cormorant Garamond",Georgia,serif;color:var(--or);margin-bottom:4px}
+#txt{width:100%;font:16px/1.4 Jost,sans-serif;background:var(--aub);color:var(--perle);border:0;border-radius:12px;padding:12px;height:112px;resize:none}
+#prev{width:100%;max-width:280px;margin:auto;border-radius:12px;display:block}
+.fine{font-size:15px;color:var(--mute);text-align:center}
+@media (prefers-reduced-motion:reduce){#stage.aie{animation:none}.hole svg{transition-duration:.05s}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="holes"></div>
+  <div class="top"><button id="ps" type="button" hidden>II</button><button id="snd" type="button"></button><button id="lang" type="button"></button></div>
+  <div id="hud" hidden><span id="sc" aria-live="off">0</span><span id="li"></span></div>
+  <div id="tip" hidden role="status"><span></span></div>
+
+  <main id="home" class="panel">
+    <div class="logo"><svg viewBox="17.5 11.5 65 75" aria-hidden="true"><g fill="none" stroke="#D2A48C" stroke-linecap="round"><path d="M20 14V54A30 30 0 0 0 80 54V14" stroke-width="5"/><path d="M34 14V53A16 16 0 0 0 66 53V14" stroke-width="2.4"/></g><circle cx="50" cy="30" r="5" fill="#D2A48C"/></svg>UNAYA</div>
+    <div id="show"></div>
+    <div class="in"><h1 data-t="title"></h1><p data-t="sub"></p><div class="how" id="how"></div><button id="start" class="main" type="button" data-t="play"></button></div>
+  </main>
+
+  <div id="pause" class="panel" hidden><div class="in"><h2 data-t="paused"></h2><button id="res" class="main" type="button" data-t="resume"></button><button id="quit" class="ghost" type="button" data-t="again"></button></div></div>
+
+  <main id="end" class="panel solid" hidden>
+    <div class="score"><b id="es"></b><span id="eu"></span><h2 id="et" tabindex="-1"></h2><span id="eb"></span></div>
+    <div class="in">
+      <div id="loot"></div>
+      <button id="again" class="main" type="button" data-t="again"></button>
+      <button id="story" class="ghost" type="button" data-t="story"></button>
+      <p id="help" class="fine" data-t="help" hidden></p><img id="prev" alt="" hidden>
+      <button id="friend" class="ghost" type="button"></button><textarea id="txt" readonly hidden></textarea>
+      <div class="fact"><strong data-t="fh"></strong><p data-t="fact"></p></div>
+      <a id="villa" class="btn ghost" data-t="villa"></a>
+    </div>
+  </main>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i),st=$('stage');
+// Tant que le jeu est privé, le lien partagé reprend la clé du visiteur
+const CLE=(document.cookie.match(/(?:^|; )unaya_jeu=([a-z0-9]+)/)||[])[1];
+const GAME_URL='https://unayabali.com/jeu/singe/'+(CLE?'?cle='+CLE:'');
+const STORY_URL='unayabali.com'; // quand le jeu sera public : 'unayabali.com/jeu/singe'
+const T={
+fr:{title:'Le singe d’Uluwatu',sub:'Il t’a tout pris. Récupère tes affaires avant qu’il file.',play:'Rends-moi ça !',
+ how:['Touche un singe pour reprendre ton objet','Laisse tranquille celui qui mange sa banane','Le chef : touche-le 3 fois'],
+ paused:'Pause',resume:'Continuer',again:'Rejouer',
+ t1:'Touche-le, vite !',t2:'Lui, il mange. Ne le touche pas !',t3:'Le chef ! Touche-le 3 fois',
+ ban:'C’est SA banane !',lost:{g:'Adieu les lunettes',f:'Adieu la tong',p:'Adieu le téléphone',h:'Adieu le chapeau',c:'Adieu le sac'},
+ unit:n=>n>1?'objets récupérés':'objet récupéré',best:n=>`Ton record : ${n}`,rec:'Nouveau record !',
+ r:['Touriste sans lunettes','Main sur le sac','Négociateur d’Uluwatu','Même le chef te respecte'],
+ story:'Partager en story',help:'Appuie longtemps sur l’image pour l’enregistrer, puis mets-la dans ta story.',friend:'Défier un ami',done:'C’est copié, colle-le dans ton message',
+ msg:n=>`J’ai repris ${n} objet${n>1?'s':''} aux singes d’Uluwatu. Tu fais mieux ? ${GAME_URL}`,
+ fh:'Et c’est vrai, en plus',fact:'Au temple d’Uluwatu, les singes volent les affaires des visiteurs, puis les rendent contre à manger. Des chercheurs l’ont étudié : les adultes savent très bien qu’un téléphone vaut plus qu’un chapeau. Avant d’entrer, range tes lunettes et ton téléphone. Et s’il t’en prend un, laisse faire le personnel du temple.',
+ villa:'Dormir près d’Uluwatu : SUMA Bali',mine:'J’ai repris aux singes d’Uluwatu',you:'Et toi ?',s1:'Couper le son',s0:'Mettre le son'},
+en:{title:'The Uluwatu monkey',sub:'He took everything. Get your things back before he runs.',play:'Give that back!',
+ how:['Tap a monkey to get your thing back','Leave the one eating his banana alone','The boss: tap him 3 times'],
+ paused:'Paused',resume:'Keep going',again:'Play again',
+ t1:'Tap him, quick!',t2:'This one’s eating. Don’t touch him!',t3:'The boss! Tap him 3 times',
+ ban:'That’s HIS banana!',lost:{g:'Bye-bye sunglasses',f:'Bye-bye flip-flop',p:'Bye-bye phone',h:'Bye-bye hat',c:'Bye-bye bag'},
+ unit:n=>n===1?'thing rescued':'things rescued',best:n=>`Your best: ${n}`,rec:'New record!',
+ r:['Tourist without sunglasses','Hand on your bag','Uluwatu negotiator','Even the boss respects you'],
+ story:'Share as a story',help:'Press and hold the image to save it, then add it to your story.',friend:'Challenge a friend',done:'Copied, paste it in your message',
+ msg:n=>`I got ${n} thing${n===1?'':'s'} back from the Uluwatu monkeys. Can you beat that? ${GAME_URL}`,
+ fh:'And it’s true',fact:'At Uluwatu temple, monkeys steal visitors’ things, then hand them back for food. Researchers have studied it: the adults know very well that a phone is worth more than a hat. Before you go in, put away your sunglasses and phone. And if one gets something, let the temple staff handle it.',
+ villa:'Stay near Uluwatu: SUMA Bali',mine:'From the Uluwatu monkeys, I got back',you:'Your turn?',s1:'Mute',s0:'Sound on'}
+};
+let l=/^fr/i.test(navigator.language)?'fr':'en',G=null,view='home',son=true,ac=null,blob=null,job=0,last=0;
+const G0=k=>{try{return localStorage.getItem(k)}catch(e){return null}},P0=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+son=G0('singe-son')!=='0';
+
+/* ---------- dessins ---------- */
+const IT={ // objets, dessinés autour de 0,0 dans un carré de 60
+ g:'<g fill="#1f1a22" stroke="#e8b04a" stroke-width="2.5"><path d="M-26-7H-4Q-3 12-15 12T-26-7ZM4-7H26Q26 12 15 12T4-7Z"/><path d="M-4-4Q0-8 4-4" fill="none"/></g><path d="M-21-2-14 6M9-2 16 6" stroke="#ffffff88" stroke-width="2.5" stroke-linecap="round"/>',
+ f:'<g transform="rotate(24)"><path d="M-10-24C6-30 14-20 11-4 9 6 13 12 10 20 6 29-8 29-11 20-14 10-7 4-10-4-13-12-16-20-10-24Z" fill="#2fb7b0" stroke="#1b7f7c" stroke-width="2.5"/><path d="M-11 2Q-4-6 0-15 6-6 11 0" fill="none" stroke="#ff7a59" stroke-width="5" stroke-linecap="round"/></g>',
+ p:'<g transform="rotate(-10)"><rect x="-14" y="-25" width="28" height="50" rx="6" fill="#221c26" stroke="#efe7e0" stroke-width="2.5"/><rect x="-10" y="-19" width="20" height="36" rx="2" fill="#7fd0e8"/><path d="M-10 9Q-3 0 2 7T10 5V17H-10Z" fill="#2e8c6a"/><circle cx="4" cy="-10" r="4" fill="#ffd76b"/></g>',
+ h:'<ellipse cy="11" rx="29" ry="8" fill="#e3bd79" stroke="#b98a43" stroke-width="2"/><path d="M-16 10Q-17-15 0-15T16 10Q0 16-16 10Z" fill="#efcf92" stroke="#b98a43" stroke-width="2"/><path d="M-16.500 5Q0 11 16.500 5L16 11Q0 16-16 11Z" fill="#b8402f"/>',
+ b:'<path d="M-18-15C-15 9 1 19 20 13 21 9 19 7 17 6 5 7-7-2-11-17-13-20-18-19-18-15Z" fill="#ffd84f" stroke="#c99a1b" stroke-width="2.5"/><path d="M-18-15-16-21-11-20-11-16Z" fill="#7a5a1c"/>',
+ c:'<path d="M-20-6Q-20-20 0-20T20-6V20Q20 26 14 26H-14Q-20 26-20 20Z" fill="#c8553d" stroke="#7f2f21" stroke-width="2.5"/><rect x="-13" y="4" width="26" height="15" rx="4" fill="#e27a5b" stroke="#7f2f21" stroke-width="2"/><path d="M-7-20Q-7-28 0-28T7-20" fill="none" stroke="#7f2f21" stroke-width="3.500"/>'};
+const item=k=>`<svg viewBox="-32 -32 64 64" aria-hidden="true">${IT[k]}</svg>`;
+// k : objet volé (g f p h), b = banane, c = chef
+function singe(k,open){
+ const ch=k==='c',F=ch?'#7d7a80':'#94785d',D=ch?'#5b585f':'#6d5440',C=ch?'#d9d6d8':'#d8c3a6',S='#eab899';
+ const main=(x,y)=>`<g fill="${D}"><ellipse cx="${x}" cy="${y}" rx="12" ry="8"/></g><path d="M${x-6} ${y-3}v7M${x} ${y-4}v9M${x+6} ${y-3}v7" stroke="${S}" stroke-width="3" stroke-linecap="round"/>`;
+ const tient=k==='f'||k==='p'||k==='b';
+ return `<svg class="m" viewBox="0 0 130 140" aria-hidden="true">
+ <path d="M28 140C2 132 0 104 11 92 18 84 25 92 18 100 12 108 20 122 38 126" fill="none" stroke="${D}" stroke-width="8" stroke-linecap="round"/>
+ ${ch?`<g class="it" transform="translate(104 106) scale(.95)">${IT.c}</g>`:''}
+ <path d="M30 142C28 108 42 90 65 90S102 108 100 142Z" fill="${F}"/><path d="M46 142C45 116 53 104 65 104S85 116 84 142Z" fill="${C}"/>
+ <circle cx="31" cy="54" r="12" fill="${D}"/><circle cx="31" cy="55" r="7" fill="${S}"/><circle cx="99" cy="54" r="12" fill="${D}"/><circle cx="99" cy="55" r="7" fill="${S}"/>
+ <path d="M31 60C27 28 45 18 58 18 58 11 62 6 68 3 66 9 69 12 74 9 72 14 73 17 76 19 92 23 102 38 99 60 98 84 84 97 65 97S32 84 31 60Z" fill="${F}"/>
+ <path d="M34 62C28 72 32 84 40 88 38 92 46 94 50 93H80C84 94 92 92 90 88 98 84 102 72 96 62 94 74 86 80 65 80S36 74 34 62Z" fill="${C}"/>
+ <path d="M65 44C58 34 42 37 42 52 42 62 47 66 47 74 47 86 55 91 65 91S83 86 83 74C83 66 88 62 88 52 88 37 72 34 65 44Z" fill="${S}"/>
+ <path d="M44 42Q53 34 63 43M67 43Q77 34 86 42" fill="none" stroke="${D}" stroke-width="5" stroke-linecap="round"/>
+ <circle cx="54" cy="54" r="7" fill="#fff"/><circle cx="76" cy="54" r="7" fill="#fff"/><circle cx="55" cy="55" r="4.500" fill="#2b1b16"/><circle cx="75" cy="55" r="4.500" fill="#2b1b16"/><circle cx="56.500" cy="53" r="1.500" fill="#fff"/><circle cx="76.500" cy="53" r="1.500" fill="#fff"/>
+ <path d="M61 68Q62 71 60 72M69 68Q68 71 70 72" stroke="#8d4f3a" stroke-width="2.500" stroke-linecap="round" fill="none"/>
+ <path class="sm" d="M54 78Q65 ${k==='b'?82:88} 76 78" fill="none" stroke="#8d4f3a" stroke-width="3" stroke-linecap="round"/>
+ <ellipse class="o" cx="65" cy="81" rx="6" ry="7" fill="#7a2f2a"/>
+ <g class="tg"><path d="M52 76Q65 80 78 76 76 88 65 88T52 76Z" fill="#7a2f2a"/><path d="M60 82H71V89Q71 95 65.500 95T60 89Z" fill="#ff8a8a"/></g>
+ ${k==='g'||ch?`<g class="it" transform="translate(65 55) scale(1.02)">${IT.g}</g>`:''}${k==='h'||ch?`<g class="it" transform="translate(65 20) scale(1.25)">${IT.h}</g>`:''}
+ ${tient?`<path d="M92 126Q112 116 106 98" fill="none" stroke="${F}" stroke-width="14" stroke-linecap="round"/><g class="it" transform="translate(106 80)">${IT[k]}</g>${main(105,97)}`:main(94,134)}${main(37,134)}</svg>`;
+}
+const YS=[.42,.665,.91]; // haut des trois murs, en part de la hauteur
+function decor(w,h){ // falaises, temple et murs de pierre
+ const R=(s=>()=>(s=s*16807%2147483647)/2147483647)(77),y0=YS[0]*h,sea=h*.29;let o='';
+ o+=`<defs><linearGradient id="s" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#6b4a78"/><stop offset=".45" stop-color="#d9797a"/><stop offset="1" stop-color="#ffc98a"/></linearGradient><linearGradient id="m" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#e79a7e"/><stop offset="1" stop-color="#3b6f86"/></linearGradient></defs>`;
+ o+=`<rect width="${w}" height="${sea+1}" fill="url(#s)"/><circle cx="${w*.3}" cy="${sea-h*.018}" r="${h*.05}" fill="#fff0c9"/><rect y="${sea}" width="${w}" height="${h}" fill="url(#m)"/>`;
+ for(let i=0;i<12;i++)o+=`<path d="M${w*.3+(R()-.5)*w*.09*(i+2)} ${sea+5+i*h*.0095}h${14+R()*26}" stroke="#ffe5b5" stroke-width="2" stroke-linecap="round" opacity=".75"/>`;
+ // falaise et temple
+ const cx=w*.8,cy=h*.215,u=h/760;
+ o+=`<path d="M${w*.52} ${sea+h*.055}L${w*.56} ${sea}L${w*.585} ${cy+30*u}Q${w*.61} ${cy+4*u} ${w*.67} ${cy}L${w} ${cy-8*u}V${y0}H${w*.5}Z" fill="#b98f7b"/><path d="M${w*.52} ${sea+h*.055}L${w*.56} ${sea}L${w*.585} ${cy+30*u}L${w*.65} ${cy+24*u}L${w*.63} ${y0}H${w*.5}Z" fill="#d9ad90"/><path d="M${w*.59} ${cy+22*u}Q${w*.62} ${cy-10*u} ${w*.68} ${cy-4*u}T${w*.8} ${cy-8*u}T${w} ${cy-14*u}V${cy+12*u}Q${w*.8} ${cy+20*u} ${w*.59} ${cy+22*u}Z" fill="#49603f"/>`;
+ const meru=(x,y,n,s)=>{let q=`<rect x="${x-5*s}" y="${y-n*13*s-6*s}" width="${10*s}" height="${n*13*s+8*s}" fill="#5a3a35"/>`;for(let i=0;i<n;i++){const a=(22-i*(16/n))*s,b=y-8*s-i*13*s;q+=`<path d="M${x-a} ${b}Q${x-a*.4} ${b-5*s} ${x-3*s} ${b-11*s}H${x+3*s}Q${x+a*.4} ${b-5*s} ${x+a} ${b}Z" fill="#3b2730"/>`}return q};
+ o+=meru(cx,cy-3*u,5,u*1.05)+meru(cx+w*.13,cy-5*u,3,u*.95)+`<path d="M${cx-w*.1} ${cy}v${-22*u}h${6*u}v${-9*u}h${7*u}V${cy}Z" fill="#5a3a35"/>`;
+ // murs
+ YS.forEach((q,r)=>{const t=q*h,e=r<2?YS[r+1]*h:h,c=['#cdbda8','#bfae98','#ab9a86'][r],j=['#a4937e','#968571','#83735f'][r],n=5;
+  o+=`<rect y="${t}" width="${w}" height="${e-t+2}" fill="${c}"/>`;const rh=(YS[1]-YS[0])*h/n;
+  for(let i=0;t+i*rh<e;i++){const y=t+14*u+i*rh;let x=-R()*60;while(x<w){const b=(52+R()*46)*Math.max(1,w/420);if(R()<.3)o+=`<rect x="${x}" y="${y}" width="${b}" height="${rh}" fill="${R()<.5?'#ffffff':'#5a4634'}" opacity=".09"/>`;o+=`<path d="M${x+b} ${y}v${rh}" stroke="${j}" stroke-width="2"/>`;x+=b}o+=`<path d="M0 ${y+rh}H${w}" stroke="${j}" stroke-width="2"/>`}
+  for(let i=0;i<7;i++){const x=R()*w,y=t+(.25+R()*.7)*(e-t);o+=`<ellipse cx="${x}" cy="${y}" rx="${12+R()*20}" ry="${4+R()*6}" fill="#70804f" opacity=".5"/>`}
+  o+=`<rect y="${t+12*u}" width="${w}" height="${9*u}" fill="#3a2a22" opacity=".22"/><rect y="${t}" width="${w}" height="${14*u}" fill="${['#e9dcc9','#ddcfbb','#cbbca7'][r]}"/><path d="M0 ${t+14*u}H${w}" stroke="${j}" stroke-width="2"/>`;
+  for(let i=0;i<3;i++){const x=R()*w;o+=`<path d="M${x-20} ${t+3}q9 14 13 3 4 20 11 2 5 12 12-5z" fill="#5f7a45"/>`}});
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${o}</svg>`;
+}
+const uri=s=>'data:image/svg+xml,'+encodeURIComponent(s);
+const H=[];
+YS.forEach((y,r)=>{for(let c=0;c<3;c++){const b=document.createElement('button');b.type='button';b.className='hole';b.tabIndex=-1;b.style.cssText=`left:${2.6+c*31.6}%;bottom:${(1-y)*100-.4}%`;b.setAttribute('aria-label',`${r+1}-${c+1}`);$('holes').append(b);H.push({b,s:0,k:'',r});b.addEventListener('pointerdown',e=>{e.preventDefault();tap(r*3+c)})}});
+const size=()=>{st.style.backgroundImage=`url("${uri(decor(st.clientWidth,st.clientHeight))}")`};addEventListener('resize',size);
+
+/* ---------- son ---------- */
+function bip(f,to,d,t='triangle',v=.14,w=0){if(!son||!ac)return;const a=ac.currentTime+w,o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.setValueAtTime(f,a);o.frequency.exponentialRampToValueAtTime(to,a+d);g.gain.setValueAtTime(v,a);g.gain.exponentialRampToValueAtTime(.001,a+d);o.connect(g).connect(ac.destination);o.start(a);o.stop(a+d)}
+const SON={ok(){const n=[523,587,659,784,880][(G.combo-1)%5];bip(n,n,.16);bip(n*2,n*2,.1,'sine',.06,.05)},toc(){bip(300,180,.1,'square',.07)},rate(){bip(640,190,.35,'sawtooth',.08)},ban(){[0,.11,.22].forEach(w=>bip(900,520,.1,'square',.07,w))},chef(){[523,659,784,1047].forEach((n,i)=>bip(n,n,.18,'triangle',.13,i*.08))},fin(){[523,440,349,262].forEach((n,i)=>bip(n,n,.26,'triangle',.13,i*.17))}};
+
+/* ---------- règles ---------- */
+const mix=(a,b,k)=>a+(b-a)*k;
+function make(){return{t:0,n:0,vies:3,next:.5,combo:0,sorties:0,loot:{g:0,f:0,p:0,h:0,c:0},chef:22,ban:0,tuto:1,over:0,tip:0}}
+// vitesse : k va de 0 à 1 en 70 secondes, puis continue doucement
+const niveau=t=>{const k=Math.min(1,t/70),x=Math.max(0,t-70)/35;return{reste:Math.max(.4,mix(1.75,.8,k)-x*.3),pause:Math.max(.2,mix(.95,.4,k)-x*.12),max:t<12?2:t<40?3:4,ban:t<9?0:mix(.2,.32,k)}};
+function sort(k,s){
+ const v=H.filter(h=>!h.s);if(!v.length)return;const h=v[Math.random()*v.length|0];
+ h.s=1;h.k=k;h.t=s;h.n=k==='c'?3:1;h.b.innerHTML=singe(k);h.b.className='hole'+(k==='c'?' big':'');h.b.offsetWidth;h.b.classList.add('up');G.sorties++;return h}
+function rentre(h,c,d=.24){h.s=2;h.t=d;h.b.classList.add(c);setTimeout(()=>{if(h.s===2)h.b.classList.replace('up','out')},c==='ouch'?90:60)}
+const tip=(x,s)=>{$('tip').firstElementChild.textContent=x;$('tip').hidden=false;G.tip=s};
+function pop(h,x,bad){const p=document.createElement('div');p.className='pop'+(bad?' bad':'');p.textContent=x;const w=st.clientWidth,i=H.indexOf(h);p.style.top=(YS[h.r]*100-15)+'%';st.append(p);const m=p.offsetWidth/2+8;p.style.left=Math.min(w-m,Math.max(m,(i%3+.5)*w/3))+'px';setTimeout(()=>p.remove(),1000)}
+function vole(h,k){const d=document.createElement('div');d.className='fly';d.innerHTML=item(k);const x=(H.indexOf(h)%3+.5)*st.clientWidth/3,y=(YS[h.r]-.1)*st.clientHeight;d.style.cssText=`left:${x}px;top:${y}px;--x:${38-x}px;--y:${34-y}px`;st.append(d);setTimeout(()=>d.remove(),560)}
+function perd(h,x){G.vies--;G.combo=0;pop(h,x,true);st.classList.remove('aie');st.offsetWidth;st.classList.add('aie');try{navigator.vibrate?.(120)}catch(e){}hud();if(G.vies<=0)G.over=.001}
+function tap(i){
+ const h=H[i];if(view!=='play'||!G||G.over||h.s!==1)return;
+ if(h.k==='b'){SON.ban();perd(h,T[l].ban);rentre(h,'ouch',.4);if(G.tuto===3)fini();return}
+ h.b.classList.remove('hit');h.b.offsetWidth;h.b.classList.add('hit');
+ if(--h.n>0){SON.toc();pop(h,'×'+h.n);return}
+ G.combo++;h.b.classList.add('got');
+ if(h.k==='c'){SON.chef();['c','g','h'].forEach((k,j)=>{G.loot[k]++;setTimeout(()=>vole(h,k),j*90)});G.n+=3;pop(h,'+3');if(G.tuto===5)fini()}
+ else{SON.ok();G.loot[h.k]++;G.n++;vole(h,h.k)}
+ try{navigator.vibrate?.(15)}catch(e){}
+ if(G.tuto===1)fini();
+ rentre(h,'ouch');hud();
+}
+const fini=()=>{G.tuto++;G.tip=.01;G.next=.45};
+function step(dt){
+ if(G.over){G.over+=dt;if(G.over>1.1)fin();return}
+ G.t+=dt;if(G.tip>0&&(G.tip-=dt)<=0)$('tip').hidden=true;
+ for(const h of H)if(h.s&&(h.t-=dt)<=0){
+  if(h.s===2){h.s=0;h.b.innerHTML='';h.b.className='hole'}
+  else{const k=h.k;if(k==='b'){rentre(h,'x');if(G.tuto===3)fini()}else{SON.rate();rentre(h,'flee',.55);perd(h,T[l].lost[k]);if(G.tuto===5)fini()}}
+  if(G.over)return}
+ // explications : le premier singe attend, puis la première banane, puis le premier chef
+ if(G.tuto===1&&!G.sorties){sort('g',9);tip(T[l].t1,9);return}
+ if(G.tuto===1)return;
+ if((G.next-=dt)>0)return;
+ const N=niveau(G.t),act=H.filter(h=>h.s===1);
+ if(G.tuto===2&&G.t>9){if(act.length)return;G.tuto=3;sort('b',2);tip(T[l].t2,2);return}
+ if(G.tuto===3||G.tuto===5)return;
+ if(G.t>G.chef&&G.tuto>=4){if(G.tuto===4){if(act.length)return;G.tuto=5;tip(T[l].t3,2.6)}sort('c',G.tuto===5?3:Math.max(1.7,2.6-G.t/120));G.chef=G.t+17;G.next=.7;return}
+ if(act.length>=N.max){G.next=.08;return}
+ const b=G.tuto>=4&&act.filter(h=>h.k==='b').length<2&&Math.random()<N.ban;
+ sort(b?'b':'gfph'[Math.random()*4|0],N.reste*(b?1.1:1));G.next=N.pause*(.75+Math.random()*.5);
+}
+/* ---------- écrans ---------- */
+const COEUR='<path d="M12 21C5 15 2 11.500 2 8 2 5 4.300 3 7 3c2 0 4 1 5 3 1-2 3-3 5-3 2.700 0 5 2 5 5 0 3.500-3 7-10 13z"/>';
+const hud=()=>{$('sc').textContent=G.n;$('li').innerHTML=[0,1,2].map(i=>`<svg viewBox="0 0 24 24"${i<G.vies?'':' class="no"'}>${COEUR}</svg>`).join('')};
+const vide=()=>H.forEach(h=>{h.s=0;h.b.innerHTML='';h.b.className='hole'});
+function go(v){view=v;texts()}
+function begin(){
+ try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
+ vide();G=make();hud();$('tip').hidden=true;go('play')}
+function fin(){const b=+G0('singe-rec')||0;G.rec=G.n>b;if(G.rec)P0('singe-rec',G.n);G.best=Math.max(b,G.n);SON.fin();$('tip').hidden=true;vide();go('end');$('end').scrollTop=0;$('et').focus({preventScroll:true})}
+const rang=n=>n<20?0:n<45?1:n<90?2:3;
+function texts(){
+ const L=T[l];document.documentElement.lang=l;document.title=L.title;
+ for(const e of document.querySelectorAll('[data-t]'))e.textContent=L[e.dataset.t];
+ $('lang').textContent=l==='fr'?'EN':'FR';$('lang').setAttribute('aria-label',l==='fr'?'Switch to English':'Passer en français');
+ $('snd').textContent=son?'♪':'♪̸';$('snd').style.opacity=son?1:.55;$('snd').setAttribute('aria-label',son?L.s1:L.s0);$('snd').setAttribute('aria-pressed',son);$('ps').setAttribute('aria-label',L.paused);
+ $('home').hidden=view!=='home';$('end').hidden=view!=='end';$('pause').hidden=view!=='pause';$('hud').hidden=$('ps').hidden=view!=='play';$('lang').hidden=view==='play';$('snd').hidden=view==='end';
+ $('how').innerHTML=['p','b','c'].map((k,i)=>`<div>${singe(k)}<span>${L.how[i]}</span></div>`).join('');
+ $('villa').href=(l==='fr'?'/fr':'')+'/villas/suma/';
+ if(view==='end'){$('es').textContent=G.n;$('eu').textContent=L.unit(G.n);$('et').textContent=L.r[rang(G.n)];$('eb').textContent=G.rec?L.rec:L.best(G.best);
+  $('loot').innerHTML=Object.keys(G.loot).filter(k=>G.loot[k]).map(k=>`<span>${item(k)}${G.loot[k]}</span>`).join('');$('friend').textContent=L.friend;$('txt').hidden=$('prev').hidden=$('help').hidden=true;makeStory()}
+}
+const img=s=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=s});
+async function makeStory(){
+ const n=++job;blob=null;$('story').disabled=true;
+ try{
+  const L=T[l],F='"Cormorant Garamond",Georgia,serif',c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
+  const sv=k=>uri(singe(k).replace('<svg class="m"','<svg xmlns="http://www.w3.org/2000/svg" width="650" height="700"').replace(/ class="(o|tg)"/g,' visibility="hidden"'));
+  const [d,a]=await Promise.all([img(uri(decor(1080,1920))),img(sv('c')),document.fonts.load('600 100px "Cormorant Garamond"'),document.fonts.load('400 40px Jost'),document.fonts.load('500 40px Jost')]);
+  x.drawImage(d,0,0,1080,1920);x.drawImage(a,410,YS[0]*1920-600+4,557,600);
+  const g=x.createLinearGradient(0,790,0,1100);g.addColorStop(0,'#2b1b2700');g.addColorStop(1,'#2b1b27f2');x.fillStyle=g;x.fillRect(0,808,1080,1112);
+  const fit=(t,f,s,m)=>{do{x.font=f(s);s-=4}while(x.measureText(t).width>m&&s>24)};
+  x.textAlign='center';x.fillStyle='#f7f2ee';fit(L.mine,s=>`400 ${s}px Jost,sans-serif`,50,900);x.fillText(L.mine,540,1070);
+  x.fillStyle='#e6bda7';x.font=`600 330px ${F}`;x.fillText(G.n,540,1300);
+  x.fillStyle='#f7f2ee';x.font='400 50px Jost,sans-serif';x.fillText(L.unit(G.n).split(' ')[0],540,1450);
+  fit(L.r[rang(G.n)],s=>`600 ${s}px ${F}`,96,920);x.fillText(L.r[rang(G.n)],540,1570);
+  x.fillStyle='#d2a48c';x.beginPath();x.roundRect(90,1640,900,120,60);x.fill();x.fillStyle='#2b1b27';x.font='500 46px Jost,sans-serif';x.fillText(L.you+'  '+STORY_URL,540,1716);
+  x.textAlign='left';x.fillStyle='#2b1b27cc';x.beginPath();x.roundRect(62,130,432,130,65);x.fill();x.save();x.translate(90,152);x.scale(1.15,1.15);x.strokeStyle='#f7f2ee';x.lineCap='round';
+  x.translate(-17.5,-11.5);x.lineWidth=5;x.stroke(new Path2D('M20 14V54A30 30 0 0 0 80 54V14'));x.lineWidth=2.4;x.stroke(new Path2D('M34 14V53A16 16 0 0 0 66 53V14'));x.fillStyle='#f7f2ee';x.beginPath();x.arc(50,30,5,0,7);x.fill();x.restore();
+  x.font=`600 60px ${F}`;x.fillStyle='#f7f2ee';if('letterSpacing' in x)x.letterSpacing='12px';x.fillText('UNAYA',190,216);
+  const q=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));if(n===job)blob=q;
+ }catch(e){console.warn(e)}
+ if(n===job)$('story').disabled=false;
+}
+const pause=()=>{if(view==='play'&&!G.over)go('pause')};
+$('start').onclick=$('again').onclick=$('quit').onclick=begin;$('ps').onclick=pause;$('res').onclick=()=>go('play');
+$('snd').onclick=()=>{son=!son;P0('singe-son',son?'1':'0');texts()};
+$('lang').onclick=()=>{l=l==='fr'?'en':'fr';texts()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+addEventListener('keydown',e=>{if(e.repeat)return;const n='789456123'.indexOf(e.key);if(n>=0&&e.key.length===1)tap(n);if(e.key==='p'||e.key==='Escape')view==='pause'?go('play'):pause()});
+$('story').onclick=async()=>{
+ if(!blob)return;const show=()=>{$('prev').src=URL.createObjectURL(blob);$('prev').hidden=$('help').hidden=false;$('prev').scrollIntoView({block:'center'})};
+ const f=new File([blob],'singe-uluwatu-unaya.jpg',{type:'image/jpeg'});
+ if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
+ show();
+};
+$('friend').onclick=async()=>{const m=T[l].msg(G.n);try{await navigator.clipboard.writeText(m);$('friend').textContent=T[l].done}catch(e){$('txt').value=m;$('txt').hidden=false;$('txt').select()}};
+const frame=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;if(view==='play')step(dt);requestAnimationFrame(frame)};
+$('show').innerHTML=singe('c');size();texts();requestAnimationFrame(frame);
+// Essais automatiques, seulement sur l'ordinateur de test
+if(location.hostname==='localhost')window.essai={get G(){return G},H,tap,step,get view(){return view},stop(){view='x'},joue(){view='play'}};
+}
+</script>
+</body>
+</html>
