@@ -296,6 +296,8 @@ async function makeStory(){
   const L=T[l],D=V[v],F='"Cormorant Garamond",Georgia,serif',c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
   const [p]=await Promise.all([img(`img/${v}.jpg`),document.fonts.load('600 100px "Cormorant Garamond"'),document.fonts.load('400 40px Jost'),document.fonts.load('500 40px Jost')]);
   x.drawImage(p,0,0,1080,1920);
+  {const v=x.createLinearGradient(0,0,0,900);v.addColorStop(0,'#1d0f25b0');v.addColorStop(1,'#1d0f2500');x.fillStyle=v;x.fillRect(0,0,1080,900)}
+  Fete.feux(x,[[850,330,240,0,'double'],[560,560,190,3,'fleur'],[200,620,180,2,'']],'petale',18,60,980);
   const g=x.createLinearGradient(0,620,0,1920);g.addColorStop(0,'#2b1b2700');g.addColorStop(.32,'#2b1b27c4');g.addColorStop(1,'#2b1b27f7');x.fillStyle=g;x.fillRect(0,620,1080,1300);
   const fit=(t,f,s,m)=>{do{x.font=f(s);s-=4}while(x.measureText(t).width>m&&s>24)};
   x.textAlign='center';x.fillStyle='#f7f2ee';x.font='400 50px Jost,sans-serif';x.fillText(L.st1,540,1010);
@@ -340,6 +342,6 @@ if(v){view=place();if(c){url.delete('c');history.replaceState(null,'','?'+url);c
 if(view!=='found')draw();if(msg&&view==='hunt')$('err').textContent=msg;
 }
 </script>
-<script src="/assets/js/fete.js?v=3" data-fleurs="3" data-pluie="petale"></script>
+<script src="/assets/js/fete.js?v=5" data-fleurs="3" data-pluie="petale"></script>
 </body>
 </html>

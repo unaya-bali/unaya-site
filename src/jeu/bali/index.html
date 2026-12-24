@@ -142,6 +142,8 @@ async function makeStory(k){
   const L=T[l],w=R[k][l],F='"Cormorant Garamond",Georgia,serif',c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
   const [p]=await Promise.all([img(`img/${k}.jpg`),document.fonts.load('600 100px "Cormorant Garamond"'),document.fonts.load('400 40px Jost'),document.fonts.load('500 40px Jost')]);
   x.drawImage(p,0,0,1080,1920);
+  {const v=x.createLinearGradient(0,0,0,900);v.addColorStop(0,'#1d0f25b0');v.addColorStop(1,'#1d0f2500');x.fillStyle=v;x.fillRect(0,0,1080,900)}
+  Fete.feux(x,[[850,330,240,0,'double'],[560,560,190,3,'fleur'],[200,620,180,2,'']],'petale',18,60,980);
   const g=x.createLinearGradient(0,750,0,1500);g.addColorStop(0,'#2b1b2700');g.addColorStop(.45,'#2b1b27b8');g.addColorStop(1,'#2b1b27f5');x.fillStyle=g;x.fillRect(0,750,1080,1170);
   const wrap=(t,m)=>{const o=[];let q='';for(const z of t.split(' ')){const y=q?q+' '+z:z;if(x.measureText(y).width>m&&q){o.push(q);q=z}else q=y}return[...o,q]};
   x.fillStyle='#f7f2ee';x.font='400 46px Jost,sans-serif';x.fillText(L.mine,90,1130);
@@ -194,6 +196,6 @@ $('friend').onclick=async()=>{const m=T[l].msg(R[win(a)][l][0]);try{await naviga
 draw();
 }
 </script>
-<script src="/assets/js/fete.js?v=3" data-fleurs="2" data-photo="#him" data-pluie="petale"></script>
+<script src="/assets/js/fete.js?v=5" data-fleurs="2" data-photo="#him" data-pluie="petale"></script>
 </body>
 </html>

@@ -318,23 +318,9 @@ cv.onpointercancel=()=>{p0=null};
 
 // ---------------- Image 1080 × 1920 pour la story ----------------
 let blob=null,job=0;
-async function makeStory(){
+async function makeStory(){ // image commune : voir Fete.story dans /assets/js/fete.js
  const n=++job;blob=null;$('story').disabled=true;
- try{
-  await Promise.all([document.fonts.load('600 100px "Cormorant Garamond"'),document.fonts.load('400 40px Jost'),document.fonts.load('500 40px Jost')]);
-  const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d'),F='"Cormorant Garamond",Georgia,serif',L=T[l];
-  const g=make(0);g.dist=300;g.clock=LV[0].t*.62;g.time=2;g.px=0;g.v=26;g.ob=[{k:'nut',l:1,d:318},{k:'nut',l:1,d:327},{k:'hen',l:2,d:309},{k:'dog',l:0,d:321,f:1},{k:'hole',l:2,d:336}];
-  x.save();x.translate(0,-250);scene(x,1080,1920,g);x.restore();
-  const h=x.createLinearGradient(0,1330,0,1640);h.addColorStop(0,'#2b1b2700');h.addColorStop(1,'#2b1b27');x.fillStyle=h;x.fillRect(0,1330,1080,590);
-  x.fillStyle='#2b1b27cc';x.beginPath();x.roundRect(62,218,432,130,65);x.fill();
-  x.save();x.translate(90,240);x.scale(1.15,1.15);x.strokeStyle='#f7f2ee';x.lineCap='round';x.translate(-17.5,-11.5);x.lineWidth=5;x.stroke(new Path2D('M20 14V54A30 30 0 0 0 80 54V14'));x.lineWidth=2.4;x.stroke(new Path2D('M34 14V53A16 16 0 0 0 66 53V14'));x.fillStyle='#f7f2ee';x.beginPath();x.arc(50,30,5,0,7);x.fill();x.restore();
-  x.fillStyle='#f7f2ee';x.font=`600 60px ${F}`;if('letterSpacing' in x)x.letterSpacing='12px';x.fillText('UNAYA',190,304);if('letterSpacing' in x)x.letterSpacing='0px';
-  x.fillStyle='#2b1b27cc';x.beginPath();x.roundRect(62,376,956,250,40);x.fill();
-  x.fillStyle='#f7f2ee';x.font=`600 72px ${F}`;x.fillText('Scooter Bali',104,460);x.fillStyle='#e6bda7';x.font='400 44px Jost,sans-serif';x.fillText(L.mine,104,530);
-  x.fillStyle='#f7f2ee';x.textAlign='right';x.font=`600 170px ${F}`;x.fillText(num(total()),976,545);
-  x.textAlign='center';x.fillStyle='#d2a48c';x.beginPath();x.roundRect(90,1590,900,120,60);x.fill();x.fillStyle='#2b1b27';x.font='500 46px Jost,sans-serif';x.fillText(L.you+'  '+STORY_URL,540,1666);
-  const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));if(n===job)blob=b;
- }catch(e){console.warn(e)}
+ try{const s=total(),b=await Fete.story({haut:'Scooter Bali',score:num(s),v:s,avant:T[l].mine,titre:$('rank').textContent,bouton:T[l].you+'  '+STORY_URL});if(n===job)blob=b}catch(e){console.warn(e)}
  if(n===job)$('story').disabled=false;
 }
 $('story').onclick=async()=>{
@@ -349,6 +335,6 @@ demo.wait=0;gate('YUGA Bali');document.fonts.load('600 40px "Cormorant Garamond"
 if(location.hostname==='localhost')window.essai={get G(){return G},make,step,pts,LV,ride,scene,get scr(){return scr}};
 }
 </script>
-<script src="/assets/js/fete.js?v=3" data-n="#total" data-paliers="3500,6000,8500" data-pluie="coco"></script>
+<script src="/assets/js/fete.js?v=5" data-n="#total" data-paliers="3500,6000,8500" data-pluie="coco"></script>
 </body>
 </html>

@@ -221,20 +221,9 @@ $('lang').onclick=()=>{const p=$('p').value;l=l==='fr'?'en':'fr';draw(true);if(v
 const img=s=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=s});
 let blob=null,job=0;
 // Image 1080 × 1920 pour la story
-async function makeStory(){
+async function makeStory(){ // image commune : voir Fete.story dans /assets/js/fete.js
  const n=++job;blob=null;$('story').disabled=true;
- try{
-  const S=T[l].st,t=tot(),F='"Cormorant Garamond",Georgia,serif',c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
-  const [p]=await Promise.all([img('/jeu/bali/img/b.jpg'),document.fonts.load('600 100px "Cormorant Garamond"'),document.fonts.load('400 40px Jost'),document.fonts.load('500 40px Jost')]);
-  x.drawImage(p,0,0,1080,1920);const h=x.createLinearGradient(0,640,0,1400);h.addColorStop(0,'#2b1b2700');h.addColorStop(.45,'#2b1b27c8');h.addColorStop(1,'#2b1b27fa');x.fillStyle=h;x.fillRect(0,640,1080,1280);
-  x.fillStyle='#f7f2ee';x.font='400 46px Jost,sans-serif';x.fillText(S[0],90,1090);x.fillStyle='#e6bda7';x.fillText(S[3],90,1190);
-  let s=210;const a=$('net').textContent;do x.font=`600 ${s-=6}px ${F}`;while(x.measureText(a).width>900);x.fillStyle='#f7f2ee';x.fillText(a,84,1380);x.fillStyle='#e6bda7';x.font='400 50px Jost,sans-serif';x.fillText(S[1](t.f),90,1480);
-  x.fillStyle='#d2a48c';x.beginPath();x.roundRect(90,1590,900,120,60);x.fill();x.fillStyle='#2b1b27';x.textAlign='center';x.font='500 46px Jost,sans-serif';x.fillText(S[2]+'  '+STORY_URL,540,1666);x.textAlign='left';
-  x.fillStyle='#2b1b27cc';x.beginPath();x.roundRect(62,218,432,130,65);x.fill();
-  x.save();x.translate(90,240);x.scale(1.15,1.15);x.strokeStyle='#f7f2ee';x.lineCap='round';x.translate(-17.5,-11.5);x.lineWidth=5;x.stroke(new Path2D('M20 14V54A30 30 0 0 0 80 54V14'));x.lineWidth=2.4;x.stroke(new Path2D('M34 14V53A16 16 0 0 0 66 53V14'));x.fillStyle='#f7f2ee';x.beginPath();x.arc(50,30,5,0,7);x.fill();x.restore();
-  x.fillStyle='#f7f2ee';x.font=`600 60px ${F}`;if('letterSpacing' in x)x.letterSpacing='12px';x.fillText('UNAYA',190,304);
-  const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));if(n===job)blob=b;
- }catch(e){console.warn(e)}
+ try{const S=T[l].st,t=tot(),v=Math.round(t.net),b=await Fete.story({haut:S[0],avant:S[3],score:l==='fr'?nf(v)+'\u00a0M\u00a0Rp':'Rp\u00a0'+nf(v)+'M',v,titre:$('rank').textContent,bas:S[1](t.f),bouton:S[2]+'  '+STORY_URL});if(n===job)blob=b}catch(e){console.warn(e)}
  if(n===job)$('story').disabled=false;
 }
 $('story').onclick=async()=>{
@@ -249,6 +238,6 @@ draw();
 if(location.hostname==='localhost')window.essai={M,E,fresh,month};
 }
 </script>
-<script src="/assets/js/fete.js?v=3" data-n="#net" data-paliers="210,310,380" data-pluie="piece"></script>
+<script src="/assets/js/fete.js?v=5" data-n="#net" data-paliers="210,310,380" data-pluie="piece"></script>
 </body>
 </html>

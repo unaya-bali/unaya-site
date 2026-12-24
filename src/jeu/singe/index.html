@@ -266,25 +266,9 @@ function texts(){
   $('loot').innerHTML=Object.keys(G.loot).filter(k=>G.loot[k]).map(k=>`<span>${item(k)}${G.loot[k]}</span>`).join('');$('friend').textContent=L.friend;$('txt').hidden=$('prev').hidden=$('help').hidden=true;makeStory()}
 }
 const img=s=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=s});
-async function makeStory(){
+async function makeStory(){ // image commune : voir Fete.story dans /assets/js/fete.js
  const n=++job;blob=null;$('story').disabled=true;
- try{
-  const L=T[l],F='"Cormorant Garamond",Georgia,serif',c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
-  const sv=k=>uri(singe(k).replace('<svg class="m"','<svg xmlns="http://www.w3.org/2000/svg" width="650" height="700"').replace(/ class="(o|tg)"/g,' visibility="hidden"'));
-  const [d,a]=await Promise.all([img(uri(decor(1080,1920))),img(sv('c')),document.fonts.load('600 100px "Cormorant Garamond"'),document.fonts.load('400 40px Jost'),document.fonts.load('500 40px Jost')]);
-  x.drawImage(d,0,0,1080,1920);x.drawImage(a,410,YS[0]*1920-600+4,557,600);
-  const g=x.createLinearGradient(0,790,0,1100);g.addColorStop(0,'#2b1b2700');g.addColorStop(1,'#2b1b27f2');x.fillStyle=g;x.fillRect(0,808,1080,1112);
-  const fit=(t,f,s,m)=>{do{x.font=f(s);s-=4}while(x.measureText(t).width>m&&s>24)};
-  x.textAlign='center';x.fillStyle='#f7f2ee';fit(L.mine,s=>`400 ${s}px Jost,sans-serif`,50,900);x.fillText(L.mine,540,1070);
-  x.fillStyle='#e6bda7';x.font=`600 330px ${F}`;x.fillText(G.n,540,1300);
-  x.fillStyle='#f7f2ee';x.font='400 50px Jost,sans-serif';x.fillText(L.unit(G.n).split(' ')[0],540,1450);
-  fit(L.r[rang(G.n)],s=>`600 ${s}px ${F}`,96,920);x.fillText(L.r[rang(G.n)],540,1570);
-  x.fillStyle='#d2a48c';x.beginPath();x.roundRect(90,1640,900,120,60);x.fill();x.fillStyle='#2b1b27';x.font='500 46px Jost,sans-serif';x.fillText(L.you+'  '+STORY_URL,540,1716);
-  x.textAlign='left';x.fillStyle='#2b1b27cc';x.beginPath();x.roundRect(62,130,432,130,65);x.fill();x.save();x.translate(90,152);x.scale(1.15,1.15);x.strokeStyle='#f7f2ee';x.lineCap='round';
-  x.translate(-17.5,-11.5);x.lineWidth=5;x.stroke(new Path2D('M20 14V54A30 30 0 0 0 80 54V14'));x.lineWidth=2.4;x.stroke(new Path2D('M34 14V53A16 16 0 0 0 66 53V14'));x.fillStyle='#f7f2ee';x.beginPath();x.arc(50,30,5,0,7);x.fill();x.restore();
-  x.font=`600 60px ${F}`;x.fillStyle='#f7f2ee';if('letterSpacing' in x)x.letterSpacing='12px';x.fillText('UNAYA',190,216);
-  const q=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));if(n===job)blob=q;
- }catch(e){console.warn(e)}
+ try{const L=T[l],k=await img(uri(singe('c').replace('<svg class="m"','<svg xmlns="http://www.w3.org/2000/svg" width="650" height="700"').replace(/ class="(o|tg)"/g,' visibility="hidden"'))),b=await Fete.story({haut:L.title,avant:L.mine,score:String(G.n),v:G.n,titre:L.r[rang(G.n)],bouton:L.you+'  '+STORY_URL,dessin:k});if(n===job)blob=b}catch(e){console.warn(e)}
  if(n===job)$('story').disabled=false;
 }
 const pause=()=>{if(view==='play'&&!G.over)go('pause')};
@@ -306,6 +290,6 @@ $('show').innerHTML=singe('c');size();texts();requestAnimationFrame(frame);
 if(location.hostname==='localhost')window.essai={get G(){return G},H,tap,step,get view(){return view},stop(){view='x'},joue(){view='play'}};
 }
 </script>
-<script src="/assets/js/fete.js?v=3" data-n="#es" data-paliers="20,45,90" data-pluie="banane"></script>
+<script src="/assets/js/fete.js?v=5" data-n="#es" data-paliers="20,45,90" data-pluie="banane"></script>
 </body>
 </html>
