@@ -4,22 +4,34 @@
 // Jeu « Devine le prix » (24/12/2026) : page privée. Lien d'accès : /jeu/?cle=… (la clé n'est pas ici, seulement son empreinte).
 // Sans la clé → page 404. Pour ouvrir le jeu à tout le monde : enlever l'appel à jeu() plus bas.
 const JEU_HASH = '2c2b5b1355c500df0f3ba8a7e375283cae8e3355b36ca8da675c8bba254d9cb3';
-async function cleOk(k) {
+// Chasse au trésor : 2e clé, imprimée sur les cartes QR des villas. Elle n'ouvre que /jeu/tresor/, pas les autres jeux.
+// NE PAS LA CHANGER : les cartes déjà imprimées ne marcheraient plus.
+const TRESOR_HASH = '45b023b02a03b5594ebc1546533a07a91e41a685e99e34a155dc944b37c1c7d4';
+async function cleOk(k, hash) {
   if (!k) return false;
   const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(k));
-  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('') === JEU_HASH;
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('') === hash;
 }
-async function jeu(request, url, next) {
+async function jeu(request, url, chemin, next) {
   const k = url.searchParams.get('cle');
-  const c = ((request.headers.get('Cookie') || '').match(/(?:^|;\s*)unaya_jeu=([a-z0-9]+)/) || [])[1];
-  const parLien = await cleOk(k);
-  if (!parLien && !(await cleOk(c))) return next(new Request(url.origin + '/page-introuvable/'));
+  const cookies = request.headers.get('Cookie') || '';
+  const c = (cookies.match(/(?:^|;\s*)unaya_jeu=([a-z0-9]+)/) || [])[1];
+  const parLien = await cleOk(k, JEU_HASH);
+  let ouvert = parLien || (await cleOk(c, JEU_HASH));
+  let invite = false;
+  if (!ouvert && /^\/jeu\/tresor\//.test(url.pathname) && chemin === url.pathname) {
+    const t = (cookies.match(/(?:^|;\s*)unaya_tresor=([a-z0-9]+)/) || [])[1];
+    invite = await cleOk(k, TRESOR_HASH);
+    ouvert = invite || (await cleOk(t, TRESOR_HASH));
+  }
+  if (!ouvert) return next(new Request(url.origin + '/page-introuvable/'));
   const r = await next();
   const out = new Response(r.body, r);
   out.headers.set('X-Robots-Tag', 'noindex, nofollow');
   out.headers.set('Referrer-Policy', 'same-origin');
   out.headers.set('Cache-Control', /\.jpg$/.test(url.pathname) ? 'private, max-age=86400' : 'private, no-store');
   if (parLien) out.headers.append('Set-Cookie', `unaya_jeu=${k}; Path=/jeu; Max-Age=7776000; Secure; SameSite=Lax`);
+  if (invite) out.headers.append('Set-Cookie', `unaya_tresor=${k}; Path=/jeu/tresor; Max-Age=7776000; Secure; SameSite=Lax`);
   return out;
 }
 
@@ -32,7 +44,7 @@ export async function onRequest({ request, next }) {
   }
   let chemin = url.pathname;
   try { for (let i = 0; i < 5; i++) chemin = decodeURIComponent(chemin); } catch (e) { /* adresse mal formée : on garde ce qui est décodé */ }
-  if (/[\\/]jeu([\\/.]|$)/i.test(chemin)) return jeu(request, url, next);
+  if (/[\\/]jeu([\\/.]|$)/i.test(chemin)) return jeu(request, url, chemin, next);
   // Ancienne adresse de l'annonce de Bingin (renommée « Heart of Bingin Villa » le 10/12/2026)
   const MOVED = {
     '/villas-for-sale/senara-oasis-bingin': '/villas-for-sale/heart-of-bingin-villa/',

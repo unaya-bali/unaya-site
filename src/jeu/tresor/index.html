@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>La chasse au trésor</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:'Cormorant Garamond';font-weight:600;font-display:swap;src:url(/assets/fonts/cormorant-garamond-v21-latin-600.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:400;font-display:swap;src:url(/assets/fonts/jost-v20-latin-regular.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:500 600;font-display:swap;src:url(/assets/fonts/jost-v20-latin-500.woff2) format('woff2')}
+:root{color-scheme:dark;--aub:#3f2a3a;--deep:#2b1b27;--or:#d2a48c;--perle:#f7f2ee;--mute:#cdbcc4;--kraft:#ecd9c6}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;position:relative;background:var(--deep);color:var(--perle);font:17px/1.45 Jost,"Avenir Next",sans-serif;overflow-x:clip}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h1:focus,h2:focus{outline:0}
+p{margin:0;text-wrap:pretty}
+button,.btn{font:500 18px/1.2 Jost,sans-serif;min-height:54px;padding:15px 22px;border:0;border-radius:27px;cursor:pointer;text-align:center;display:block;width:100%;touch-action:manipulation;color:inherit}
+.main{background:var(--or);color:var(--deep)}
+.ghost{background:none;color:var(--perle);box-shadow:inset 0 0 0 1.5px #ffffff66}
+.link{background:none;color:var(--mute);min-height:44px;padding:8px;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+button:active{transform:scale(.98)}
+:focus-visible{outline:3px solid var(--perle);outline-offset:3px}
+[hidden]{display:none!important}
+#lang{position:absolute;z-index:9;top:12px;right:12px;width:auto;min-height:44px;padding:8px 16px;font-size:15px;background:#2b1b27cc}
+.wrap{width:100%;max-width:560px;margin:0 auto;padding:0 22px 34px;display:grid;gap:16px;align-content:start}
+.logo{position:absolute;z-index:2;top:12px;left:18px;height:44px;display:flex;align-items:center;gap:10px;font:600 21px "Cormorant Garamond",Georgia,serif;letter-spacing:.2em;background:#2b1b27cc;padding:0 14px 0 12px;border-radius:24px}
+.logo svg{height:26px}
+input{font:500 20px Jost,sans-serif;width:100%;min-height:54px;border:0;border-radius:14px;padding:0 16px;background:var(--aub);color:var(--perle)}
+input::placeholder{color:var(--mute);font-weight:400;opacity:1}
+label{font-size:16px;color:var(--mute);display:grid;gap:6px}
+.fine{font-size:15px;color:var(--mute)}
+
+/* accueil */
+#home{position:relative;isolation:isolate;min-height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+#home>img{position:absolute;inset:0 0 auto;width:100%;height:62%;object-fit:cover;object-position:50% 70%;z-index:-2}
+#home::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#2b1b2700 14%,#2b1b27c9 40%,#2b1b27 56%)}
+#home .wrap{padding-top:210px}
+#home h1{font-size:clamp(46px,13.5vw,66px)}
+#home b{font-weight:500;color:var(--or)}
+#pend{background:var(--kraft);color:var(--deep);border-radius:14px;padding:12px 16px}
+
+/* cartes-lettres : le même carton que les cartes cachées */
+.slots{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.tag{aspect-ratio:3/4.1;border-radius:7px;display:grid;place-items:center;padding:10px 0 0;font:600 clamp(28px,8.6vw,42px)/1 "Cormorant Garamond",Georgia,serif;position:relative;min-height:0;width:100%}
+.tag::before{content:"";position:absolute;top:6px;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--deep)}
+.tag.on{background:var(--kraft);color:var(--aub)}
+.tag.on:nth-child(odd){rotate:-2deg}.tag.on:nth-child(even){rotate:1.8deg}
+.tag.off{box-shadow:inset 0 0 0 1.5px #ffffff3d;color:#ffffff5c;font:400 17px Jost,sans-serif}
+.tag.off::before{background:#ffffff3d}
+.tag.now{box-shadow:inset 0 0 0 2px var(--or);color:var(--or)}
+
+/* recherche */
+#hunt .wrap{padding-top:78px;min-height:100%}
+#n{color:var(--or);font-weight:500}
+#rid{font-size:clamp(30px,8.4vw,40px);line-height:1.12;margin-top:-8px}
+#code{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
+#code button{width:auto;padding:15px 26px;border-radius:14px}
+#ci{text-transform:uppercase;letter-spacing:.25em}
+#err{color:#ffc9b0;min-height:1.45em;margin-top:-8px}
+.clue{background:var(--aub);border-radius:16px;overflow:hidden}
+.clue p{padding:14px 16px}
+.clue img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+
+/* carte trouvée */
+#found .wrap{padding-top:78px;min-height:100%;align-content:center;justify-items:center;text-align:center}
+#big{width:min(52vw,210px);font-size:min(36vw,150px);border-radius:16px;padding-top:18px;box-shadow:0 18px 50px #0007;rotate:-3deg!important;animation:flip .7s cubic-bezier(.2,.9,.3,1.2) both}
+#big::before{width:16px;height:16px;margin-left:-8px;top:14px}
+@keyframes flip{from{transform:perspective(700px) rotateY(180deg) scale(.6);opacity:0}}
+#word{font-size:clamp(38px,11vw,54px)}
+#pron{color:var(--or);margin-top:-10px}
+#found button{margin-top:8px}
+
+/* mot final */
+#puz .wrap{padding-top:78px}
+#puz h2{font-size:clamp(34px,10vw,48px)}
+#tiles button.tag{background:var(--kraft);color:var(--aub);rotate:0deg}
+#tiles button.tag:disabled{opacity:.18;cursor:default}
+#ans button.tag{background:none}
+#ans button.tag.on{background:var(--kraft)}
+#ans.no{animation:no .4s}
+@keyframes no{25%{transform:translateX(-9px)}60%{transform:translateX(8px)}}
+
+/* trésor */
+#end .wrap{padding-top:64px;text-align:center}
+#chest{width:100%;max-width:380px;margin:0 auto;display:block;overflow:visible}
+#lid{transform-box:fill-box;transform-origin:50% 100%;animation:lid 1.1s .4s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes lid{from{transform:none}to{transform:translateY(-44px) scaleY(.6)}}
+#glow{animation:glow .9s .8s both}@keyframes glow{from{opacity:0}}
+.fl{animation:fl 1.5s .8s cubic-bezier(.15,.7,.3,1) both}
+@keyframes fl{from{transform:translate(var(--x),var(--y)) scale(.1) rotate(-160deg);opacity:0}30%{opacity:1}}
+#eh{font-size:clamp(56px,18vw,88px);letter-spacing:.04em}
+#sum{color:var(--or);font-weight:500}
+#gift{background:var(--kraft);color:var(--deep);border-radius:16px;padding:16px 18px;display:grid;gap:4px}
+#gift strong{font:600 30px/1.1 "Cormorant Garamond",Georgia,serif}
+#prev{width:100%;max-width:300px;margin:auto;border-radius:12px;display:block}
+#pick{padding-top:90px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+</style>
+</head>
+<body>
+<button id="lang" type="button"></button>
+<div class="logo"><svg viewBox="17.5 11.5 65 75" aria-hidden="true"><g fill="none" stroke="#D2A48C" stroke-linecap="round"><path d="M20 14V54A30 30 0 0 0 80 54V14" stroke-width="5"/><path d="M34 14V53A16 16 0 0 0 66 53V14" stroke-width="2.4"/></g><circle cx="50" cy="30" r="5" fill="#D2A48C"/></svg>UNAYA</div>
+
+<main id="pick" class="wrap" hidden><h1 data-t="which"></h1><div id="vl" class="wrap" style="padding:0"></div></main>
+
+<main id="home" hidden>
+  <img id="cover" alt="">
+  <div class="wrap">
+    <h1 data-t="title"></h1>
+    <p id="intro"></p>
+    <p id="pend" hidden data-t="pend"></p>
+    <label><span data-t="team"></span><input id="team" maxlength="18" autocomplete="off" enterkeyhint="go"></label>
+    <button id="start" class="main" type="button" data-t="play"></button>
+    <p id="rules" class="fine"></p>
+  </div>
+</main>
+
+<main id="hunt" hidden><div class="wrap">
+  <div id="slots" class="slots"></div>
+  <p id="n"></p>
+  <h2 id="rid" tabindex="-1"></h2>
+  <form id="code"><label><span data-t="scan"></span><input id="ci" maxlength="3" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="···"></label><button class="main" data-t="ok"></button></form>
+  <p id="err" role="status"></p>
+  <div id="clue" class="clue" hidden><p id="ct"></p><img id="cp" alt="" hidden></div>
+  <button id="hint" class="ghost" type="button"></button>
+</div></main>
+
+<main id="found" hidden><div class="wrap">
+  <div id="big" class="tag on"></div>
+  <p id="fk"></p>
+  <h2 id="word" tabindex="-1"></h2><p id="pron"></p><p id="wt"></p>
+  <button id="next" class="main" type="button"></button>
+  <p class="fine" data-t="leave"></p>
+</div></main>
+
+<main id="puz" hidden><div class="wrap">
+  <h2 data-t="puz" tabindex="-1"></h2><p id="ph"></p>
+  <div id="ans" class="slots"></div>
+  <p class="fine" data-t="tap"></p>
+  <div id="tiles" class="slots"></div>
+  <button id="phint" class="ghost" type="button" data-t="first"></button>
+</div></main>
+
+<main id="end" hidden><div class="wrap">
+  <svg id="chest" viewBox="0 0 380 270" aria-hidden="true">
+    <defs><radialGradient id="g"><stop stop-color="#ffe2a8"/><stop offset=".5" stop-color="#ffcf86" stop-opacity=".45"/><stop offset="1" stop-color="#ffcf86" stop-opacity="0"/></radialGradient>
+    <g id="fp"><g id="p1"><path d="M0 0C-13-8-14-25 0-32 13-25 11-9 0 0Z" fill="#fffaf2"/><path d="M0 0C-6-6-6-14 0-18 6-14 5-6 0 0Z" fill="#f6c453"/></g><use href="#p1" transform="rotate(72)"/><use href="#p1" transform="rotate(144)"/><use href="#p1" transform="rotate(216)"/><use href="#p1" transform="rotate(288)"/></g></defs>
+    <ellipse cx="190" cy="250" rx="140" ry="12" fill="#1d1119"/>
+    <path d="M76 100H304V146H76Z" fill="#4a2a1c"/><g id="lid"><path d="M75 142V118Q75 62 135 62H245Q305 62 305 118V142Z" fill="#8a5232"/><path d="M75 118Q75 62 135 62H245Q305 62 305 118Z" fill="#a5663f"/><path d="M106 142V74M274 142V74" stroke="#d2a48c" stroke-width="13"/><path d="M75 140H305" stroke="#d2a48c" stroke-width="6"/></g>
+    <ellipse id="glow" cx="190" cy="142" rx="180" ry="118" fill="url(#g)"/>
+    <g id="fls"></g>
+    <path d="M70 140H310V236Q310 248 298 248H82Q70 248 70 236Z" fill="#8a5232"/><path d="M70 174H310M70 210H310" stroke="#6f3f25" stroke-width="3"/><path d="M106 140V248M274 140V248" stroke="#d2a48c" stroke-width="13"/><path d="M70 143H310" stroke="#d2a48c" stroke-width="7"/>
+    <rect x="168" y="134" width="44" height="48" rx="9" fill="#d2a48c"/><circle cx="190" cy="153" r="6" fill="#2b1b27"/><path d="M190 153V168" stroke="#2b1b27" stroke-width="5" stroke-linecap="round"/>
+  </svg>
+  <h1 id="eh" tabindex="-1"></h1>
+  <p id="em"></p>
+  <p id="sum"></p>
+  <div id="gift" hidden><strong id="gt"></strong><span data-t="show"></span></div>
+  <button id="story" class="main" type="button" data-t="story"></button>
+  <p id="help" class="fine" data-t="help" hidden></p>
+  <img id="prev" alt="" hidden>
+  <p class="fine" data-t="leave2"></p>
+  <button id="again" class="link" type="button" data-t="again"></button>
+</div></main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+// CADEAU : si Unaya offre quelque chose à la fin, l'écrire ici, ex. suma:{fr:'Une noix de coco fraîche',en:'A fresh coconut'}. null = pas de cadeau annoncé.
+const CADEAU={suma:null,yuga:null,rj:null};
+// Une carte : c = code imprimé (ne pas changer, les QR codes en dépendent) · l = lettre · r = énigme · h = indice · w = mot, prononciation, explication
+const V={
+suma:{n:'SUMA Bali',ig:'@suma_bali_',m:'SUKSMA',
+ e:{fr:'« Merci », en balinais. Dis-le à l’équipe en joignant les mains : on te répondra sûrement « mewali », de rien.',en:'“Thank you” in Balinese. Say it to the team with your palms together: you’ll probably hear “mewali” back, you’re welcome.'},
+ p:{fr:'C’est du balinais, et tu vas le dire tous les jours ici.',en:'It’s Balinese, and you’ll say it every day here.'},
+ k:[
+ {c:'K4T',l:'K',i:'s1',fr:{r:'Tout le monde se met autour de moi, et moi je ne mange jamais rien.',h:'Cherche sous le grand toit du bale. Et penche-toi.',w:['Selamat makan','sé-la-matt ma-kann','Bon appétit, en indonésien.']},en:{r:'Everyone gathers around me, yet I never get to eat.',h:'Look under the big roof of the bale. Then bend down.',w:['Selamat makan','suh-lah-mat mah-kahn','Enjoy your meal, in Indonesian.']}},
+ {c:'P7R',l:'S',i:'s2',fr:{r:'Tu passes la grande porte en arche. Je suis une planche accrochée au mur, et je t’ai vu arriver.',h:'C’est dans l’entrée, en face du comptoir blanc.',w:['Kelapa muda','ké-la-pa mou-da','Jeune coco : la noix de coco qu’on boit à la paille.']},en:{r:'You walk through the big arched door. I’m a plank on the wall, and I saw you arrive.',h:'It’s in the entrance, facing the white counter.',w:['Kelapa muda','kuh-lah-pah moo-dah','Young coconut: the one you drink with a straw.']}},
+ {c:'M3X',l:'A',i:'s3',fr:{r:'Je suis tressé, j’ai un gros ventre plein de trous, et une plante habite chez moi.',h:'Marche dans l’herbe, à côté des pierres plates.',w:['Ayam','a-yamm','Le poulet. Au village, ce genre de panier sert de maison aux coqs.']},en:{r:'I’m woven, with a big belly full of holes, and a plant lives inside me.',h:'Walk on the grass, near the flat stones.',w:['Ayam','ah-yahm','Chicken. In the villages, roosters live under baskets like this one.']}},
+ {c:'H9L',l:'U',i:'s4',fr:{r:'S’il pleut, tu m’oublies. S’il fait trop chaud, tu me cherches. J’ai des frères, mais c’est moi le plus proche de la grande table.',h:'Regarde au pied, pas en haut.',w:['Hujan','hou-djann','La pluie. Le soleil qui tape, c’est « panas » : chaud.']},en:{r:'When it rains you forget me. When it’s too hot you look for me. I have brothers, but I’m the closest to the big table.',h:'Look at the foot, not at the top.',w:['Hujan','hoo-jahn','Rain. And when the sun is beating down, say “panas”: hot.']}},
+ {c:'W6D',l:'M',i:'s5',fr:{r:'Dehors il fait 30 degrés. Chez moi, c’est l’hiver toute l’année.',h:'C’est dans la cuisine, et c’est noir. Regarde sur le côté.',w:['Tanpa es','tann-pa ess','Sans glaçons. « Es », tout seul, c’est la glace.']},en:{r:'It’s 30 degrees outside. In here, it’s winter all year round.',h:'It’s in the kitchen, and it’s black. Look at the side.',w:['Tanpa es','tahn-pah ess','No ice. “Es” on its own means ice.']}},
+ {c:'F2J',l:'S',i:'s6',fr:{r:'Mes fleurs ont l’air découpées dans du papier rose. J’habite un pot blanc, au bord des marches.',h:'Fais le tour du pot. Attention aux épines.',w:['Bunga kertas','boung-a kère-tass','Fleur de papier : c’est comme ça que les Indonésiens appellent le bougainvillier.']},en:{r:'My flowers look cut out of pink paper. I live in a white pot, by the steps.',h:'Walk around the pot. Mind the thorns.',w:['Bunga kertas','boong-ah kur-tahs','Paper flower: that’s what Indonesians call bougainvillea.']}}
+ ]},
+yuga:{n:'YUGA Bali',ig:'@yuga_nyanyi_bali',m:'SANTAI',
+ e:{fr:'« Détends-toi », en indonésien. Le trésor, c’est ça : un transat, les rizières, et rien de prévu.',en:'“Relax”, in Indonesian. That’s the treasure: a lounger, the rice fields and nothing planned.'},
+ p:{fr:'C’est de l’indonésien, et c’est exactement ce que tu es venu faire ici.',en:'It’s Indonesian, and it’s exactly what you came here to do.'},
+ k:[
+ {c:'T8N',l:'N',i:'y1',fr:{r:'Je pique, je ne bois presque jamais, et j’habite un pot blanc tout rond.',h:'Je suis posé là où vous mangez. Soulève-moi doucement.',w:['Tidak pedas','ti-dak pé-dass','Pas pimenté. À dire avant de commander, pas après.']},en:{r:'I’m prickly, I hardly ever drink, and I live in a round white pot.',h:'I sit where you eat. Lift me gently.',w:['Tidak pedas','tee-dah puh-dahs','Not spicy. Say it before you order, not after.']}},
+ {c:'R5C',l:'S',i:'y2',fr:{r:'Je donne à boire à tout le monde, et moi je n’ai jamais soif.',h:'C’est dans la cuisine, c’est grand et noir. Regarde sur le côté.',w:['Air putih','a-ir pou-ti','L’eau plate. Mot à mot : « eau blanche ».']},en:{r:'I give everyone a drink, and I’m never thirsty.',h:'It’s in the kitchen, tall and black. Look at the side.',w:['Air putih','ah-eer poo-tee','Plain water. Word for word: “white water”.']}},
+ {c:'G3H',l:'I',i:'y3',fr:{r:'Je suis un petit chemin de pierres vertes. Au bout, je grimpe tout droit sur le mur.',h:'Va dans le jardin, là où les plantes sont les plus hautes.',w:['Batu','ba-tou','La pierre. Le temple de Batu Bolong, à Canggu, c’est « la pierre trouée ».']},en:{r:'I’m a little path of green stones. At the end, I climb straight up the wall.',h:'Go to the garden, where the plants are tallest.',w:['Batu','bah-too','Stone. Batu Bolong temple, in Canggu, means “the stone with a hole”.']}},
+ {c:'X6P',l:'A',i:'y4',fr:{r:'Mes frères sont devant les chambres. Moi, je suis tout au bout, juste devant les rizières.',h:'Je fais de l’ombre à deux transats. Regarde sous ma petite table.',w:['Matahari','ma-ta-ha-ri','Le soleil. Mot à mot : « l’œil du jour ».']},en:{r:'My brothers stand by the bedrooms. I’m at the far end, right by the rice fields.',h:'I give shade to two loungers. Look under my little table.',w:['Matahari','mah-tah-hah-ree','The sun. Word for word: “the eye of the day”.']}},
+ {c:'D7K',l:'T',i:'y5',fr:{r:'Je suis un arbre penché, et je m’appuie sur un bâton comme un vieux monsieur.',h:'Je suis contre le mur blanc, avec les rizières derrière. Regarde à l’arrière du tronc.',w:['Sawah','sa-ouah','La rizière. Celle que tu vois juste derrière le mur.']},en:{r:'I’m a leaning tree, and I use a stick like an old man.',h:'I stand by the white wall, with the rice fields behind me. Look at the back of the trunk.',w:['Sawah','sah-wah','Rice field. The one you can see just over the wall.']}},
+ {c:'L4W',l:'A',i:'y6',fr:{r:'Je suis longue et grise. On s’assoit sur moi pour un café et on se relève deux heures après.',h:'C’est à côté de la grande table. Passe la main derrière le dossier.',w:['Silakan duduk','si-la-kann dou-douk','Asseyez-vous, je vous en prie. Tu l’entendras dans les warungs.']},en:{r:'I’m long and grey. You sit down for a coffee and get up two hours later.',h:'It’s next to the big table. Slide your hand behind the backrest.',w:['Silakan duduk','see-lah-kahn doo-dook','Please have a seat. You’ll hear it in warungs.']}}
+ ]},
+rj:{n:'Rumah Jambu',ig:'unayabali.com',m:'SENANG',
+ e:{fr:'« Content », en indonésien. Et tu peux ajouter un autre mot : ici, tu es à Rumah Jambu. Rumah, c’est la maison. Jambu, c’est la goyave.',en:'“Happy”, in Indonesian. And here’s a bonus: you’re staying at Rumah Jambu. Rumah means house. Jambu means guava.'},
+ p:{fr:'C’est de l’indonésien, et on espère que c’est toi en ce moment.',en:'It’s Indonesian, and we hope it’s you right now.'},
+ k:[
+ {c:'B5M',l:'N',i:'r1',fr:{r:'Nous sommes trois frères en bois, au comptoir toute la journée, et nous ne commandons jamais rien.',h:'Regarde sous celui du milieu.',w:['Satu, dua, tiga','sa-tou, dou-a, ti-ga','Un, deux, trois. Pratique pour commander, et pour les photos.']},en:{r:'We’re three wooden brothers. We sit at the bar all day and never order anything.',h:'Look under the one in the middle.',w:['Satu, dua, tiga','sah-too, doo-ah, tee-gah','One, two, three. Handy for ordering, and for photos.']}},
+ {c:'J9R',l:'A',i:'r2',fr:{r:'J’ai des marches, mais je ne mène nulle part.',h:'C’est dans le salon, contre le mur de briques. Ne grimpe pas dessus !',w:['Hati-hati','ha-ti ha-ti','Attention. Tu le verras sur les panneaux, au bord des routes.']},en:{r:'I have steps, but I lead nowhere.',h:'It’s in the living room, by the brick wall. Don’t climb it!',w:['Hati-hati','hah-tee hah-tee','Careful. You’ll see it on road signs.']}},
+ {c:'C3V',l:'G',i:'r3',fr:{r:'Au fond du jardin, nous sommes deux, tout mous, à l’ombre des bambous.',h:'La carte est juste derrière nous, sur un bambou.',w:['Tidur siang','ti-dour si-ang','La sieste. Tu es au bon endroit.']},en:{r:'At the end of the garden there are two of us, soft and lazy in the shade of the bamboo.',h:'The card is right behind us, on a bamboo stem.',w:['Tidur siang','tee-door see-ahng','A nap. You’re in the right place.']}},
+ {c:'N6F',l:'S',i:'r4',fr:{r:'Mes fleurs ont l’air découpées dans du papier rose, et je grimpe jusqu’au toit de la cuisine.',h:'Regarde le gros pot vert à mes pieds. Attention aux épines.',w:['Bunga kertas','boung-a kère-tass','Fleur de papier : c’est comme ça que les Indonésiens appellent le bougainvillier.']},en:{r:'My flowers look cut out of pink paper, and I climb all the way to the kitchen roof.',h:'Look at the big green pot at my feet. Mind the thorns.',w:['Bunga kertas','boong-ah kur-tahs','Paper flower: that’s what Indonesians call bougainvillea.']}},
+ {c:'T2H',l:'E',i:'r5',fr:{r:'Je suis rond, je suis plat, tout le monde me marche dessus et je ne dis rien.',h:'C’est dans le salon. Soulève le bord.',w:['Permisi','peur-mi-si','Pardon, en passant devant quelqu’un. Baisse un peu la tête en le disant, c’est poli.']},en:{r:'I’m round, I’m flat, everybody walks on me and I say nothing.',h:'It’s in the living room. Lift the edge.',w:['Permisi','pur-mee-see','Excuse me, when you walk past someone. Lower your head a little as you say it, it’s polite.']}},
+ {c:'K8D',l:'N',i:'r6',fr:{r:'Je porte les verres, les livres, et parfois les pieds. Mais chut.',h:'C’est devant le canapé. Regarde dessous.',w:['Kopi Bali','ko-pi ba-li','Le café d’ici : la poudre reste au fond. Attends deux minutes, et ne bois pas la dernière gorgée.']},en:{r:'I hold glasses, books and sometimes feet. Shh.',h:'It’s in front of the sofa. Look underneath.',w:['Kopi Bali','koh-pee bah-lee','The local coffee: the grounds stay at the bottom. Wait two minutes, and skip the last sip.']}}
+ ]}
+};
+const T={
+fr:{title:'La chasse au trésor',which:'Tu es dans quelle villa ?',intro:n=>`Six petites cartes sont cachées à <b>${n}</b>. Chaque carte te donne une lettre. Avec les six, tu ouvres le coffre.`,pend:'Bien vu, tu as déjà trouvé une carte ! Elle compte dès que tu commences.',team:'Le nom de votre équipe',ph:'Les Geckos',play:'On cherche',
+ rules:'Rien n’est caché dans l’eau, dans une chambre ni sur un autel.',pool:' Autour de la piscine, les enfants jouent avec un adulte.',
+ no:i=>`Énigme ${i} sur 6`,scan:'Scanne la carte, ou tape son code',ok:'OK',bad:'Ce code n’existe pas. Regarde bien les 3 caractères sur la carte.',dup:'Celle-là, tu l’as déjà trouvée.',other:n=>`Cette carte vient de ${n} !`,
+ hint:['Un indice','Montre-moi une photo','La carte a disparu, donne-moi la lettre'],
+ got:'Carte trouvée !',early:'Trouvée en avance !',gone:'On te donne la lettre.',next:'Énigme suivante',last:'J’ai les six lettres',leave:'Remets la carte à sa place : les prochains voyageurs joueront aussi.',leave2:'Vérifie que les six cartes sont bien à leur place pour les prochains. Merci !',
+ puz:'Remets les lettres dans l’ordre',tap:'Touche une lettre pour la poser, touche-la en haut pour l’enlever.',first:'Donne-moi une lettre',
+ sum:(t,h)=>`Trouvé en ${t}, ${h?h+' indice'+(h>1?'s':''):'sans aucun indice'}`,show:'Montre cet écran à l’équipe de la villa.',
+ story:'Partager en story',help:'Appuie longtemps sur l’image pour l’enregistrer, puis mets-la dans ta story.',again:'Recommencer la chasse',sure:'Effacer et recommencer ? Touche encore',
+ min:'min',s:'moins d’une minute',day:d=>`${d} jours`,st1:'Trésor trouvé à',st2:'Équipe'},
+en:{title:'The treasure hunt',which:'Which villa are you in?',intro:n=>`Six little cards are hidden at <b>${n}</b>. Each card gives you a letter. With all six, you open the chest.`,pend:'Well spotted, you’ve already found a card! It counts as soon as you start.',team:'Your team name',ph:'The Geckos',play:'Start the hunt',
+ rules:'Nothing is hidden in the water, in a bedroom or on a shrine.',pool:' Around the pool, children play with an adult.',
+ no:i=>`Riddle ${i} of 6`,scan:'Scan the card, or type its code',ok:'OK',bad:'That code doesn’t exist. Check the 3 characters on the card.',dup:'You’ve already found that one.',other:n=>`That card belongs to ${n}!`,
+ hint:['A hint','Show me a photo','The card is missing, give me the letter'],
+ got:'Card found!',early:'Found ahead of time!',gone:'Here’s the letter.',next:'Next riddle',last:'I have all six letters',leave:'Please put the card back: the next guests will play too.',leave2:'Please check that all six cards are back in place for the next guests. Thank you!',
+ puz:'Put the letters in order',tap:'Tap a letter to place it, tap it at the top to take it back.',first:'Give me a letter',
+ sum:(t,h)=>`Found in ${t}, ${h?h+' hint'+(h>1?'s':''):'without a single hint'}`,show:'Show this screen to the villa team.',
+ story:'Share as a story',help:'Press and hold the image to save it, then add it to your story.',again:'Start the hunt again',sure:'Erase and start again? Tap once more',
+ min:'min',s:'less than a minute',day:d=>`${d} days`,st1:'Treasure found at',st2:'Team'}
+};
+const url=new URLSearchParams(location.search),bon=v=>Object.hasOwn(V,v)?v:null;
+const G=k=>{try{return localStorage.getItem(k)}catch(e){return null}},P=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+let l=G('tresor-l')||(/^fr/i.test(navigator.language)?'fr':'en'),v=bon(url.get('v')),view='pick',S=null,card=null,why='got',ord=[],blob=null,job=0,pend=null,sure=0;
+const vide=()=>({t0:0,t1:0,team:'',f:[],h:0,lv:{},o:0});
+// Une partie de plus de 10 jours est oubliée (nouveau séjour)
+const load=()=>{S=vide();if(!v)return;try{const x=JSON.parse(G('tresor-'+v));if(x&&Array.isArray(x.f)&&Date.now()-x.t0<864e6)S=Object.assign(vide(),x,{f:[...new Set(x.f)].filter(c=>V[v].k.some(k=>k.c===c))})}catch(e){}};
+const save=()=>P('tresor-'+v,JSON.stringify(S));
+const cur=()=>V[v].k.findIndex(k=>!S.f.includes(k.c)),place=()=>!S.t0?'home':S.t1?'end':cur()<0?'puz':'hunt';
+const temps=()=>{const m=Math.floor((S.t1-S.t0)/6e4),L=T[l];return m<1?L.s:m<60?m+' '+L.min:m<1440?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):L.day(Math.ceil(m/1440))};
+const lettres=()=>V[v].k.map(k=>k.l);
+
+function take(raw,skip){ // une carte arrive (QR code ou code tapé)
+ const c=raw.trim().toUpperCase(),k=V[v].k.find(k=>k.c===c);
+ if(!k){const o=Object.keys(V).find(x=>V[x].k.some(k=>k.c===c));return o?T[l].other(V[o].n):T[l].bad}
+ if(S.f.includes(c))return T[l].dup;
+ why=skip?'gone':V[v].k[cur()].c===c?'got':'early';
+ S.f.push(c);save();card=k;go('found');try{navigator.vibrate?.(60)}catch(e){}
+ return'';
+}
+function go(x){view=x;draw();scrollTo(0,0);const h=$(x).querySelector('[tabindex="-1"]');if(h)h.focus({preventScroll:true})}
+function clue(){
+ const k=V[v].k[cur()],n=S.lv[k.c]||0;
+ $('clue').hidden=!n;$('ct').textContent=k[l].h;$('cp').hidden=n<2;if(n>1)$('cp').src=`img/${k.i}.jpg`;else $('cp').removeAttribute('src');
+ $('hint').textContent=T[l].hint[n];$('hint').className=n>1?'link':'ghost';
+}
+function tiles(){
+ const L=lettres(),m=V[v].m;
+ $('ans').innerHTML=L.map((_,i)=>ord[i]===undefined?`<div class="tag off"></div>`:`<button type="button" class="tag on">${L[ord[i]]}</button>`).join('');
+ $('tiles').innerHTML=L.map((x,i)=>`<button type="button" class="tag"${ord.includes(i)?' disabled':''}>${x}</button>`).join('');
+ [...$('ans').children].forEach((b,i)=>{if(b.type)b.onclick=()=>{ord.splice(i,1);tiles()}});
+ [...$('tiles').children].forEach((b,i)=>b.onclick=()=>pose(i));
+}
+function pose(i){
+ if(ord.length>5||ord.includes(i))return;ord.push(i);tiles();const L=lettres();
+ if(ord.length===6){
+  if(ord.map(i=>L[i]).join('')===V[v].m){S.t1=Date.now();save();setTimeout(()=>go('end'),450)}
+  else{const a=$('ans');a.className='slots no';setTimeout(()=>{a.className='slots';const m=V[v].m;let n=0;while(L[ord[n]]===m[n])n++;ord=ord.slice(0,n);tiles()},650)}
+ }
+}
+function draw(){
+ const L=T[l];document.documentElement.lang=l;document.title=L.title;
+ for(const e of document.querySelectorAll('[data-t]'))e.textContent=L[e.dataset.t];
+ $('lang').textContent=l==='fr'?'EN':'FR';$('lang').setAttribute('aria-label',l==='fr'?'Switch to English':'Passer en français');
+ for(const k of ['pick','home','hunt','found','puz','end'])$(k).hidden=view!==k;
+ sure=0;
+ if(view==='pick'){$('vl').innerHTML=Object.keys(V).map(k=>`<button type="button" class="ghost" data-v="${k}">${V[k].n}</button>`).join('');for(const b of $('vl').children)b.onclick=()=>{v=b.dataset.v;url.set('v',v);history.replaceState(null,'','?'+url);load();go(place())};return}
+ if(view==='home'){$('cover').src=`img/${v}.jpg`;$('intro').innerHTML=L.intro(V[v].n);$('team').placeholder=L.ph;$('rules').textContent=L.rules+(v==='rj'?'':L.pool);$('pend').hidden=!pend}
+ if(view==='hunt'){
+  const i=cur(),k=V[v].k;
+  $('slots').innerHTML=k.map((x,j)=>S.f.includes(x.c)?`<div class="tag on">${x.l}</div>`:`<div class="tag off${j===i?' now':''}">${j+1}</div>`).join('');
+  $('n').textContent=L.no(i+1);$('rid').textContent=k[i][l].r;$('err').textContent='';$('ci').value='';clue();
+ }
+ if(view==='found'){const w=card[l].w;$('big').textContent=card.l;$('fk').textContent=L[why];$('word').textContent=w[0];$('pron').textContent='« '+w[1]+' »';if(l==='en')$('pron').textContent='“'+w[1]+'”';$('wt').textContent=w[2];$('next').textContent=cur()<0?L.last:L.next}
+ if(view==='puz'){$('ph').textContent=V[v].p[l];tiles()}
+ if(view==='end'){
+  $('eh').textContent=V[v].m;$('em').textContent=V[v].e[l];$('sum').textContent=(S.team?S.team+' · ':'')+L.sum(temps(),S.h);
+  const g=CADEAU[v];$('gift').hidden=!g;if(g)$('gt').textContent=g[l];
+  $('prev').hidden=$('help').hidden=true;makeStory();
+ }
+}
+// Image 1080 × 1920 pour la story
+const img=s=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=s});
+async function makeStory(){
+ const n=++job;blob=null;$('story').disabled=true;
+ try{
+  const L=T[l],D=V[v],F='"Cormorant Garamond",Georgia,serif',c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
+  const [p]=await Promise.all([img(`img/${v}.jpg`),document.fonts.load('600 100px "Cormorant Garamond"'),document.fonts.load('400 40px Jost'),document.fonts.load('500 40px Jost')]);
+  x.drawImage(p,0,0,1080,1920);
+  const g=x.createLinearGradient(0,620,0,1920);g.addColorStop(0,'#2b1b2700');g.addColorStop(.32,'#2b1b27c4');g.addColorStop(1,'#2b1b27f7');x.fillStyle=g;x.fillRect(0,620,1080,1300);
+  const fit=(t,f,s,m)=>{do{x.font=f(s);s-=4}while(x.measureText(t).width>m&&s>24)};
+  x.textAlign='center';x.fillStyle='#f7f2ee';x.font='400 50px Jost,sans-serif';x.fillText(L.st1,540,1010);
+  fit(D.n,s=>`600 ${s}px ${F}`,132,900);x.fillText(D.n,540,1130);
+  [...D.m].forEach((q,i)=>{x.save();x.translate(165+i*150,1305);x.rotate((i%2?1.8:-2)*Math.PI/180);x.fillStyle='#ecd9c6';x.beginPath();x.roundRect(-64,-90,128,180,14);x.fill();x.fillStyle='#2b1b27';x.beginPath();x.arc(0,-68,9,0,7);x.fill();x.fillStyle='#3f2a3a';x.font=`600 112px ${F}`;x.fillText(q,0,56);x.restore()});
+  x.fillStyle='#e6bda7';let y=1500;if(S.team){const t=L.st2+' '+S.team;fit(t,s=>`500 ${s}px Jost,sans-serif`,56,900);x.fillText(t,540,y);y+=72}
+  const t=L.sum(temps(),S.h);x.fillStyle='#f7f2ee';fit(t,s=>`400 ${s}px Jost,sans-serif`,46,900);x.fillText(t,540,y);
+  x.fillStyle='#d2a48c';x.beginPath();x.roundRect(210,1640,660,110,55);x.fill();x.fillStyle='#2b1b27';fit(D.ig,s=>`500 ${s}px Jost,sans-serif`,48,600);x.fillText(D.ig,540,1711);
+  x.textAlign='left';x.fillStyle='#2b1b27cc';x.beginPath();x.roundRect(62,218,432,130,65);x.fill();x.save();x.translate(90,240);x.scale(1.15,1.15);x.strokeStyle='#f7f2ee';x.lineCap='round';
+  x.translate(-17.5,-11.5);x.lineWidth=5;x.stroke(new Path2D('M20 14V54A30 30 0 0 0 80 54V14'));x.lineWidth=2.4;x.stroke(new Path2D('M34 14V53A16 16 0 0 0 66 53V14'));x.fillStyle='#f7f2ee';x.beginPath();x.arc(50,30,5,0,7);x.fill();x.restore();
+  x.font=`600 60px ${F}`;x.fillStyle='#f7f2ee';if('letterSpacing' in x)x.letterSpacing='12px';x.fillText('UNAYA',190,304);
+  const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));if(n===job)blob=b;
+ }catch(e){console.warn(e)}
+ if(n===job)$('story').disabled=false;
+}
+// fleurs qui sortent du coffre
+$('fls').innerHTML=[[70,62,.8],[128,34,1],[190,52,1.25],[250,30,.95],[312,66,.85],[152,96,.8],[232,98,.75],[36,118,.55],[346,122,.6]].map(([x,y,s],i)=>`<g transform="translate(${x} ${y})"><g class="fl" style="--x:${190-x}px;--y:${140-y}px;animation-delay:${.8+i*.07}s"><use href="#fp" transform="scale(${s}) rotate(${i*37})"/></g></g>`).join('');
+
+$('start').onclick=()=>{S=vide();S.t0=Date.now();S.team=$('team').value.trim();save();const c=pend;pend=null;if(!c||take(c))go('hunt')};
+$('team').onkeydown=e=>{if(e.key==='Enter')$('start').click()};
+$('code').onsubmit=e=>{e.preventDefault();const q=$('ci').value;if(!q.trim())return $('ci').focus();const m=take(q);if(m){$('err').textContent=m;$('ci').select()}};
+$('hint').onclick=()=>{const c=V[v].k[cur()].c,n=S.lv[c]||0;if(n>1)return take(c,true);S.lv[c]=n+1;S.h++;save();clue();$('clue').scrollIntoView({block:'nearest',behavior:'smooth'})};
+$('cp').onload=()=>$('clue').scrollIntoView({block:'nearest',behavior:'smooth'});
+$('next').onclick=()=>go(place());
+$('phint').onclick=()=>{ // garde le début juste et pose la lettre suivante
+ const L=lettres(),m=V[v].m;let n=0;while(n<ord.length&&L[ord[n]]===m[n])n++;ord=ord.slice(0,n);if(n<6){S.h++;save();pose(L.findIndex((x,i)=>x===m[n]&&!ord.includes(i)))}};
+$('lang').onclick=()=>{const t=$('team').value;l=l==='fr'?'en':'fr';P('tresor-l',l);draw();$('team').value=t};
+$('again').onclick=()=>{if(!sure){sure=1;$('again').textContent=T[l].sure;return}P('tresor-'+v,null);load();ord=[];$('team').value='';go('home')};
+$('story').onclick=async()=>{
+ const show=()=>{$('prev').src=blob?URL.createObjectURL(blob):`img/${v}.jpg`;$('prev').hidden=$('help').hidden=false;$('prev').scrollIntoView({block:'center'})};
+ if(!blob)return show();
+ const f=new File([blob],'tresor-unaya.jpg',{type:'image/jpeg'});
+ if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
+ show();
+};
+// Chaque QR code peut ouvrir un nouvel onglet : en revenant sur un ancien, on relit la partie
+document.addEventListener('visibilitychange',()=>{if(document.hidden||!v||view==='found'||view==='pick')return;const a=JSON.stringify(S);load();if(JSON.stringify(S)!==a){ord=[];go(place())}});
+
+load();const c=url.get('c');let msg='';
+if(v){view=place();if(c){url.delete('c');history.replaceState(null,'','?'+url);const u=c.trim().toUpperCase();
+ if(!S.t0){if(V[v].k.some(k=>k.c===u))pend=u}else if(view==='hunt')msg=take(u)}}
+if(view!=='found')draw();if(msg&&view==='hunt')$('err').textContent=msg;
+}
+</script>
+</body>
+</html>
