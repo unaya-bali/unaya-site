@@ -705,6 +705,7 @@ def build():
         '/diagnostic/\n  X-Robots-Tag: noindex, nofollow\n  Referrer-Policy: same-origin\n  Cache-Control: public, max-age=300\n'
         '/fr/diagnostic/\n  X-Robots-Tag: noindex, nofollow\n  Referrer-Policy: same-origin\n  Cache-Control: public, max-age=300\n'
         '/api/svc/catalog.json\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: https://web-production-5f236.up.railway.app\n  Vary: Origin\n'))
+    shutil.copytree(os.path.join(SRC, 'jeu'), os.path.join(DIST, 'jeu'))  # jeu « Devine le prix » : privé, hors menu et sitemap, clé vérifiée dans functions/_middleware.js (24/12/2026)
     import svc_catalog; svc_catalog.build(DIST)  # catalogue des services pour l'espace voyageur de l'ERP (11/12/2026)
     open(os.path.join(DIST, INDEXNOW_KEY + '.txt'), 'w').write(INDEXNOW_KEY)  # clé publique IndexNow (Bing, Yandex…)
     open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')

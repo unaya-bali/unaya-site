@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Devine le prix à Bali</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:'Cormorant Garamond';font-weight:600;font-display:swap;src:url(/assets/fonts/cormorant-garamond-v21-latin-600.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:400;font-display:swap;src:url(/assets/fonts/jost-v20-latin-regular.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:500 600;font-display:swap;src:url(/assets/fonts/jost-v20-latin-500.woff2) format('woff2')}
+:root{color-scheme:dark;--aub:#3f2a3a;--deep:#2b1b27;--or:#d2a48c;--perle:#f7f2ee;--mute:#cdbcc4}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}body{position:relative}
+body{margin:0;background:var(--deep);color:var(--perle);font:17px/1.45 Jost,"Avenir Next",sans-serif;overflow-x:clip}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+button,a.btn{font:600 18px/1.2 Jost,sans-serif;min-height:54px;padding:14px 22px;border:0;border-radius:27px;cursor:pointer;text-align:center;text-decoration:none;display:block;width:100%;touch-action:manipulation}
+.main{background:var(--or);color:var(--deep)}
+.ghost{background:none;color:var(--perle);box-shadow:inset 0 0 0 1.5px #ffffff66}
+button:active,a.btn:active{transform:scale(.98)}
+:focus-visible{outline:3px solid var(--perle);outline-offset:3px}
+[hidden]{display:none!important}
+.view{min-height:100%;display:flex;flex-direction:column}
+#lang{position:absolute;z-index:9;top:12px;right:12px;width:auto;min-height:44px;padding:8px 16px;font-size:15px;background:#2b1b27cc;color:var(--perle)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<button id="lang" type="button" aria-label="Switch to English">EN</button>
+
+<style>
+#home{position:relative;justify-content:flex-end;isolation:isolate;overflow:hidden}
+#home>img{position:absolute;inset:0;width:100%;height:66%;object-fit:cover;object-position:50% 88%;z-index:-2}
+#home::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#2b1b2700 42%,#2b1b27 66%)}
+.logo{position:absolute;top:18px;left:18px;display:flex;align-items:center;gap:10px;font:600 21px "Cormorant Garamond",Georgia,serif;letter-spacing:.2em;background:#2b1b27cc;padding:8px 14px 8px 12px;border-radius:24px}
+.logo svg{height:26px}
+.intro{width:100%;max-width:560px;margin:auto auto 0;padding:200px 22px 26px;display:grid;gap:16px}
+.intro h1{font-size:clamp(46px,14vw,68px)}
+.intro small{font-size:15px;color:var(--mute)}
+</style>
+<main id="home" class="view">
+  <img src="img/cover.jpg" alt="">
+  <div class="logo"><svg viewBox="17.5 11.5 65 75" aria-hidden="true"><g fill="none" stroke="#D2A48C" stroke-linecap="round"><path d="M20 14V54A30 30 0 0 0 80 54V14" stroke-width="5"/><path d="M34 14V53A16 16 0 0 0 66 53V14" stroke-width="2.4"/></g><circle cx="50" cy="30" r="5" fill="#D2A48C"/></svg>UNAYA</div>
+  <div class="intro">
+    <h1 data-t="title"></h1>
+    <p data-t="sub"></p>
+    <button id="start" class="main" type="button" data-t="play"></button>
+    <small><span data-t="rate"></span> <span id="best"></span></small>
+  </div>
+</main>
+
+<style>
+#game{height:100%;min-height:560px}
+.pic{flex:1 1 0;position:relative;min-height:190px;background:var(--aub)}
+#strip{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#strip::-webkit-scrollbar{display:none}
+#strip img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+#bars{position:absolute;top:0;left:0;right:0;display:flex;gap:5px;padding:12px 96px 26px 14px;background:linear-gradient(#2b1b27b0,#2b1b2700);pointer-events:none}
+#bars i{flex:1;height:5px;border-radius:3px;background:#ffffff66;margin-top:19px}
+#bars i.on{background:var(--or)}
+.nav{position:absolute;top:50%;width:46px;min-height:46px;height:46px;padding:0;margin-top:-23px;background:#2b1b27b3;color:var(--perle);font-size:24px}
+#prev{left:10px}#next{right:10px}
+#dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:7px;pointer-events:none}
+#dots i{width:8px;height:8px;border-radius:50%;background:#ffffff80}#dots i.on{background:#fff;width:22px;border-radius:4px}
+.panel{padding:18px 20px 20px;display:grid;gap:12px;background:var(--deep)}
+.panel>*{width:100%;max-width:560px;margin-inline:auto}
+.panel h2{font-size:31px}
+#facts{color:var(--mute);font-size:16px;margin-top:3px}
+#big{font:600 clamp(38px,11vw,50px)/1 "Cormorant Garamond",Georgia,serif;text-align:center;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+#ask{text-align:center;color:var(--mute);font-size:16px}
+.track{position:relative;display:flex;gap:10px;align-items:center}
+.track button{flex:0 0 46px;width:46px;min-height:46px;padding:0;font-size:26px;background:var(--aub);color:var(--perle)}
+.rail{position:relative;flex:1;height:46px}
+#s{appearance:none;-webkit-appearance:none;width:100%;height:46px;margin:0;background:none;cursor:grab;touch-action:pan-y;display:block}
+#s::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#ffffff40}
+#s::-moz-range-track{height:8px;border-radius:4px;background:#ffffff40}
+#s::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;margin-top:-14px;border-radius:50%;background:var(--or);border:4px solid var(--perle)}
+#s::-moz-range-thumb{box-sizing:border-box;width:36px;height:36px;border-radius:50%;background:var(--or);border:4px solid var(--perle)}
+#s:disabled{opacity:1;cursor:default}
+#pin{position:absolute;top:0;width:4px;height:46px;margin-left:-2px;border-radius:2px;background:#fff;pointer-events:none}
+.res{display:flex;justify-content:space-between;align-items:center;gap:14px}
+#say{font-weight:500}#mine{color:var(--mute);font-size:16px}
+#pts{flex:none;font:600 36px/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;color:var(--or)}
+@media(min-width:860px){
+ #game{flex-direction:row}.pic{flex:1.5 1 0}.panel{flex:0 0 420px;align-content:center;gap:20px;padding:32px}
+}
+@media(max-height:640px){.panel{gap:8px;padding-block:12px}.panel h2{font-size:26px}}
+</style>
+<main id="game" class="view" hidden>
+  <div class="pic">
+    <div id="strip" tabindex="0"></div>
+    <div id="bars"></div><div id="dots"></div>
+    <button id="prev" class="nav" type="button">‹</button><button id="next" class="nav" type="button">›</button>
+  </div>
+  <div class="panel">
+    <div><h2 id="name"></h2><p id="facts"></p></div>
+    <p id="ask" aria-live="polite"></p>
+    <div id="big"></div>
+    <div class="track"><button id="less" type="button">−</button><div class="rail"><input id="s" type="range" min="0" max="1000" step="1"><span id="pin" hidden></span></div><button id="more" type="button">+</button></div>
+    <div class="res" id="res" hidden><div><p id="say"></p><p id="mine"></p></div><div id="pts"></div></div>
+    <button id="ok" class="main" type="button"></button>
+  </div>
+</main>
+
+<style>
+#end{background:var(--deep)}
+.score{background:var(--or);color:var(--deep);padding:70px 22px 26px;text-align:center}
+.score b{display:block;font:600 clamp(72px,23vw,112px)/.95 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums}
+.score h2{font-size:32px;margin:12px 0 6px}
+.wrap{width:100%;max-width:560px;margin:0 auto;padding:22px 20px;display:grid;gap:12px}
+.row{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;color:inherit;text-decoration:none;padding:4px 0}
+.row img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.row strong{display:block;font-weight:500}.row span{color:var(--mute);font-size:15px}
+.row em{font:600 25px "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;color:var(--or)}
+#txt{width:100%;font:16px/1.4 Jost,sans-serif;background:var(--aub);color:var(--perle);border:0;border-radius:12px;padding:12px;height:112px;resize:none}
+.own{background:var(--aub)}.own h2{font-size:31px}
+.fine{font-size:14px;color:var(--mute);text-align:center}
+</style>
+<main id="end" class="view" hidden>
+  <div class="score"><b id="total"></b><span data-t="outof"></span><h2 id="rank"></h2><p id="rankp"></p></div>
+  <div class="wrap">
+    <button id="share" class="main" type="button"></button>
+    <textarea id="txt" readonly hidden></textarea>
+    <button id="again" class="ghost" type="button" data-t="again"></button>
+    <div id="rows"></div>
+    <a class="btn ghost" target="_blank" rel="noopener" data-t="book" data-h="villas"></a>
+  </div>
+  <div class="own"><div class="wrap">
+    <h2 data-t="ownh"></h2><p data-t="ownp"></p>
+    <a class="btn main" target="_blank" rel="noopener" data-t="ownb" data-h="own"></a>
+    <p class="fine" data-t="fine"></p>
+  </div></div>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+// ---- À modifier ici : adresse du jeu une fois en ligne, puis les prix « à partir de » du site ----
+// Tant que le jeu est privé, le lien partagé reprend la clé du visiteur (cookie posé par functions/_middleware.js)
+const CLE=(document.cookie.match(/(?:^|; )unaya_jeu=([a-z0-9]+)/)||[])[1];
+const GAME_URL='https://unayabali.com/jeu/'+(CLE?'?cle='+CLE:'');
+const R=[
+ {p:650000,k:['yr1'],u:'yuga',fr:['Une chambre à Nyanyi','Lit king, piscine partagée, à 10–15 min de Canggu','YUGA Bali, une chambre'],en:['A room in Nyanyi','King bed, shared pool, 10–15 min from Canggu','YUGA Bali, one room']},
+ {p:5800000,k:['sv1','sv2','sv3'],u:'suma',fr:['Une villa entière à Balangan','5 chambres, 10 voyageurs, piscine privée','SUMA Bali, villa entière'],en:['A whole villa in Balangan','5 bedrooms, 10 guests, private pool','SUMA Bali, whole villa']},
+ {p:1200000,k:['rj1','rj2','rj3'],u:'rumah-jambu',fr:['Une maison avec jardin à Balangan','2 chambres, 4 voyageurs, animaux acceptés','Rumah Jambu'],en:['A garden house in Balangan','2 bedrooms, 4 guests, pets welcome','Rumah Jambu']},
+ {p:2900000,k:['yv1','yv2'],u:'yuga',fr:['Une villa entière à Nyanyi','4 chambres, 8 voyageurs, piscine et rizières','YUGA Bali, villa entière'],en:['A whole villa in Nyanyi','4 bedrooms, 8 guests, pool and rice fields','YUGA Bali, whole villa']},
+ {p:1040000,k:['sr1','sr2'],u:'suma',fr:['Une chambre à Balangan','Dans une villa avec piscine, côté Uluwatu','SUMA Bali, une chambre'],en:['A room in Balangan','In a villa with a pool, near Uluwatu','SUMA Bali, one room']}
+];
+const T={
+fr:{title:'Devine le prix à Bali',sub:'5 photos, 5 prix à trouver. Tu connais vraiment Bali ?',play:'Jouer',rate:'Repère : 1 000 000 Rp, c’est environ 50 €.',best:'Ton record : ',outof:'sur 5 000 points',again:'Rejouer',book:'Voir les villas',
+ ownh:'Et ta villa, elle vaut combien la nuit ?',ownp:'Dis-nous où elle est et combien elle a de chambres. On te prépare une estimation gratuite.',ownb:'Demander mon estimation',fine:'Prix « à partir de » affichés sur unayabali.com le 24/12/2026. Ils changent selon les dates.',
+ ask:'À partir de combien la nuit ?',real:'Le vrai prix, à partir de',ok:'Valider mon prix',nx:'Suivante',fin:'Voir mon score',mine:'Tu as dit ',
+ hi:' trop haut',lo:' trop bas',say:['Pile dedans !','Presque !','Pas mal.','Un peu loin…','Ouh là, très loin !'],share:'Copier le défi pour un ami',done:'Copié, colle-le dans WhatsApp',
+ rank:[['Tu vis ici, avoue.','À ce niveau, c’est toi qui fixes les prix.'],['Bien vu !','Tu ne te feras pas avoir sur une réservation.'],['Pas mal pour un touriste','Encore un séjour ou deux et tu y es.'],['Premier voyage à Bali ?','Les prix surprennent toujours la première fois.']],
+ msg:s=>`J’ai fait ${s} sur 5 000 à « Devine le prix à Bali ». Tu fais mieux ?\n${GAME_URL}`,prev:'Photo précédente',next:'Photo suivante',less:'Baisser le prix',more:'Monter le prix',sl:'Ton prix pour une nuit'},
+en:{title:'Guess the price in Bali',sub:'5 places, 5 prices to find. How well do you know Bali?',play:'Play',rate:'Handy to know: Rp 1,000,000 is about €50.',best:'Your best: ',outof:'out of 5,000 points',again:'Play again',book:'See the villas',
+ ownh:'What would your villa earn per night?',ownp:'Tell us where it is and how many bedrooms it has. We’ll prepare a free estimate.',ownb:'Get my estimate',fine:'“From” prices shown on unayabali.com on 24 Dec 2026. They change with the dates.',
+ ask:'How much per night, starting from?',real:'The real price, from',ok:'Lock in my price',nx:'Next one',fin:'See my score',mine:'You said ',
+ hi:' too high',lo:' too low',say:['Spot on!','So close!','Not bad.','A bit far off…','Whoa, way off!'],share:'Copy the challenge for a friend',done:'Copied, paste it in WhatsApp',
+ rank:[['You live here, don’t you?','At this level, you should be setting the prices.'],['Nicely done!','Nobody’s overcharging you on a booking.'],['Not bad for a tourist','One or two more trips and you’ll nail it.'],['First time in Bali?','The prices surprise everyone at first.']],
+ msg:s=>`I scored ${s} out of 5,000 at “Guess the price in Bali”. Can you beat me?\n${GAME_URL}`,prev:'Previous photo',next:'Next photo',less:'Lower the price',more:'Raise the price',sl:'Your price per night'}
+};
+const MIN=3e5,MAX=1e7,N=R.length;
+let st={v:'home',i:0,g:[],done:false,x:500,l:/^fr/i.test(navigator.language)?'fr':'en'};
+const t=()=>T[st.l],num=n=>n.toLocaleString(st.l==='fr'?'fr-FR':'en-US').replace(/[\u202f\u00a0]/g,'\u00a0'),rp=n=>st.l==='fr'?num(n)+'\u00a0Rp':'Rp\u00a0'+num(n);
+const val=x=>{const v=MIN*Math.pow(MAX/MIN,x/1000),q=v<2e6?1e4:v<5e6?5e4:1e5;return Math.round(v/q)*q};
+const pos=v=>1000*Math.log(v/MIN)/Math.log(MAX/MIN);
+// 3 % d'écart ou moins = 1000 points, puis ça descend
+const pts=(g,p)=>{const d=Math.abs(Math.log(g/p));return d<=.03?1000:Math.round(1000*Math.exp(-1.7*(d-.03)))};
+const sum=()=>st.g.reduce((a,g,i)=>a+pts(g,R[i].p),0);
+const best=n=>{try{if(n!=null)localStorage.setItem('unaya-prix',n);return +localStorage.getItem('unaya-prix')||0}catch(e){return 0}};
+const url=u=>'https://unayabali.com/'+(st.l==='fr'?'fr/':'')+u;
+const save=()=>window.claude?.hot?.snapshot?.(()=>st);
+let raf=0,shown=-1;
+
+function photos(){
+ const r=R[st.i];if(shown===st.i)return;shown=st.i;
+ $('strip').innerHTML=r.k.map(k=>`<img src="img/${k}.jpg" alt="">`).join('');$('strip').scrollLeft=0;
+ $('dots').innerHTML=r.k.length>1?r.k.map((_,j)=>`<i class="${j?'':'on'}"></i>`).join(''):'';
+ $('prev').hidden=true;$('next').hidden=r.k.length<2;
+ const n=R[st.i+1];if(n)n.k.forEach(k=>{new Image().src=`img/${k}.jpg`});
+}
+function guess(){const v=val(st.x);$('big').textContent=rp(v);$('s').setAttribute('aria-valuetext',rp(v))}
+function draw(anim){
+ cancelAnimationFrame(raf);
+ const L=t();document.documentElement.lang=st.l;
+ for(const e of document.querySelectorAll('[data-t]'))e.textContent=L[e.dataset.t];
+ for(const e of document.querySelectorAll('[data-h]'))e.href=e.dataset.h==='own'?(st.l==='fr'?url('proprietaires/confier-ma-villa/'):url('owners/list-your-villa/')):url('villas/');
+ $('lang').textContent=st.l==='fr'?'EN':'FR';$('lang').setAttribute('aria-label',st.l==='fr'?'Switch to English':'Passer en français');
+ for(const v of ['home','game','end'])$(v).hidden=st.v!==v;
+ if(st.v==='home'){const b=best();$('best').textContent=b?L.best+num(b)+'.':''}
+ if(st.v==='game'){
+  const r=R[st.i],w=r[st.l],d=st.done;photos();
+  $('bars').innerHTML=R.map((_,j)=>`<i class="${j<=st.i?'on':''}"></i>`).join('');
+  $('name').textContent=d?w[2]:w[0];$('facts').textContent=w[1];$('ask').textContent=d?L.real:L.ask;
+  for(const [i,k] of [['prev','prev'],['next','next'],['less','less'],['more','more'],['s','sl']])$(i).setAttribute('aria-label',L[k]);
+  $('s').value=st.x;$('s').disabled=d;$('less').hidden=$('more').hidden=d;$('pin').hidden=!d;$('res').hidden=!d;
+  $('ok').textContent=!d?L.ok:st.i<N-1?L.nx:L.fin;
+  if(!d)guess();else{
+   const g=st.g[st.i],p=pts(g,r.p),e=Math.round(100*(g/r.p-1));
+   $('say').textContent=L.say[p>=940?0:p>=800?1:p>=600?2:p>=350?3:4];
+   $('mine').textContent=L.mine+rp(g)+(e?' ('+num(Math.abs(e))+(st.l==='fr'?'\u00a0%':'%')+(e>0?L.hi:L.lo)+')':'');
+   $('pts').textContent='+'+num(p);
+   const pin=f=>{$('pin').style.left=`calc(18px + (100% - 36px) * ${f/1000})`},a=pos(g),b=pos(r.p);
+   if(anim&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    const t0=performance.now(),go=n=>{const k=Math.min(1,(n-t0)/900),q=1-Math.pow(1-k,3),x=a+(b-a)*q;pin(x);$('big').textContent=rp(k<1?val(x):r.p);if(k<1)raf=requestAnimationFrame(go)};raf=requestAnimationFrame(go);
+   }else{pin(b);$('big').textContent=rp(r.p)}
+  }
+ }
+ if(st.v==='end'){
+  const s=sum(),k=s>=4500?0:s>=3700?1:s>=2700?2:3;
+  $('total').textContent=num(s);$('rank').textContent=L.rank[k][0];$('rankp').textContent=L.rank[k][1];$('share').textContent=L.share;$('txt').hidden=true;
+  $('rows').innerHTML=R.map((r,i)=>`<a class="row" target="_blank" rel="noopener" href="${url('villas/'+r.u+'/')}"><img src="img/${r.k[0]}.jpg" alt=""><div><strong>${r[st.l][2]}</strong><span>${rp(r.p)}</span></div><em>+${num(pts(st.g[i],r.p))}</em></a>`).join('');
+ }
+ save();
+}
+const begin=()=>{Object.assign(st,{v:'game',i:0,g:[],done:false,x:500});shown=-1;draw();scrollTo(0,0)};
+$('start').onclick=$('again').onclick=begin;
+$('lang').onclick=()=>{st.l=st.l==='fr'?'en':'fr';draw()};
+$('s').oninput=e=>{st.x=+e.target.value;guess();save()};
+const nudge=d=>{const v=val(st.x);do st.x=Math.max(0,Math.min(1000,st.x+d));while(val(st.x)===v&&st.x>0&&st.x<1000);$('s').value=st.x;guess();save()};
+$('less').onclick=()=>nudge(-1);$('more').onclick=()=>nudge(1);
+$('ok').onclick=()=>{
+ if(!st.done){st.g[st.i]=val(st.x);st.done=true;draw(true)}
+ else if(st.i<N-1){st.i++;st.done=false;st.x=500;draw()}
+ else{const s=sum();if(s>best())best(s);st.v='end';draw();scrollTo(0,0)}
+};
+const S=$('strip'),at=()=>Math.round(S.scrollLeft/(S.clientWidth||1)),go=d=>S.scrollTo({left:(at()+d)*S.clientWidth,behavior:'smooth'});
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+S.onscroll=()=>{const j=at(),n=R[st.i].k.length;[...$('dots').children].forEach((e,i)=>e.className=i===j?'on':'');$('prev').hidden=j<1;$('next').hidden=j>=n-1};
+S.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(d)}};
+$('share').onclick=async()=>{const m=t().msg(num(sum()));try{await navigator.clipboard.writeText(m);$('share').textContent=t().done}catch(e){$('txt').value=m;$('txt').hidden=false;$('txt').select()}};
+const boot=d=>{if(d?.v)Object.assign(st,d);draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
