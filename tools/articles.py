@@ -191,8 +191,9 @@ A['GuideGestion'] = dict(img='suma-chambre-1.jpg', min=9, iso='2026-12-09', date
  links=['Proprietaires', 'ProprietairesTarifs', 'GuideRendement'],
  src=[('Own Property Abroad — Property management costs in Indonesia', 'https://ownpropertyabroad.com/indonesia/property-management-cost-and-pricing'), ('Ministère du Tourisme (Kemenpar), communiqué du 26/05/2026 sur les licences des hébergements vendus en ligne', 'https://api.kemenpar.go.id/storage/app/uploads/public/6a1/57b/f0b/6a157bf0b736a912215746.pdf'), ('OSS — conversion du code KBLI 55193', 'https://oss.go.id/en/kbli/konversi/55193'), ('Province de Bali — accès OSS limité pour les PMA (juillet 2026)', 'https://www.baliprov.go.id/web/gubernur-koster-batasi-akses-oss-untuk-pma-di-sejumlah-kbli-lindungi-umkm-lokal-dari-persaingan-tidak-sehat/'), ('Tarifs Unaya', '/fr/proprietaires/tarifs/')]),
  en=dict(
- title='Villa Management in Bali: Services, Costs & Contracts | Unaya',
- desc="Villa management in Bali: what a management company does, market commissions, the calculation base, 2026 licences and what to check in the contract.",
+ title='Villa Management in Bali: Costs & How to Choose | Unaya',
+ desc="How to choose a villa management company in Bali: what it does, market fees, the calculation base, 2026 licences and what to check in the contract.",
+ card="Villa management in Bali: what a management company does, market commissions, the calculation base, 2026 licences and what to check in the contract.",  # texte de la carte sur /guides/ inchangé (consigne du 25/12 : seule la page du guide change)
  kick='Owners', h1='Villa management in Bali: what a manager does, and what it costs',
  lead="Renting out a villa in Bali from abroad is a real job: guests at any hour, staff to supervise, taxes, licences, breakdowns. A management company does it for you. Here is what it does, what it really costs, what changed in 2026 and how to compare offers.",
  body=[
@@ -237,7 +238,7 @@ A['GuideGestion'] = dict(img='suma-chambre-1.jpg', min=9, iso='2026-12-09', date
    "<strong>Who sets prices</strong>, and your right to use the villa yourself.",
    "<strong>Expenses</strong>: above what amount the company must ask for your approval.",
    "<strong>The licence</strong>: in whose name the villa is rented out, and who handles the tax on nightly stays."]),
-  ('Where to find a villa management company in Bali', [
+  ('How to choose a villa management company in Bali', [
    "Choose a company based near your villa: a team 20 minutes away reacts fast, a team an hour’s drive away much less so. We offer <a href='/areas/uluwatu-jimbaran/'>villa management in Uluwatu & Jimbaran</a>, in <a href='/areas/tanah-lot-canggu/'>Tanah Lot & Canggu</a> and in <a href='/areas/seminyak-kerobokan/'>Seminyak & Kerobokan</a>.",
    "Before signing, ask to see villas already under management, their ratings on Airbnb and Booking, and a sample monthly statement. The villas managed by Unaya are rated 4.93/5 on Airbnb, and SUMA Bali 9.8/10 on Booking."]),
   ('Manage it yourself, or with a company?', [
@@ -368,7 +369,7 @@ def index(lang):
     for k in ORDER:
         a = A[k]; t = a[lang]
         s += (f'<a class="gd-card" href="{R(k, lang)}"><div class="gd-card__img"><img src="/assets/images/{a["img"]}" alt="" loading="lazy"><span>{t["kick"]}</span></div>'
-              f'<div class="gd-card__b"><h2>{t["h1"]}</h2><p>{t["desc"]}</p><em>{a["min"]} {l["min"]} · {l["more"]} →</em></div></a>')
+              f'<div class="gd-card__b"><h2>{t["h1"]}</h2><p>{t.get("card", t["desc"])}</p><em>{a["min"]} {l["min"]} · {l["more"]} →</em></div></a>')
     s += '</div></div></section>\n</div>\n'
     return s
 
