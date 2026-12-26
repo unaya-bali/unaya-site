@@ -127,7 +127,7 @@ float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i)
 float fbm(vec2 p){return ns(p)*.5+ns(p*2.1+3.7)*.27+ns(p*4.3+1.1)*.15+ns(p*8.7)*.08;}`;
 const CIELF = `vec3 refl(float e){return mix(uHor,uTop,pow(clamp(e,0.,1.),.6));}`;
 
-let R, S, cam, ciel, sol, route, champ, mer, lumS, lumH, lumF, inst = {}, moi, bras = [], gdn, tissu, ecl, pts, pluie, villa, ombreOk = true, prev = {}, cadence = [], dpr = 1, W = 0, H = 0, secousse = 0, horloge = 0, part = [], eclats = [], phare;
+let R, S, cam, ciel, sol, route, champ, mer, lumS, lumH, lumF, inst = {}, moi, bras = [], gdn, tissu, ecl, pts, pluie, villa, ombreOk = true, prev = {}, cadence = [], dpr = 2, W = 0, H = 0, secousse = 0, horloge = 0, part = [], eclats = [], phare;
 const m4 = new T.Matrix4(), q0 = new T.Quaternion(), e0 = new T.Euler(), c0 = new T.Color();
 
 function construit(canvas) {
@@ -250,11 +250,15 @@ const point = (p, v, c, a, s, t, g = 0) => { if (part.length < 200) part.push({ 
 
 function taille(canvas, w, h) { W = w; H = h; dpr = Math.min(dpr || 9, 2, devicePixelRatio || 1); R.setPixelRatio(dpr); R.setSize(w, h, false); cam.aspect = w / h; U.uPx.value = h * dpr * .8; }
 
-let dtLisse = 0;
+let niveau = 0, m0 = 0, verrou = false;
+function qualite(n) { niveau = n; dpr = [2, 1.35, 1, 1][n]; champ.geometry.instanceCount = n > 1 ? 3200 : 6500; ombreOk = n < 3; lumS.castShadow = ombreOk; W = 0; }
 function dessine(canvas, g, L, w, h, dt, accueil) {
   if (w !== W || h !== H) taille(canvas, w, h);
   // Qualité automatique : si le téléphone peine, on baisse la finesse puis les ombres
-  if (horloge < 2.5) cadence = []; else if (dt > 0 && dt < .2) { cadence.push(dt); if (cadence.length > 70) { const m = cadence.sort((a, b) => a - b)[35]; cadence = []; /* image du milieu : un à-coup isolé ne compte pas */ if (m > .024 && !essaiFixe) { if (dpr > 1.05) { dpr = Math.max(1, dpr - .35); taille(canvas, w, h); } else if (champ.geometry.instanceCount > 3500) champ.geometry.instanceCount = 3200; else if (ombreOk) { ombreOk = false; lumS.castShadow = false; } } } }
+  if (horloge < 2.5) cadence = []; else if (!verrou && !essaiFixe && dt > 0 && dt < .2) { cadence.push(dt); if (cadence.length > 70) { const m = cadence.sort((a, b) => a - b)[35]; cadence = []; // image du milieu : un à-coup isolé ne compte pas
+      if (!niveau) m0 = m;
+      if (niveau === 2 && m > m0 * .88) { qualite(0); verrou = true; } // baisser n'a rien changé (téléphone bridé à 30 images) : on remet la belle image
+      else if (m > .024 && niveau < 3) qualite(niveau + 1); } }
   horloge += dt; const t = clamp(g.clock / L.t), P = pal(t), D = g.dist, fin = clamp((L.len - 20 - D) / 170), d = -D;
   if (prev.g !== g) { prev = { g, nuts: 0, hits: 0, off: 0, inv: 0 }; bio = BIO[g.lv]; part = []; eclats = []; U.uB.value.set(bio.ter, bio.fal); U.uA.value.set(bio.sol[0]); U.uB2.value.set(bio.sol[1]); U.uH1.value.set(bio.herbe[0]); U.uH2.value.set(bio.herbe[1]); U.uHh.value = bio.h; mer.visible = !!bio.fal; U.uFin.value = L.len; for (const p of tissu.p) p.z += 0; tissu.neuf = 1; }
   if (!villa || villa.userData.nom !== L.n) porte(L.n, L.u !== 'rumah-jambu');
@@ -311,4 +315,4 @@ function dessine(canvas, g, L, w, h, dt, accueil) {
 }
 const lueurs = [], lueur = (x, y, z, c, a, s) => lueurs.push({ p: V(x, y, z), c: C(c), a: Math.min(1, a), s }); let essaiFixe = false;
 
-window.Monde = { init(c) { try { construit(c); c.addEventListener('webglcontextlost', e => { e.preventDefault(); window.Monde.ok = false; }); window.Monde.ok = true; } catch (e) { console.warn('3D indisponible', e); window.Monde.ok = false; } return window.Monde.ok; }, dessine, police() { if (villa) villa.userData.nom = ''; }, fixe(d) { essaiFixe = true; if (d) { dpr = d; W = 0; } }, info: () => ({ dpr, ombres: ombreOk, appels: R.info.render.calls, tri: R.info.render.triangles }) };
+window.Monde = { init(c) { try { construit(c); c.addEventListener('webglcontextlost', e => { e.preventDefault(); window.Monde.ok = false; }); window.Monde.ok = true; } catch (e) { console.warn('3D indisponible', e); window.Monde.ok = false; } return window.Monde.ok; }, dessine, police() { if (villa) villa.userData.nom = ''; }, fixe(d) { essaiFixe = true; if (d) { dpr = d; W = 0; } }, info: () => ({ niveau, verrou, dpr, ombres: ombreOk, appels: R.info.render.calls, tri: R.info.render.triangles }) };
