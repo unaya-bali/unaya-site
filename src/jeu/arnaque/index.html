@@ -5,7 +5,8 @@
 <title>Arnaque ou pas ?</title>
 <meta name="description" content="10 messages from Bali. Do you trust them, or do you run?">
 <link rel="canonical" href="https://unayabali.com/jeu/arnaque/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Unaya Bali"><meta property="og:title" content="Scam or not? Bali edition"><meta property="og:description" content="10 messages from Bali. Do you trust them, or do you run?"><meta property="og:url" content="https://unayabali.com/jeu/arnaque/"><meta name="robots" content="noindex">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Unaya Bali"><meta property="og:title" content="Scam or not? Bali edition"><meta property="og:description" content="10 messages from Bali. Do you trust them, or do you run?"><meta property="og:url" content="https://unayabali.com/jeu/arnaque/"><meta property="og:image" content="https://unayabali.com/jeu/partage/arnaque.jpg?v=1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
 <meta name="darkreader-lock">
 <link rel="icon" href="/assets/logos/symbole.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -116,14 +117,14 @@ button:active,a.btn:active{transform:scale(.98)}
 <script>
 {
 // Jeu « Arnaque ou pas ? » : les conversations. Exemples inventés, règles vérifiées le 26/12/2026 (sources : CARNET_DE_BORD.md).
-// s = 1 arnaque, 0 correct · c = v voyage, i investir · d = dessin · x = numéros des bulles qui alertent (0, 1, 2)
+// s = 1 arnaque, 0 correct · c = v voyage, i investir · d = dessin (jamais une villa d'UNAYA dans une arnaque : inv-*) · x = numéros des bulles qui alertent (0, 1, 2)
 // fr / en = [contact, [3 bulles], verdict, explication]
 const M=[
 // ---- voyage, arnaques
-{k:'fantome',s:1,c:'v',d:'sv1',x:[1,2],
+{k:'fantome',s:1,c:'v',d:'inv-a',x:[1,2],
  fr:['Villa à louer, Canggu',['Villa 4 chambres avec piscine, 45 € la nuit au lieu de 250 €. Elle est libre à tes dates.','J’ai trois autres clients dessus. Il faut tout payer dans l’heure.','Fais le virement sur le compte d’un ami, le mien est bloqué.'],'La villa fantôme','Belles photos volées, prix cassé, urgence, compte au nom d’un autre. Tu paies, et à l’arrivée il n’y a pas de villa. Compare les prix du quartier et ne paie jamais dans l’heure.'],
  en:['Villa for rent, Canggu',['4-bedroom villa with pool, €45 a night instead of €250. It’s free on your dates.','Three other people want it. You need to pay in full within the hour.','Send it to a friend’s account, mine is blocked.'],'The ghost villa','Stolen photos, a silly price, a rush, an account in someone else’s name. You pay, and when you land there’s no villa. Compare prices in the area and never pay within the hour.']},
-{k:'visio',s:1,c:'v',d:'yv1',x:[1,2],
+{k:'visio',s:1,c:'v',d:'inv-b',x:[1,2],
  fr:['Maison au mois, Uluwatu',['La maison est libre dès le 1er, pour 6 mois.','Pas de visite, il y a des clients dedans. Et pas de vidéo, le wifi ne marche pas.','Envoie la caution, et je te donne l’adresse après.'],'Il ne veut rien montrer','Quelqu’un qui a une vraie maison peut la filmer. Demande une visite, ou un appel vidéo où il passe de pièce en pièce. S’il refuse, garde ta caution.'],
  en:['Monthly house, Uluwatu',['The house is free from the 1st, for 6 months.','No viewing, there are guests inside. No video either, the wifi is down.','Send the deposit and I’ll give you the address after.'],'He won’t show you anything','Someone with a real house can film it. Ask for a viewing, or a video call where they walk from room to room. If they refuse, keep your deposit.']},
 {k:'taxe',s:1,c:'v',d:'temple',x:[0,1],
@@ -138,7 +139,7 @@ const M=[
 {k:'scooter',s:1,c:'v',d:'scooter',x:[1,2],
  fr:['Location de scooter',['60 000 Rp la journée, casque compris.','Pas la peine de faire des photos avant, on se fait confiance.','Je garde juste ton passeport jusqu’au retour.'],'La rayure surprise','Au retour, une vieille rayure devient la tienne, et il a ton passeport pour te faire payer. Filme le scooter avant de partir et laisse une copie du passeport, jamais l’original.'],
  en:['Scooter rental',['Rp 60,000 a day, helmet included.','No need to take photos first, we trust each other.','I’ll just keep your passport until you’re back.'],'The surprise scratch','When you return, an old scratch becomes yours, and he has your passport to make you pay. Film the scooter before you leave and hand over a copy of your passport, never the original.']},
-{k:'compte',s:1,c:'v',d:'sv3',x:[0,1,2],
+{k:'compte',s:1,c:'v',d:'inv-c',x:[0,1,2],
  fr:['Ta villa (nouveau numéro)',['Bonjour, c’est ta villa. On a changé de numéro, l’ancien ne marche plus.','On a aussi changé de banque ce matin. Voici le nouveau compte.','Merci de payer le solde ce soir, sinon ta réservation est annulée.'],'Le faux message de ta villa','Il connaît ta réservation, donc ça paraît vrai. Avant de payer sur un nouveau compte, appelle toujours l’ancien numéro, celui que tu avais au moment de réserver.'],
  en:['Your villa (new number)',['Hello, it’s your villa. We changed numbers, the old one no longer works.','We also changed banks this morning. Here is the new account.','Please pay the balance tonight or your booking is cancelled.'],'The fake message from your villa','They know about your booking, so it feels real. Before paying into a new account, always call the old number, the one you had when you booked.']},
 // ---- investir, arnaques
@@ -148,19 +149,19 @@ const M=[
 {k:'riziere',s:1,c:'i',d:'riz',x:[1,2],
  fr:['Terrain dans les rizières',['Terrain au milieu des rizières, moitié prix, parfait pour ta villa.','La zone ? T’inquiète, tout le monde construit ici.','Il faut signer avant dimanche.'],'Le terrain où on ne peut pas construire','À Bali, chaque terrain a une zone. Dans une rizière protégée, une villa est interdite, même si le voisin en a une. Vérifie la zone avant de verser quoi que ce soit.'],
  en:['Land in the rice fields',['Land in the middle of the rice fields, half price, perfect for your villa.','The zoning? Don’t worry, everybody builds here.','You need to sign before Sunday.'],'Land you can’t build on','In Bali every plot sits in a zone. On protected rice fields a villa is forbidden, even if the neighbour has one. Check the zone before you pay anything.']},
-{k:'permis',s:1,c:'i',d:'avant',x:[1,2],
+{k:'permis',s:1,c:'i',d:'inv-chantier',x:[1,2],
  fr:['Constructeur de villas',['On peut commencer lundi, l’équipe est prête.','Le permis, on s’en occupera plus tard.','Personne ne contrôle ici.'],'« Le permis, plus tard »','Le permis de construire (PBG) se demande avant les travaux. Sans lui, tu risques une amende, l’arrêt du chantier et même la démolition. Et sans permis, pas de certificat d’usage, donc de gros soucis pour louer.'],
  en:['Villa builder',['We can start on Monday, the team is ready.','The permit? We’ll sort it out later.','Nobody checks here.'],'“The permit? Later.”','You need the building permit (PBG) before work starts. Without it you risk a fine, a stopped site, even demolition. And with no permit there’s no certificate of use, so renting becomes a real problem.']},
-{k:'avance',s:1,c:'i',d:'avant',x:[0,1],
+{k:'avance',s:1,c:'i',d:'inv-chantier',x:[0,1],
  fr:['Entreprise de chantier',['Pour démarrer, il me faut 50 % tout de suite.','Le reste à la moitié du chantier.','Je t’enverrai des photos de temps en temps.'],'La grosse avance','Une fois payé d’avance, il n’a plus de raison de se presser. Paie par étapes vérifiées : fondations, structure, toit, finitions. Et garde une somme jusqu’à la remise des clés.'],
  en:['Construction company',['To get started I need 50% right now.','The rest halfway through the build.','I’ll send you photos now and then.'],'The big advance','Once he’s been paid up front, he has no reason to hurry. Pay in stages you can check: foundations, structure, roof, finishes. And hold some money back until handover.']},
-{k:'garanti',s:1,c:'i',d:'sv2',x:[1,2],
+{k:'garanti',s:1,c:'i',d:'inv-plan',x:[1,2],
  fr:['Villa sur plan',['Villa de 2 chambres, livrée l’an prochain.','20 % par an garantis pendant 10 ans, zéro risque.','L’offre se termine ce soir.'],'Le rendement garanti','Personne ne peut promettre que des clients viendront pendant 10 ans. Demande qui paie si la villa est vide, avec quel argent, et où c’est écrit. S’il n’y a pas de réponse claire, tu as ta réponse.'],
  en:['Off-plan villa',['2-bedroom villa, delivered next year.','20% a year guaranteed for 10 years, zero risk.','The offer ends tonight.'],'The guaranteed return','Nobody can promise guests will come for 10 years. Ask who pays if the villa is empty, with what money, and where it’s written. If there’s no clear answer, that is your answer.']},
 {k:'certificat',s:1,c:'i',d:'falaise',x:[1,2],
  fr:['Vendeur de terrain',['Le terrain est à ma famille depuis longtemps.','Le certificat original ? On l’a perdu, je t’envoie une photo.','Le notaire, c’est cher pour rien. On signe entre nous.'],'Pas de papier, pas de notaire','Sans le certificat original, l’officier foncier (PPAT) doit refuser l’acte de vente. Et une photo peut montrer le terrain de quelqu’un d’autre. Prends ton propre notaire et fais-lui vérifier le certificat.'],
  en:['Land seller',['The land has been in my family for a long time.','The original certificate? We lost it, I’ll send a photo.','A notary is expensive for nothing. Let’s sign between us.'],'No paper, no notary','Without the original certificate, the land deed official (PPAT) must refuse the sale. And a photo can show someone else’s land. Hire your own notary and have them check the certificate.']},
-{k:'gerant',s:1,c:'i',d:'sr1',x:[1,2],
+{k:'gerant',s:1,c:'i',d:'inv-c',x:[1,2],
  fr:['Gérant pour ta villa',['Je m’occupe de tout, tu peux rentrer en Europe tranquille.','Les loyers arrivent sur mon compte perso, c’est plus simple.','Pas de relevé, mais je t’appelle s’il y a un souci.'],'Le gérant sans relevé','Sans relevé, tu ne sauras jamais combien de nuits ont été louées. Demande un contrat, un relevé chaque mois avec chaque réservation, et les photos des factures.'],
  en:['Manager for your villa',['I take care of everything, you can go back to Europe.','The rent goes to my personal account, it’s simpler.','No statement, but I’ll call if there’s a problem.'],'The manager with no statements','Without a statement you’ll never know how many nights were booked. Ask for a contract, a monthly statement showing every booking, and photos of the bills.']},
 // ---- voyage, correct
@@ -180,7 +181,7 @@ const M=[
 {k:'ok-bail',s:0,c:'i',d:'yv2',
  fr:['Agence immobilière',['Je préfère te le dire tout de suite : tu ne peux pas avoir la pleine propriété.','C’est un bail, il reste 28 ans. La prolongation et son prix sont écrits dans le contrat.','Prends ton propre notaire pour tout relire.'],'Il te dit aussi ce qui fâche','Un bail (leasehold) est une façon normale d’acheter à Bali pour un étranger. Ce qui compte : la date de fin, le prix de la prolongation, et un notaire qui travaille pour toi.'],
  en:['Real estate agency',['I’d rather tell you now: you can’t own it freehold.','It’s a lease with 28 years left. The extension and its price are written in the contract.','Hire your own notary to read everything.'],'He tells you the bad news too','A leasehold is a normal way for a foreigner to buy in Bali. What matters: the end date, the price of the extension, and a notary who works for you.']},
-{k:'ok-etapes',s:0,c:'i',d:'apres',
+{k:'ok-etapes',s:0,c:'i',d:'inv-chantier',
  fr:['Constructeur de villas',['On ne commence pas tant que le permis n’est pas sorti.','Tu paies par étapes, après chaque contrôle.','Tu gardes 5 % jusqu’à ce que tout soit fini et vérifié.'],'Il accepte d’être contrôlé','Permis avant les travaux, paiements liés à l’avancement, une somme gardée jusqu’à la fin. Fais quand même passer quelqu’un à toi sur le chantier.'],
  en:['Villa builder',['We don’t start until the permit is out.','You pay in stages, after each check.','You keep 5% back until everything is finished and checked.'],'He’s fine with being checked','Permit before work, payments tied to progress, money held back until the end. Still, send someone of your own to visit the site.']},
 {k:'ok-zone',s:0,c:'i',d:'riz',
@@ -222,7 +223,7 @@ function tirer(){ // 6 arnaques (3 voyage, 3 investir) et 4 messages honnêtes ;
  avant=r.map(m=>m.k);return r}
 const juste=k=>g[k]&&g[k].r===(P[k].s?0:1),score=()=>P.filter((_,k)=>juste(k)).length;
 const wait=f=>{clearTimeout(tm);tm=setTimeout(f,calme?0:nb<1?500:900)};
-function arrive(){if(nb<4){nb++;fil(true);if(nb<4)wait(arrive);else{e='choix';bas();etat()}}}
+function arrive(){if(nb<4){nb++;if(nb===4)e='choix';fil(true);if(nb<4)wait(arrive);else{bas();etat()}}}
 const etat=()=>{$('etat').textContent=e==='lit'?T[l].ecrit:T[l].ligne};
 function fil(neuf){
  const m=P[i],t=m[l][1],F=$('fil');F.className=e==='cherche'?'cherche':'';F.textContent='';

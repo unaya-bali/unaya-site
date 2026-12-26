@@ -7,6 +7,7 @@ html=r'''<!DOCTYPE html>
 <title>Le ménage parfait</title>
 <meta name="description" content="Guests arrive in 60 seconds. Can you spot everything that’s wrong?">
 <link rel="canonical" href="https://unayabali.com/jeu/menage/">
+<meta property="og:image" content="https://unayabali.com/jeu/partage/menage.jpg?v=1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Unaya Bali"><meta property="og:title" content="Guest-ready"><meta property="og:description" content="Guests arrive in 60 seconds. Can you spot everything that’s wrong?"><meta property="og:url" content="https://unayabali.com/jeu/menage/">
 <meta name="darkreader-lock">
