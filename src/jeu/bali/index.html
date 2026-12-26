@@ -5,7 +5,7 @@
 <title>Quel Bali est fait pour toi ?</title>
 <meta name="description" content="6 questions in pictures. At the end: your corner of Bali.">
 <link rel="canonical" href="https://unayabali.com/jeu/bali/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Unaya Bali"><meta property="og:title" content="Which Bali is made for you?"><meta property="og:description" content="6 questions in pictures. At the end: your corner of Bali."><meta property="og:url" content="https://unayabali.com/jeu/bali/"><meta property="og:image" content="https://unayabali.com/jeu/partage/bali.jpg?v=3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Unaya Bali"><meta property="og:title" content="Which Bali is made for you?"><meta property="og:description" content="6 questions in pictures. At the end: your corner of Bali."><meta property="og:url" content="https://unayabali.com/jeu/bali/"><meta property="og:image" content="https://unayabali.com/jeu/partage/bali.jpg?v=4"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="darkreader-lock">
 <link rel="icon" href="/assets/logos/symbole.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -72,7 +72,7 @@ button:active,a.btn:active{transform:scale(.98)}
 <body>
 <button id="lang" type="button"></button>
 <main id="home">
-  <img class="des" src="/jeu/partage/accueil-bali.svg" alt="">
+  <picture><source media="(min-aspect-ratio:1/1)" srcset="/jeu/3d/accueil-bali-l.webp"><img class="des" src="/jeu/3d/accueil-bali.webp" alt=""></picture>
   <div class="logo"><svg viewBox="17.5 11.5 65 75" aria-hidden="true"><g fill="none" stroke="#D2A48C" stroke-linecap="round"><path d="M20 14V54A30 30 0 0 0 80 54V14" stroke-width="5"/><path d="M34 14V53A16 16 0 0 0 66 53V14" stroke-width="2.4"/></g><circle cx="50" cy="30" r="5" fill="#D2A48C"/></svg> UNAYA</div>
   <div class="intro"><h1 data-t="title"></h1><p data-t="sub"></p><button id="start" class="main" type="button" data-t="play"></button></div>
 </main>
@@ -103,29 +103,29 @@ const STORY_URL='unayabali.com/jeu';
 // b = Balangan/Uluwatu (SUMA) · n = Nyanyi (YUGA) · j = jardin à Balangan (Rumah Jambu) · c = Canggu (YUGA)
 const Q=[
  {fr:'Six heures du matin, tu es où ?',en:'It’s 6 am. Where are you?',o:[
-  {i:'/jeu/dessins/surf.svg',fr:'J’y vais, planche sous le bras',en:'Off to surf, board under my arm',s:{b:2,c:1}},
-  {i:'/jeu/dessins/riz.svg',fr:'Un café face aux rizières',en:'Coffee facing the rice fields',s:{n:2,j:1}}]},
+  {i:'/jeu/3d/surf.webp',fr:'J’y vais, planche sous le bras',en:'Off to surf, board under my arm',s:{b:2,c:1}},
+  {i:'/jeu/3d/riz.webp',fr:'Un café face aux rizières',en:'Coffee facing the rice fields',s:{n:2,j:1}}]},
  {fr:'Ta plage, elle ressemble à quoi ?',en:'What does your beach look like?',o:[
-  {i:'/jeu/dessins/falaise.svg',fr:'Au pied des falaises',en:'At the foot of the cliffs',s:{b:2,j:1}},
-  {i:'/jeu/dessins/tanahlot.svg',fr:'Un temple et le soleil qui se couche',en:'A temple and the setting sun',s:{n:2,c:1}}]},
+  {i:'/jeu/3d/falaise.webp',fr:'Au pied des falaises',en:'At the foot of the cliffs',s:{b:2,j:1}},
+  {i:'/jeu/3d/tanahlot.webp',fr:'Un temple et le soleil qui se couche',en:'A temple and the setting sun',s:{n:2,c:1}}]},
  {fr:'On mange quoi à midi ?',en:'What’s for lunch?',o:[
-  {i:'/jeu/dessins/bowl.svg',fr:'Un bowl dans un café',en:'A bowl in a café',s:{c:2,b:1}},
-  {i:'/jeu/dessins/nasi.svg',fr:'Riz et sambal qui pique, au warung',en:'Rice and hot sambal at a warung',s:{j:2,n:1}}]},
+  {i:'/jeu/3d/bowl.webp',fr:'Un bowl dans un café',en:'A bowl in a café',s:{c:2,b:1}},
+  {i:'/jeu/3d/nasi.webp',fr:'Riz et sambal qui pique, au warung',en:'Rice and hot sambal at a warung',s:{j:2,n:1}}]},
  {fr:'Et le soir ?',en:'And in the evening?',o:[
-  {i:'/jeu/dessins/soir.svg',fr:'Du monde, de la musique, un verre',en:'People, music, a drink',s:{c:2,b:1}},
-  {i:'/jeu/dessins/yv1.svg',fr:'Un plongeon et les grillons',en:'A dip and the crickets',s:{n:2,j:1}}]},
+  {i:'/jeu/3d/soir.webp',fr:'Du monde, de la musique, un verre',en:'People, music, a drink',s:{c:2,b:1}},
+  {i:'/jeu/3d/yv1.webp',fr:'Un plongeon et les grillons',en:'A dip and the crickets',s:{n:2,j:1}}]},
  {fr:'Tu bouges comment ?',en:'How do you get around?',o:[
-  {i:'/jeu/dessins/scooter.svg',fr:'En scooter, on verra bien',en:'By scooter, we’ll see where it goes',s:{c:2,b:1}},
-  {i:'/jeu/dessins/chauffeur.svg',fr:'Un chauffeur, et je regarde dehors',en:'With a driver, looking out the window',s:{n:1,j:2}}]},
+  {i:'/jeu/3d/scooter.webp',fr:'En scooter, on verra bien',en:'By scooter, we’ll see where it goes',s:{c:2,b:1}},
+  {i:'/jeu/3d/chauffeur.webp',fr:'Un chauffeur, et je regarde dehors',en:'With a driver, looking out the window',s:{n:1,j:2}}]},
  {fr:'Ta maison à Bali ?',en:'Your home in Bali?',o:[
-  {i:'/jeu/dessins/sv3.svg',fr:'Une grande piscine pour toute la bande',en:'A big pool for the whole gang',s:{b:3,c:1}},
-  {i:'/jeu/dessins/rj1.svg',fr:'Un jardin plein de fleurs, au calme',en:'A quiet garden full of flowers',s:{j:3,n:2}}]}
+  {i:'/jeu/3d/sv3.webp',fr:'Une grande piscine pour toute la bande',en:'A big pool for the whole gang',s:{b:3,c:1}},
+  {i:'/jeu/3d/rj1.webp',fr:'Un jardin plein de fleurs, au calme',en:'A quiet garden full of flowers',s:{j:3,n:2}}]}
 ];
 const R={
- b:{u:'suma',v:'SUMA Bali',vi:'/jeu/dessins/sv3.svg',fr:['Balangan','Les falaises et les vagues','Une plage entre deux falaises, le surf à Bingin et Padang Padang, et le coucher de soleil tous les soirs. Tu veux la mer et tes amis pas loin.','5 chambres autour d’une grande piscine'],en:['Balangan','Cliffs and waves','A beach between two cliffs, surf at Bingin and Padang Padang, and a sunset every evening. You want the sea, and your friends close by.','5 bedrooms around a big pool']},
- n:{u:'yuga',v:'YUGA Bali',vi:'/jeu/dessins/yv1.svg',fr:['Nyanyi','Les rizières et le silence','Du vert partout, une plage de sable noir et le temple de Tanah Lot pas loin. Ici, le bruit le plus fort, c’est les grenouilles.','4 chambres, piscine, au bord des rizières'],en:['Nyanyi','Rice fields and silence','Green everywhere, a black sand beach, and Tanah Lot temple close by. The loudest thing around here is the frogs.','4 bedrooms, pool, next to the rice fields']},
- j:{u:'rumah-jambu',v:'Rumah Jambu',vi:'/jeu/dessins/rj1.svg',fr:['Balangan, côté jardin','Le Bali tranquille','Tu préfères le warung du coin au restaurant à la mode, et un jardin à une foule. La plage est là quand tu en as envie.','2 chambres, un grand jardin, animaux acceptés'],en:['Balangan, the garden side','Easy-going Bali','You’d pick the local warung over the trendy restaurant, and a garden over a crowd. The beach is there when you feel like it.','2 bedrooms, a big garden, pets welcome']},
- c:{u:'yuga',v:'YUGA Bali',vi:'/jeu/dessins/yv1.svg',fr:['Canggu','Les cafés, le surf et la fête','Un bowl le matin, une session de surf, un verre le soir. Le truc : dormir un peu à l’écart, à Nyanyi, à un quart d’heure de là.','4 chambres et une piscine, au calme'],en:['Canggu','Cafés, surf and nights out','A bowl in the morning, a surf, a drink at night. The trick: sleep just outside, in Nyanyi, fifteen minutes away.','4 bedrooms and a pool, away from the noise']}
+ b:{u:'suma',v:'SUMA Bali',vi:'/jeu/3d/sv3.webp',fr:['Balangan','Les falaises et les vagues','Une plage entre deux falaises, le surf à Bingin et Padang Padang, et le coucher de soleil tous les soirs. Tu veux la mer et tes amis pas loin.','5 chambres autour d’une grande piscine'],en:['Balangan','Cliffs and waves','A beach between two cliffs, surf at Bingin and Padang Padang, and a sunset every evening. You want the sea, and your friends close by.','5 bedrooms around a big pool']},
+ n:{u:'yuga',v:'YUGA Bali',vi:'/jeu/3d/yv1.webp',fr:['Nyanyi','Les rizières et le silence','Du vert partout, une plage de sable noir et le temple de Tanah Lot pas loin. Ici, le bruit le plus fort, c’est les grenouilles.','4 chambres, piscine, au bord des rizières'],en:['Nyanyi','Rice fields and silence','Green everywhere, a black sand beach, and Tanah Lot temple close by. The loudest thing around here is the frogs.','4 bedrooms, pool, next to the rice fields']},
+ j:{u:'rumah-jambu',v:'Rumah Jambu',vi:'/jeu/3d/rj1.webp',fr:['Balangan, côté jardin','Le Bali tranquille','Tu préfères le warung du coin au restaurant à la mode, et un jardin à une foule. La plage est là quand tu en as envie.','2 chambres, un grand jardin, animaux acceptés'],en:['Balangan, the garden side','Easy-going Bali','You’d pick the local warung over the trendy restaurant, and a garden over a crowd. The beach is there when you feel like it.','2 bedrooms, a big garden, pets welcome']},
+ c:{u:'yuga',v:'YUGA Bali',vi:'/jeu/3d/yv1.webp',fr:['Canggu','Les cafés, le surf et la fête','Un bowl le matin, une session de surf, un verre le soir. Le truc : dormir un peu à l’écart, à Nyanyi, à un quart d’heure de là.','4 chambres et une piscine, au calme'],en:['Canggu','Cafés, surf and nights out','A bowl in the morning, a surf, a drink at night. The trick: sleep just outside, in Nyanyi, fifteen minutes away.','4 bedrooms and a pool, away from the noise']}
 };
 const T={
 fr:{title:'Quel Bali est fait pour toi ?',other:'Voir les autres jeux',sub:'6 questions en images. À la fin, ton coin de Bali et la villa qui va avec.',play:'C’est parti',yours:'Ton Bali, c’est',base:'Ta base là-bas',story:'Partager en story',help:'Appuie longtemps sur l’image pour l’enregistrer, puis ajoute-la à ta story.',friend:'Copier le lien pour un ami',done:'Copié, colle-le dans WhatsApp',again:'Recommencer',back:'Question précédente',fine:'Les villas dessinées sont les nôtres : les vraies photos sont sur le site.',mine:'Mon Bali, c’est',you:'Et toi ?',msg:n=>`Mon Bali, c’est ${n}. Et toi ?\n${GAME_URL}`},
@@ -139,7 +139,7 @@ async function makeStory(k){
  const n=++job;blob=null;$('story').disabled=true;
  try{
   const L=T[l],w=R[k][l],F='"Cormorant Garamond",Georgia,serif',c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
-  const [p]=await Promise.all([img(`/jeu/dessins/res-${k}.jpg`),document.fonts.load('600 100px "Cormorant Garamond"'),document.fonts.load('400 40px Jost'),document.fonts.load('500 40px Jost')]);
+  const [p]=await Promise.all([img(`/jeu/3d/res-${k}.webp`),document.fonts.load('600 100px "Cormorant Garamond"'),document.fonts.load('400 40px Jost'),document.fonts.load('500 40px Jost')]);
   x.drawImage(p,0,0,1080,1920);
   {const v=x.createLinearGradient(0,0,0,900);v.addColorStop(0,'#1d0f25b0');v.addColorStop(1,'#1d0f2500');x.fillStyle=v;x.fillRect(0,0,1080,900)}
   Fete.feux(x,[[850,330,240,0,'double'],[560,560,190,3,'fleur'],[200,620,180,2,'']],'petale',18,60,980);
@@ -171,7 +171,7 @@ function draw(){
   const n=Q[i+1];if(n)n.o.forEach(o=>{new Image().src=o.i});
  }
  if(v==='end'){
-  const k=win(a),r=R[k],w=r[l];$('him').src=`/jeu/dessins/res-${k}.jpg`;$('rt').textContent=w[0];$('rp').textContent=w[2];
+  const k=win(a),r=R[k],w=r[l];$('him').src=`/jeu/3d/res-${k}.webp`;$('rt').textContent=w[0];$('rp').textContent=w[2];
   $('vi').src=r.vi;$('vn').textContent=r.v;$('vd').textContent=w[3];$('villa').href='/'+(l==='fr'?'fr/':'')+'villas/'+r.u+'/';
   $('friend').textContent=L.friend;$('txt').hidden=$('prev').hidden=$('help').hidden=true;makeStory(k);
  }
@@ -185,7 +185,7 @@ $('start').onclick=$('again').onclick=begin;
 $('back').onclick=()=>{if(busy)return;if(a.length)a.pop();else v='home';draw()};
 $('lang').onclick=()=>{if(busy)return;l=l==='fr'?'en':'fr';draw()};
 $('story').onclick=async()=>{
- const show=()=>{$('prev').src=blob?URL.createObjectURL(blob):`/jeu/dessins/res-${win(a)}.jpg`;$('prev').hidden=$('help').hidden=false;$('prev').scrollIntoView({block:'center'})};
+ const show=()=>{$('prev').src=blob?URL.createObjectURL(blob):`/jeu/3d/res-${win(a)}.webp`;$('prev').hidden=$('help').hidden=false;$('prev').scrollIntoView({block:'center'})};
  if(!blob)return show();
  const f=new File([blob],'mon-bali-unaya.jpg',{type:'image/jpeg'});
  if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}

@@ -5,7 +5,7 @@
 <title>Devine le prix à Bali</title>
 <meta name="description" content="5 places in Bali, 5 prices to find. How close can you get?">
 <link rel="canonical" href="https://unayabali.com/jeu/prix/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Unaya Bali"><meta property="og:title" content="Guess the price in Bali"><meta property="og:description" content="5 places in Bali, 5 prices to find. How close can you get?"><meta property="og:url" content="https://unayabali.com/jeu/prix/"><meta property="og:image" content="https://unayabali.com/jeu/partage/prix.jpg?v=3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Unaya Bali"><meta property="og:title" content="Guess the price in Bali"><meta property="og:description" content="5 places in Bali, 5 prices to find. How close can you get?"><meta property="og:url" content="https://unayabali.com/jeu/prix/"><meta property="og:image" content="https://unayabali.com/jeu/partage/prix.jpg?v=4"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="darkreader-lock">
 <link rel="icon" href="/assets/logos/symbole.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -35,7 +35,7 @@ button:active,a.btn:active{transform:scale(.98)}
 
 <style>
 #home{position:relative;justify-content:flex-end;isolation:isolate;overflow:hidden}
-#home>img{position:absolute;inset:0;width:100%;height:66%;object-fit:cover;object-position:50% 0;z-index:-2}
+#home img{position:absolute;inset:0;width:100%;height:66%;object-fit:cover;object-position:50% 0;z-index:-2}
 #home::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#2b1b2700 47%,#2b1b27 66%)}
 .logo{position:absolute;top:18px;left:18px;display:flex;align-items:center;gap:10px;font:600 21px "Cormorant Garamond",Georgia,serif;letter-spacing:.2em;background:#2b1b27cc;padding:8px 14px 8px 12px;border-radius:24px}
 .logo svg{height:26px}
@@ -44,7 +44,7 @@ button:active,a.btn:active{transform:scale(.98)}
 .intro small{font-size:15px;color:var(--mute)}
 </style>
 <main id="home" class="view">
-  <img src="/jeu/partage/accueil-prix.svg" alt="">
+  <picture><source media="(min-aspect-ratio:1/1)" srcset="/jeu/3d/accueil-prix-l.webp"><img src="/jeu/3d/accueil-prix.webp" alt=""></picture>
   <div class="logo"><svg viewBox="17.5 11.5 65 75" aria-hidden="true"><g fill="none" stroke="#D2A48C" stroke-linecap="round"><path d="M20 14V54A30 30 0 0 0 80 54V14" stroke-width="5"/><path d="M34 14V53A16 16 0 0 0 66 53V14" stroke-width="2.4"/></g><circle cx="50" cy="30" r="5" fill="#D2A48C"/></svg>UNAYA</div>
   <div class="intro">
     <h1 data-t="title"></h1>
@@ -181,10 +181,10 @@ let raf=0,shown=-1;
 
 function photos(){
  const r=R[st.i];if(shown===st.i)return;shown=st.i;
- $('strip').innerHTML=r.k.map(k=>`<img src="/jeu/dessins/${k}.svg" alt="">`).join('');$('strip').scrollLeft=0;
+ $('strip').innerHTML=r.k.map(k=>`<img src="/jeu/3d/${k}.webp" alt="">`).join('');$('strip').scrollLeft=0;
  $('dots').innerHTML=r.k.length>1?r.k.map((_,j)=>`<i class="${j?'':'on'}"></i>`).join(''):'';
  $('prev').hidden=true;$('next').hidden=r.k.length<2;
- const n=R[st.i+1];if(n)n.k.forEach(k=>{new Image().src=`/jeu/dessins/${k}.svg`});
+ const n=R[st.i+1];if(n)n.k.forEach(k=>{new Image().src=`/jeu/3d/${k}.webp`});
 }
 function guess(){const v=val(st.x);$('big').textContent=rp(v);$('s').setAttribute('aria-valuetext',rp(v))}
 let blob=null,job=0;
@@ -217,7 +217,7 @@ function draw(anim){
  if(st.v==='end'){
   const s=sum(),k=s>=4500?0:s>=3700?1:s>=2700?2:3;
   $('total').textContent=num(s);$('rank').textContent=L.rank[k][0];$('rankp').textContent=L.rank[k][1];$('share').textContent=L.share;$('txt').hidden=$('prev').hidden=$('help').hidden=true;makeStory();
-  $('rows').innerHTML=R.map((r,i)=>`<a class="row" target="_blank" rel="noopener" href="${url('villas/'+r.u+'/')}"><img src="/jeu/dessins/${r.k[0]}.svg" alt=""><div><strong>${r[st.l][2]}</strong><span>${rp(r.p)}</span></div><em>+${num(pts(st.g[i],r.p))}</em></a>`).join('');
+  $('rows').innerHTML=R.map((r,i)=>`<a class="row" target="_blank" rel="noopener" href="${url('villas/'+r.u+'/')}"><img src="/jeu/3d/${r.k[0]}.webp" alt=""><div><strong>${r[st.l][2]}</strong><span>${rp(r.p)}</span></div><em>+${num(pts(st.g[i],r.p))}</em></a>`).join('');
  }
  save();
 }
