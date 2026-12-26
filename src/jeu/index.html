@@ -5,7 +5,7 @@
 <title>Les jeux d’UNAYA à Bali</title>
 <meta name="description" content="Nine quick games about Bali, on your phone. Free, no app, no sign-up.">
 <link rel="canonical" href="https://unayabali.com/jeu/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Unaya Bali"><meta property="og:title" content="Nine quick games about Bali"><meta property="og:description" content="On your phone, free, no app, no sign-up."><meta property="og:url" content="https://unayabali.com/jeu/"><meta property="og:image" content="https://unayabali.com/jeu/partage/jeux.jpg?v=4"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Unaya Bali"><meta property="og:title" content="Nine quick games about Bali"><meta property="og:description" content="On your phone, free, no app, no sign-up."><meta property="og:url" content="https://unayabali.com/jeu/"><meta property="og:image" content="https://unayabali.com/jeu/partage/jeux.jpg?v=5"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="darkreader-lock">
 <link rel="icon" href="/assets/logos/symbole.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -62,17 +62,17 @@ const $=i=>document.getElementById(i);
 const J=['prix','bali','scooter','scooter-2','vague','vrai-faux','ma-villa','singe','annonce'];
 const T={
 fr:{t:'Les jeux d’UNAYA à Bali',h:'On joue à Bali ?',p:'Neuf petits jeux sur ton téléphone. Gratuits, sans appli, sans inscription.',
- j:[['Devine le prix','5 villas, 5 prix à trouver'],['Quel Bali est fait pour toi ?','6 questions en images'],['Scooter Bali','Évite les chiens, attrape les cocos'],['Scooter Bali 2','La même route, cette fois en 3D'],['La vague de Balangan','Surfe d’un seul doigt'],['Vrai ou faux ?','10 affirmations sur Bali'],['Gère ta villa','12 mois, un imprévu par mois'],['Le singe d’Uluwatu','Il a pris tes lunettes'],['Trouve l’erreur','7 erreurs dans une annonce de villa']],
+ j:[['Devine le prix','5 villas, 5 prix à trouver'],['Quel Bali est fait pour toi ?','6 questions en images'],['Scooter Bali','Évite les chiens, attrape les cocos'],['Scooter Bali 2','Les vraies routes de nos villas, en 3D'],['La vague de Balangan','Surfe d’un seul doigt'],['Vrai ou faux ?','10 affirmations sur Bali'],['Gère ta villa','12 mois, un imprévu par mois'],['Le singe d’Uluwatu','Il a pris tes lunettes'],['Trouve l’erreur','7 erreurs dans une annonce de villa']],
  q:'C’est qui, UNAYA ?',qp:'On s’occupe de villas à Bali, à Balangan et à Nyanyi. Les jeux, c’est pour le plaisir.',v:'Voir nos villas',o:'Tu as une villa à Bali ?'},
 en:{t:'UNAYA’s Bali games',h:'Fancy a game in Bali?',p:'Nine quick games on your phone. Free, no app, no sign-up.',
- j:[['Guess the price','5 villas, 5 prices to find'],['Which Bali is made for you?','6 questions in pictures'],['Scooter Bali','Dodge the dogs, catch the coconuts'],['Scooter Bali 2','Same road, now in 3D'],['The Balangan wave','Surf with one finger'],['True or false?','10 statements about Bali'],['Run your villa','12 months, one surprise a month'],['The Uluwatu monkey','He took your sunglasses'],['Spot the mistake','7 mistakes in a villa listing']],
+ j:[['Guess the price','5 villas, 5 prices to find'],['Which Bali is made for you?','6 questions in pictures'],['Scooter Bali','Dodge the dogs, catch the coconuts'],['Scooter Bali 2','The real roads to our villas, in 3D'],['The Balangan wave','Surf with one finger'],['True or false?','10 statements about Bali'],['Run your villa','12 months, one surprise a month'],['The Uluwatu monkey','He took your sunglasses'],['Spot the mistake','7 mistakes in a villa listing']],
  q:'Who’s UNAYA?',qp:'We look after villas in Bali, in Balangan and Nyanyi. The games are just for fun.',v:'See our villas',o:'Do you own a villa in Bali?'}
 };
 let l=/^fr/i.test(navigator.language)?'fr':'en';
 function draw(){const L=T[l],b=l==='fr'?'/fr':'';document.documentElement.lang=l;document.title=L.t;
  for(const e of document.querySelectorAll('[data-t]'))e.textContent=L[e.dataset.t];
  $('lang').textContent=l==='fr'?'EN':'FR';$('lang').setAttribute('aria-label',l==='fr'?'Switch to English':'Passer en français');
- $('g').innerHTML=J.map((k,i)=>`<a href="/jeu/${k}/"><img src="/jeu/partage/c-${k}.jpg?v=3" alt="" width="480" height="636"><div><h2>${L.j[i][0]}</h2><p>${L.j[i][1]}</p></div></a>`).join('');
+ $('g').innerHTML=J.map((k,i)=>`<a href="/jeu/${k}/"><img src="/jeu/partage/c-${k}.jpg?v=4" alt="" width="480" height="636"><div><h2>${L.j[i][0]}</h2><p>${L.j[i][1]}</p></div></a>`).join('');
  $('home').href=b+'/';$('v').href=b+'/villas/';$('o').href=l==='fr'?'/fr/proprietaires/confier-ma-villa/':'/owners/list-your-villa/'}
 $('lang').onclick=()=>{l=l==='fr'?'en':'fr';draw()};draw();
 }
