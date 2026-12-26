@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Le ménage parfait</title>
+<meta name="description" content="Guests arrive in 60 seconds. Can you spot everything that’s wrong?">
+<link rel="canonical" href="https://unayabali.com/jeu/menage/">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Unaya Bali"><meta property="og:title" content="Guest-ready"><meta property="og:description" content="Guests arrive in 60 seconds. Can you spot everything that’s wrong?"><meta property="og:url" content="https://unayabali.com/jeu/menage/">
+<meta name="darkreader-lock">
+<link rel="icon" href="/assets/logos/symbole.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+@font-face{font-family:'Cormorant Garamond';font-weight:600;font-display:swap;src:url(/assets/fonts/cormorant-garamond-v21-latin-600.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:400;font-display:swap;src:url(/assets/fonts/jost-v20-latin-regular.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:500 600;font-display:swap;src:url(/assets/fonts/jost-v20-latin-500.woff2) format('woff2')}
+:root{color-scheme:dark;--aub:#3f2a3a;--deep:#2b1b27;--or:#d2a48c;--perle:#f7f2ee;--mute:#cdbcc4;--vert:#2f7a55;--rouge:#c2402a}
+*{box-sizing:border-box;min-width:0}
+html{height:100%}
+body{margin:0;min-height:100%;position:relative;background:var(--deep);color:var(--perle);font:17px/1.45 Jost,"Avenir Next",sans-serif;overflow-x:clip}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.06;margin:0;text-wrap:balance}
+h1:focus,h2:focus{outline:0}
+p,ul{margin:0;text-wrap:pretty}
+button,.btn{font:500 18px/1.2 Jost,sans-serif;min-height:54px;padding:16px 22px;border:0;border-radius:27px;cursor:pointer;text-align:center;text-decoration:none;display:block;width:100%;touch-action:manipulation;color:inherit}
+.main{background:var(--or);color:var(--deep)}
+.ghost{background:none;color:var(--perle);box-shadow:inset 0 0 0 1.5px #ffffff66}
+.main:active,.ghost:active{transform:scale(.98)}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+[hidden]{display:none!important}
+.fine{font-size:15px;color:var(--mute)}
+#lang{position:absolute;z-index:4;top:12px;right:12px;width:auto;min-height:44px;padding:8px 16px;font-size:15px;background:#2b1b27cc;color:var(--perle)}
+.logo{position:absolute;z-index:2;top:12px;left:16px;height:44px;display:flex;align-items:center;gap:10px;font:600 21px "Cormorant Garamond",Georgia,serif;letter-spacing:.2em;background:#2b1b27cc;padding:0 14px 0 12px;border-radius:24px}
+.logo svg{height:26px}
+.wrap{max-width:560px;width:100%;margin:0 auto;padding:0 22px 34px;display:grid;gap:16px}
+#home{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+#shot{position:relative;flex:1 1 0;min-height:280px;overflow:hidden;background:#efdcc6}
+#shot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#shot::after{content:"";position:absolute;inset:0;background:linear-gradient(#2b1b2700 62%,#2b1b27)}
+#home h1{font-size:clamp(46px,13.5vw,70px);margin-top:-4px}
+
+#play{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--deep);user-select:none;-webkit-user-select:none}
+#bar{position:relative;z-index:3;background:var(--deep);padding:calc(8px + env(safe-area-inset-top)) 14px 8px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+#rm{font-size:16px;line-height:1.2}#rm b{display:block;font-weight:500}#rm small{font-size:15px;color:var(--mute);font-variant-numeric:tabular-nums}
+#clk{font:600 46px/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums tabular-nums;min-width:1.4em;text-align:center}
+#clk.vite{color:#ff9a7a}#clk.moins{animation:moins .5s}
+@keyframes moins{30%{transform:scale(1.35);color:#ff7a5c}}
+#snd{grid-column:3;justify-self:end;width:auto;min-height:44px;padding:8px 16px;font-size:16px;background:var(--aub)}#snd[aria-pressed=false]{color:var(--mute);text-decoration:line-through}
+#tps{position:absolute;left:0;right:0;bottom:-5px;height:5px;background:#ffffff26}#tps i{display:block;height:100%;background:var(--or);transform-origin:0 0}
+#sc3{flex:1;min-height:0;position:relative;overflow:hidden;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#sc3>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:entre .45s cubic-bezier(.2,.8,.3,1)}
+@keyframes entre{from{transform:translateX(9%);opacity:0}}
+.it{transform-box:fill-box;transform-origin:50% 60%}.it.pop{animation:pop .5s}
+@keyframes pop{35%{transform:scale(1.14)}}
+.it:focus{outline:0}.it:focus-visible .foc{stroke:#2b1b27}
+.non{animation:non .35s}@keyframes non{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.goutte{animation:goutte 1.1s infinite ease-in;transform-box:fill-box}@keyframes goutte{70%{transform:translateY(18px);opacity:1}100%{transform:translateY(22px);opacity:0}}
+.fx{pointer-events:none}.fx circle.r{animation:rond .7s forwards;transform-box:fill-box;transform-origin:center}@keyframes rond{from{transform:scale(.3)}to{transform:scale(1.5);opacity:0}}
+.fx .v{animation:val .35s cubic-bezier(.3,1.7,.5,1);transform-box:fill-box;transform-origin:center}@keyframes val{from{transform:scale(0)}}
+.aide{animation:aide 1.3s 3;transform-box:fill-box;transform-origin:center;opacity:0}@keyframes aide{0%{opacity:0;transform:scale(1.5)}40%{opacity:.95}100%{opacity:0;transform:scale(.8)}}
+#toast{position:absolute;z-index:5;left:14px;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:480px;margin:auto;background:var(--deep);border-radius:16px;padding:12px 16px;box-shadow:0 8px 30px #2b1b2799;animation:up .22s;pointer-events:none;display:flex;gap:12px;align-items:center}
+#toast b{font-weight:500;color:#ff9a7a;white-space:nowrap}
+@keyframes up{from{transform:translateY(40%);opacity:0}}
+#carte{position:absolute;inset:0;z-index:6;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;background:#2b1b27d9;padding:24px;animation:fondu .25s}
+@keyframes fondu{from{opacity:0}}
+#carte h2{font-size:clamp(44px,12.5vw,64px)}#carte p{font-size:19px}
+#sheet{position:absolute;z-index:6;left:0;right:0;bottom:0;max-width:620px;margin:auto;background:var(--deep);border-radius:22px 22px 0 0;padding:20px 22px calc(20px + env(safe-area-inset-bottom));display:grid;gap:10px;box-shadow:0 -14px 44px #2b1b2788;animation:up .3s}
+#sheet h2{font-size:32px}
+
+#end{padding-top:72px}
+#sc{font:600 clamp(80px,25vw,116px)/.85 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;color:var(--or)}
+#end h1{font-size:clamp(40px,11.5vw,56px)}
+.avis{background:var(--perle);color:var(--deep);border-radius:18px;padding:17px 18px;display:grid;gap:8px}
+.avis small{font-size:15px;color:#6b5762}
+.et{position:relative;width:max-content;font-size:27px;line-height:1;letter-spacing:3px;color:#d9ccd2}.et i{position:absolute;inset:0 auto 0 0;overflow:hidden;white-space:nowrap;font-style:normal;color:#c98a2b}
+.lg{display:flex;align-items:center;gap:12px}.lg b{font:600 30px/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums}
+#end h2.s{font-size:31px;margin-top:8px}
+#list{list-style:none;padding:0;display:grid;gap:14px}
+#list li{display:grid;grid-template-columns:26px 1fr;gap:11px}#list b{font-weight:500;display:block}#list span{color:var(--mute)}
+#list li::before{content:"";width:24px;height:24px;border-radius:7px;box-shadow:inset 0 0 0 2px var(--or);margin-top:1px}
+.cta{background:var(--or);color:var(--deep);border-radius:18px;padding:20px 18px;display:grid;gap:12px}
+.cta h2{font-size:34px}.cta .btn{background:var(--deep);color:var(--perle)}
+.cta a.t{color:var(--deep);text-align:center;min-height:44px;display:grid;place-items:center;text-underline-offset:4px}
+#txt{width:100%;font:16px/1.4 Jost,sans-serif;background:var(--aub);color:var(--perle);border:0;border-radius:12px;padding:12px;height:100px;resize:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;transition:none!important}.aide{animation:none!important;opacity:.9}}
+</style>
+</head>
+<body>
+<button id="lang" type="button"></button>
+<main id="home">
+  <div id="shot" aria-hidden="true"></div>
+  <div class="logo"><svg viewBox="17.5 11.5 65 75" aria-hidden="true"><g fill="none" stroke="#D2A48C" stroke-linecap="round"><path d="M20 14V54A30 30 0 0 0 80 54V14" stroke-width="5"/><path d="M34 14V53A16 16 0 0 0 66 53V14" stroke-width="2.4"/></g><circle cx="50" cy="30" r="5" fill="#D2A48C"/></svg>UNAYA</div>
+  <div class="wrap"><h1 data-t="title"></h1><p data-t="sub"></p><button id="start" class="main" type="button" data-t="play"></button><button id="train" class="ghost" type="button" data-t="train"></button><p class="fine" data-t="rule"></p></div>
+</main>
+<main id="play" hidden>
+  <div id="bar"><div id="rm"><b id="rn"></b><small id="rc" role="status"></small></div><div id="clk" role="timer"></div><button id="snd" type="button" aria-pressed="true" data-t="snd"></button><div id="tps"><i></i></div></div>
+  <div id="sc3"></div>
+  <div id="toast" role="status" hidden></div>
+  <div id="carte" role="status" hidden><h2 id="c1"></h2><p id="c2"></p></div>
+  <div id="sheet" role="dialog" aria-labelledby="sh" hidden><h2 id="sh" tabindex="-1"></h2><p id="sf"></p><button id="next" class="main" type="button" data-t="tn"></button></div>
+</main>
+<main id="end" hidden><div class="wrap">
+  <p id="sc"></p><h1 id="et" tabindex="-1"></h1><p id="es"></p>
+  <div id="avis"><p class="fine" data-t="rv" style="margin-bottom:8px"></p><div class="avis"><div class="lg"><div class="et" aria-hidden="true">★★★★★<i id="st">★★★★★</i></div><b id="nb"></b></div><p id="av"></p><small data-t="rev"></small></div></div>
+  <button id="again" class="main" type="button" data-t="again"></button>
+  <button id="share" class="ghost" type="button"></button><textarea id="txt" readonly hidden></textarea>
+  <div id="ms"><h2 class="s" id="lh"></h2><ul id="list" style="margin-top:14px"></ul></div>
+  <div class="cta" id="cta"><h2 data-t="cta"></h2><p data-t="ctp"></p><a id="wa" class="btn" target="_blank" rel="noopener" data-t="ctw"></a><a id="fo" class="t" data-t="ctl"></a></div>
+  <a class="btn ghost" href="/jeu/" data-t="gx"></a>
+</div></main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const GAME_URL='https://unayabali.com/jeu/menage/',WA='6285190211324',TEMPS=60;
+// n = ce qui cloche · f = ce qu'on fait · a = ce que le client aurait écrit
+const E={
+clim:{fr:['La clim goutte','Nettoyer le filtre et le tuyau, puis la laisser tourner 10 minutes.','La clim a goutté toute la nuit à côté du lit.'],en:['The AC is dripping','Clean the filter and the drain, then let it run for 10 minutes.','The AC dripped next to the bed all night.'],id:['AC bocor','Bersihkan filter dan selang, lalu nyalakan 10 menit untuk cek.']},
+cadre:{fr:['Le cadre est de travers','Le remettre droit, en se reculant jusqu’à la porte pour vérifier.','Rien de grave, mais le cadre de travers, on ne voyait que ça.'],en:['The picture is crooked','Straighten it, then step back to the door to check.','Small thing, but we couldn’t stop looking at the crooked picture.'],id:['Bingkai miring','Luruskan, lalu lihat lagi dari pintu.']},
+rideau:{fr:['Le rideau est décroché','Raccrocher les anneaux, puis ouvrir et fermer une fois.','Le rideau pendait. À 6 heures, il faisait grand jour dans la chambre.'],en:['The curtain has come off its rings','Hook it back on, then open and close it once.','The curtain was hanging off. Broad daylight in the room at 6 am.'],id:['Gorden lepas','Pasang lagi ringnya, lalu buka dan tutup sekali.']},
+lampe:{fr:['La lampe est grillée','Allumer toutes les lampes, une par une. Garder des ampoules d’avance.','Pas de lumière pour lire de mon côté du lit.'],en:['The lamp is dead','Switch on every lamp, one by one. Keep spare bulbs.','No light to read by on my side of the bed.'],id:['Lampu mati','Nyalakan semua lampu satu per satu. Siapkan bohlam cadangan.']},
+verre:{fr:['Un verre sale','Laver tous les verres, même ceux qui ont l’air propres.','Il y avait encore du rouge à lèvres sur le verre.'],en:['A dirty glass','Wash every glass, even the ones that look clean.','There was still lipstick on the glass.'],id:['Gelas kotor','Cuci semua gelas, juga yang kelihatan bersih.']},
+cheveu:{fr:['Un cheveu sur l’oreiller','Changer la taie, et regarder le lit de tout près, à la lumière.','Un cheveu sur mon oreiller. On n’a plus regardé que ça.'],en:['A hair on the pillow','Change the pillowcase, and check the bed up close, in good light.','There was a hair on my pillow. After that, it’s all we could see.'],id:['Rambut di bantal','Ganti sarung bantal. Periksa kasur dari dekat dengan lampu menyala.']},
+chaussette:{fr:['Une chaussette sous le lit','Se baisser et regarder sous chaque lit, avec la lampe du téléphone.','On a trouvé la chaussette de quelqu’un d’autre sous le lit.'],en:['A sock under the bed','Get down and look under every bed, with your phone light.','We found somebody else’s sock under the bed.'],id:['Kaus kaki di bawah kasur','Lihat ke bawah setiap kasur dengan senter HP.']},
+drap:{fr:['Le drap est mal bordé','Tendre et rentrer le drap des quatre côtés.','Le lit avait l’air fait à moitié.'],en:['The sheet isn’t tucked in','Pull it tight and tuck in all four sides.','The bed looked half made.'],id:['Seprai belum rapi','Tarik dan selipkan seprai di keempat sisi.']},
+tache:{fr:['Une tache sur la couette','Changer la housse tout de suite. Une tache, ça ne se cache pas sous un coussin.','Il y avait une tache sur la couette. On a dormi sans.'],en:['A stain on the duvet','Change the cover right away. You don’t hide a stain under a cushion.','There was a stain on the duvet. We slept without it.'],id:['Noda di selimut','Ganti langsung. Jangan ditutup dengan bantal.']},
+poubelle:{fr:['La poubelle est pleine','Vider toutes les poubelles, et passer un chiffon dedans.','La poubelle des clients d’avant était encore pleine.'],en:['The bin is full','Empty every bin and wipe the inside.','The bin was still full from the last guests.'],id:['Tempat sampah penuh','Kosongkan semua tempat sampah dan lap bagian dalamnya.']},
+ampoule:{fr:['Une ampoule grillée','Allumer partout avant de partir. Une ampoule morte, on la change le jour même.','Une ampoule sur trois ne marchait pas dans la salle de bain.'],en:['A dead bulb','Switch everything on before you leave. Change a dead bulb the same day.','One of the bathroom lights didn’t work.'],id:['Bohlam mati','Nyalakan semua sebelum pulang. Ganti hari itu juga.']},
+miroir:{fr:['Des traces sur le miroir','Essuyer au chiffon sec, et regarder de côté pour voir les traces.','La main de quelqu’un sur le miroir, bienvenue !'],en:['A handprint on the mirror','Wipe with a dry cloth, then look from the side to catch the marks.','Somebody’s handprint on the mirror. Welcome!'],id:['Bekas tangan di cermin','Lap dengan kain kering, lalu lihat dari samping.']},
+cheveux:{fr:['Des cheveux dans le lavabo','Rincer, essuyer, et vider la bonde.','Des cheveux dans le lavabo. Pas les nôtres.'],en:['Hair in the sink','Rinse, wipe and clear the drain.','Hair in the sink. Not ours.'],id:['Rambut di wastafel','Bilas, lap, dan bersihkan saringannya.']},
+robinet:{fr:['Le robinet goutte','Le fermer et attendre une minute. S’il goutte encore, prévenir la maintenance.','Ploc. Ploc. Ploc. Toute la nuit.'],en:['The tap is dripping','Close it and wait a minute. Still dripping? Tell maintenance.','Drip. Drip. Drip. All night long.'],id:['Keran menetes','Tutup, tunggu satu menit. Kalau masih menetes, lapor ke maintenance.']},
+savon:{fr:['Le savon est vide','Remplir savon et shampoing à chaque départ.','Pas de savon à notre arrivée, à 22 heures.'],en:['The soap is empty','Refill soap and shampoo after every check-out.','No soap when we got there at 10 pm.'],id:['Sabun habis','Isi ulang sabun dan sampo setiap check-out.']},
+papier:{fr:['Plus de papier toilette','Un rouleau neuf en place, et deux d’avance bien visibles.','Plus de papier toilette. On l’a vu trop tard.'],en:['No toilet paper','A new roll in place, and two spares where people can see them.','No toilet paper. We noticed too late.'],id:['Tisu toilet habis','Pasang satu rol baru dan taruh dua cadangan yang mudah terlihat.']},
+cuvette:{fr:['La lunette est relevée','Nettoyer dessous, rincer, et rabaisser.','La lunette des toilettes relevée, première chose qu’on a vue.'],en:['The toilet seat is up','Clean underneath, flush, and put it down.','Toilet seat up. First thing we saw.'],id:['Dudukan toilet terbuka','Bersihkan bagian bawah, siram, lalu tutup.']},
+serviette:{fr:['Une serviette mouillée qui traîne','La mettre au lavage, et poser une serviette sèche, pliée.','La serviette mouillée des clients d’avant était encore là.'],en:['A wet towel left lying around','Send it to the wash and put out a dry, folded one.','The last guests’ wet towel was still there.'],id:['Handuk basah tertinggal','Masukkan ke cucian, ganti dengan handuk kering yang dilipat.']},
+bouchon:{fr:['La baignoire est sale','La frotter jusqu’en haut, rincer, et sécher le bord.','Des coulures sur la baignoire. On s’est passés du bain.'],en:['The bathtub is dirty','Scrub it right up to the rim, rinse, and dry the edge.','Brown streaks on the bathtub. We skipped the bath.'],id:['Bak mandi kotor','Gosok sampai ke tepi, bilas, lalu keringkan.']},
+brosse:{fr:['Une brosse à dents oubliée','La jeter, et regarder dans tous les tiroirs.','Il y avait la brosse à dents de quelqu’un d’autre.'],en:['A forgotten toothbrush','Throw it away, and check every drawer.','There was somebody else’s toothbrush.'],id:['Sikat gigi tertinggal','Buang, lalu periksa semua laci.']},
+porte:{fr:['La porte est restée ouverte','Fermer toutes les portes, et essayer la serrure.','La villa était ouverte quand on est arrivés. Pas rassurant.'],en:['The door was left open','Close every door and test the lock.','The villa was wide open when we arrived. Not reassuring.'],id:['Pintu terbuka','Tutup semua pintu dan coba kuncinya.']},
+applique:{fr:['La lumière de l’entrée est éteinte','L’allumer avant la nuit : les clients arrivent souvent tard.','On a cherché la serrure avec la lampe du téléphone.'],en:['The entrance light is off','Turn it on before dark: guests often arrive late.','We looked for the lock with our phone light.'],id:['Lampu pintu masuk mati','Nyalakan sebelum gelap. Tamu sering datang malam.']},
+parasol:{fr:['Le parasol est cassé','Le retirer tout de suite, il peut tomber sur quelqu’un.','Le parasol penchait. On n’a pas osé s’asseoir dessous.'],en:['The parasol is broken','Take it away at once, it could fall on someone.','The parasol was leaning. We didn’t dare sit under it.'],id:['Payung rusak','Langsung singkirkan, bisa jatuh menimpa orang.']},
+bouteilles:{fr:['Des bouteilles vides','Débarrasser la terrasse, et vérifier derrière les pots de fleurs.','Les bières des clients d’avant étaient encore sur la table.'],en:['Empty bottles','Clear the terrace, and look behind the flower pots.','The last guests’ beers were still on the table.'],id:['Botol kosong','Bersihkan teras, periksa juga di belakang pot bunga.']},
+cendrier:{fr:['Le cendrier est plein','Le vider, le laver, et ramasser les mégots dans l’herbe.','Un cendrier plein comme cadeau de bienvenue.'],en:['The ashtray is full','Empty it, wash it, and pick up the butts in the grass.','A full ashtray as a welcome gift.'],id:['Asbak penuh','Kosongkan, cuci, dan ambil puntung di rumput.']},
+tong:{fr:['Une tong oubliée','La mettre aux objets trouvés, et prévenir les clients partis.','Une seule tong au bord de la piscine. Où est l’autre ?'],en:['A forgotten flip-flop','Put it in lost property and tell the guests who left.','One single flip-flop by the pool. Where’s the other one?'],id:['Sandal tertinggal','Simpan di barang hilang dan kabari tamu yang sudah pulang.']},
+feuilles:{fr:['Des feuilles dans la piscine','Passer l’épuisette le matin, et encore une fois juste avant l’arrivée.','On rêvait de cette piscine. Elle était pleine de feuilles.'],en:['Leaves in the pool','Skim it in the morning, and again just before guests arrive.','We’d been dreaming of that pool. It was full of leaves.'],id:['Daun di kolam','Bersihkan pagi hari, dan sekali lagi sebelum tamu datang.']},
+coussin:{fr:['Un coussin dans l’eau','Le sortir, le faire sécher, et en mettre un sec à la place.','Un des coussins flottait dans la piscine.'],en:['A cushion in the water','Fish it out, let it dry, and put a dry one in its place.','One of the cushions was floating in the pool.'],id:['Bantal di kolam','Angkat, jemur, dan ganti dengan yang kering.']},
+epuisette:{fr:['L’épuisette traîne dans l’eau','La ranger au local, avec les produits, sous clé.','Le matériel de piscine traînait, avec nos enfants autour.'],en:['The pool net was left in the water','Put it away in the store room, locked up with the chemicals.','Pool equipment lying around, with our kids right there.'],id:['Jaring kolam tertinggal','Simpan di gudang bersama bahan kimia, dan kunci.']}};
+// pièges : tout va bien, et on dit pourquoi
+const D={
+fr:{gecko:'Lui, il habite ici. Et il mange les moustiques.',fleurs:'Les fleurs sont fraîches de ce matin.',oreiller:'Cet oreiller est impeccable.',cygne:'Le cygne, c’est fait exprès !',chaussons:'Les chaussons attendent les clients.',orchidee:'L’orchidée va très bien.',pile:'Des serviettes propres, bien pliées.',bougie:'La bougie est là pour l’ambiance.',offrande:'Une offrande, on n’y touche pas.',chat:'Le chat du voisin. Il inspecte aussi.',bouee:'Le flamant fait partie de l’équipe.',ok:'Ça, c’est en ordre.'},
+en:{gecko:'He lives here. And he eats the mosquitoes.',fleurs:'Fresh flowers, picked this morning.',oreiller:'That pillow is spotless.',cygne:'The swan is on purpose!',chaussons:'Slippers, ready for the guests.',orchidee:'The orchid is doing great.',pile:'Clean towels, nicely folded.',bougie:'The candle is there for the mood.',offrande:'An offering. We never touch those.',chat:'The neighbour’s cat. He’s inspecting too.',bouee:'The flamingo is part of the team.',ok:'That one’s fine.'},
+id:{gecko:'Cicak memang tinggal di sini. Dia makan nyamuk.',fleurs:'Bunganya masih segar.',oreiller:'Bantal ini sudah bersih.',cygne:'Angsa handuk memang sengaja!',chaussons:'Sandal kamar sudah siap untuk tamu.',orchidee:'Anggreknya sehat.',pile:'Handuk bersih, sudah dilipat rapi.',bougie:'Lilin untuk suasana.',offrande:'Canang, jangan disentuh.',chat:'Kucing tetangga. Dia juga ikut memeriksa.',bouee:'Flamingo ini bagian dari tim.',ok:'Yang ini sudah beres.'}};
+const T={
+fr:{title:'Le ménage parfait',sub:'Les clients arrivent dans 60 secondes. Touche tout ce qui cloche.',play:'Commencer',train:'S’entraîner sans chrono',rule:'3 pièces. Une fausse alerte coûte 3 secondes.',s:'s',
+ ch:'La chambre',ba:'La salle de bain',te:'La terrasse',go:'Touche ce qu’un client remarquerait',ok:['Chambre prête','Salle de bain prête','Terrasse prête'],nx:'Ensuite : ',ding:'Les clients sont là !',
+ r:['Ils demandent à changer de villa','Il manque un dernier tour','Presque prêt','Prêt à les accueillir','Impeccable'],es:(f,n,t)=>f===n?`Tu as tout vu, avec ${t} seconde${t>1?'s':''} d’avance.`:`Tu as trouvé ${f} problème${f>1?'s':''} sur ${n}.`,
+ rv:'L’avis que tu aurais eu',good:'Tout était impeccable. On a posé les valises et on a plongé dans la piscine.',miss:'Ce que les clients ont vu',all:'La liste à garder',cta:'Ta villa, qui la vérifie avant chaque arrivée ?',ctp:'Si tu n’es pas sur place, on peut le faire pour toi.',ctw:'Nous écrire sur WhatsApp',ctl:'Voir ce qu’on fait pour les propriétaires',wa:'Bonjour, je viens du jeu « Le ménage parfait ». J’ai une villa à Bali et je voudrais en parler.',
+ share:'Défier un ami',done:'C’est copié, colle-le dans ton message',msg:s=>`J’ai eu ${s} étoiles au ménage parfait. Tu fais mieux ? `,again:'Rejouer',gx:'Voir les autres jeux',snd:'Son',tn:'Suivant',tend:'Entraînement terminé',tes:n=>`Tu as vu les ${n} points à vérifier. Essaie maintenant avec le chrono.`,rev:'Alex, à l’instant'},
+en:{title:'Guest-ready',sub:'Guests arrive in 60 seconds. Tap everything that’s wrong.',play:'Start',train:'Practise without the clock',rule:'3 rooms. A false alarm costs 3 seconds.',s:'s',
+ ch:'The bedroom',ba:'The bathroom',te:'The terrace',go:'Tap whatever a guest would notice',ok:['Bedroom ready','Bathroom ready','Terrace ready'],nx:'Next: ',ding:'The guests are here!',
+ r:['They want to change villas','It needed one more round','Almost ready','Ready to welcome them','Spotless'],es:(f,n,t)=>f===n?`You caught everything, with ${t} second${t===1?'':'s'} to spare.`:`You found ${f} of the ${n} problems.`,
+ rv:'The review you’d have got',good:'Everything was spotless. We dropped our bags and jumped in the pool.',miss:'What the guests saw',all:'The list to keep',cta:'Who checks your villa before each arrival?',ctp:'If you’re not there, we can do it for you.',ctw:'Message us on WhatsApp',ctl:'See what we do for owners',wa:'Hello, I just played “Guest-ready”. I have a villa in Bali and I’d like to talk about it.',
+ share:'Challenge a friend',done:'Copied, paste it in your message',msg:s=>`I got ${s} stars at Guest-ready. Can you beat that? `,again:'Play again',gx:'See the other games',snd:'Sound',tn:'Next',tend:'Practice done',tes:n=>`You’ve seen all ${n} things to check. Now try it against the clock.`,rev:'Alex, just now'},
+id:{title:'Siap Terima Tamu',sub:'Tamu datang 60 detik lagi. Sentuh semua yang belum beres.',play:'Mulai',train:'Latihan tanpa waktu',rule:'3 ruangan. Salah sentuh, waktu berkurang 3 detik.',s:'dtk',
+ ch:'Kamar tidur',ba:'Kamar mandi',te:'Teras',go:'Sentuh yang akan dilihat tamu',ok:['Kamar tidur siap','Kamar mandi siap','Teras siap'],nx:'Berikutnya: ',ding:'Tamu sudah datang!',
+ r:['Tamu minta pindah vila','Perlu diperiksa sekali lagi','Hampir siap','Siap menyambut tamu','Sempurna'],es:(f,n,t)=>f===n?`Semua ketemu, sisa waktu ${t} detik.`:`Ketemu ${f} dari ${n} masalah.`,
+ rv:'Ulasan dari tamu',good:'Semuanya bersih sekali. Kami taruh koper dan langsung berenang.',bad:n=>`Ada yang terlewat: ${n.toLowerCase()}.`,miss:'Yang dilihat tamu',all:'Daftar periksa',
+ share:'Tantang teman',done:'Sudah disalin, tempel di pesan',msg:s=>`Saya dapat ${s} bintang di Siap Terima Tamu. Bisa lebih baik? `,again:'Main lagi',gx:'Lihat game lain',snd:'Suara',tn:'Lanjut',tend:'Latihan selesai',tes:n=>`Semua ${n} hal sudah diperiksa. Sekarang coba dengan waktu.`,rev:'Alex, baru saja'}};
+
+// ————— Les 3 pièces : dessins faits main, repère 390 × 620. k = objet à toucher, b = [x,y,l,h], m = dessin qui cloche, o = dessin en ordre
+const pal=(x,y,s=1,c='#3f8f4b',f=1)=>`<g transform="translate(${x} ${y}) scale(${s*f} ${s})"><path d="M-4 0Q-3 -60 5 -104h6Q4 -58 6 0Z" fill="#7b5a3f"/>${[[-172,1],[-148,1],[-112,.9],[-68,.9],[-32,1],[-8,1]].map(([a,w],i)=>{const q=a*Math.PI/180,X=8+66*w*Math.cos(q),Y=-104+66*w*Math.sin(q)*.62+18,m=8+34*Math.cos(q),n=-104+34*Math.sin(q)-12;return `<path d="M8 -104Q${m-0} ${n-6} ${X} ${Y}Q${m} ${n+12} 8 -104Z" fill="${i%2?c:'#57a653'}"/>`}).join('')}</g>`;
+const ombre=(x,y,r,h=6,o=.18)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${h}" fill="#2b1b27" opacity="${o}"/>`;
+const frangi=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${[0,72,144,216,288].map(a=>`<path transform="rotate(${a})" d="M0 0Q-7 -9 0 -15Q8 -10 0 0Z" fill="#fffaf0" stroke="#e9d9bf" stroke-width=".6"/>`).join('')}<circle r="3.6" fill="#f3b94a"/></g>`;
+const gecko=(x,y,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 14Q-9 26 2 36" stroke="#8a9a5b" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-6 -4L-14 -10M6 -4L14 -10M-5 9L-13 15M5 9L13 15" stroke="#8a9a5b" stroke-width="3.4" stroke-linecap="round"/><ellipse cy="3" rx="7" ry="13" fill="#9dad68"/><path d="M-7 -11Q0 -28 7 -11Q0 -4 -7 -11Z" fill="#9dad68"/><circle cx="-4" cy="-16" r="1.7" fill="#2b1b27"/><circle cx="4" cy="-16" r="1.7" fill="#2b1b27"/><path d="M-3 -2h6M-4 4h8M-3 10h6" stroke="#7c8b4e" stroke-width="1.6" stroke-linecap="round"/></g>`;
+const lampe=(x,y,on)=>`${on?`<ellipse cx="${x}" cy="${y+4}" rx="62" ry="56" fill="url(#halo)"/>`:''}<rect x="${x-3}" y="${y+16}" width="6" height="26" fill="#8a5f3a"/><ellipse cx="${x}" cy="${y+44}" rx="14" ry="4" fill="#6b4a33"/><path d="M${x-15} ${y-20}H${x+15}L${x+23} ${y+18}H${x-23}Z" fill="${on?'#ffe3a3':'#a89a93'}"/><path d="M${x-19} ${y+0}H${x+19}" stroke="${on?'#f2c46c':'#968881'}" stroke-width="2"/>`;
+const poub=(x,y,plein)=>`${ombre(x,y+44,24)}${plein?`<path d="M${x-15} ${y-2}q-6-14 7-15q2-13 14-7q15-3 10 11q6 6 -2 12Z" fill="#fbf4ea" stroke="#cbbda9" stroke-width="1.6"/><path d="M${x-6} ${y-8}l8-6M${x+6} ${y-4}l6-7" stroke="#cbbda9" stroke-width="1.8"/><path d="M${x+10} ${y-4}l8-20l7 3l-6 20Z" fill="#6fb0a4"/><path d="M${x+28} ${y+40}q8-10 14 1q-6 7 -14-1Z" fill="#fbf4ea" stroke="#cbbda9" stroke-width="1.4"/>`:''}<path d="M${x-20} ${y}H${x+20}L${x+15} ${y+44}H${x-15}Z" fill="#b98a58"/><path d="M${x-18} ${y+12}H${x+18}M${x-17} ${y+24}H${x+17}M${x-16} ${y+35}H${x+16}" stroke="#9a6f43" stroke-width="2.4"/><rect x="${x-22}" y="${y-4}" width="44" height="7" rx="3.5" fill="#cfa06c"/>`;
+const vue=(x,y,w,h)=>`<g clip-path="inset(0)"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#ciel)"/><circle cx="${x+w*.36}" cy="${y+h*.42}" r="15" fill="#fff2cf"/><path d="M${x} ${y+h*.62}Q${x+w*.3} ${y+h*.5} ${x+w*.55} ${y+h*.6}T${x+w} ${y+h*.56}V${y+h}H${x}Z" fill="#6fb653"/><path d="M${x} ${y+h*.76}Q${x+w*.4} ${y+h*.66} ${x+w} ${y+h*.74}V${y+h}H${x}Z" fill="#4d9a4b"/><path d="M${x} ${y+h*.76}Q${x+w*.4} ${y+h*.66} ${x+w} ${y+h*.74}" stroke="#b7dd8c" stroke-width="2" fill="none"/></g>`;
+const DEFS=`<defs><linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc3d6"/><stop offset="1" stop-color="#fbe6bd"/></linearGradient><linearGradient id="soir" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4688"/><stop offset=".55" stop-color="#e07a78"/><stop offset="1" stop-color="#fcc67f"/></linearGradient><radialGradient id="halo"><stop offset="0" stop-color="#ffe6a6" stop-opacity=".85"/><stop offset="1" stop-color="#ffe6a6" stop-opacity="0"/></radialGradient><linearGradient id="eau" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fd2d2"/><stop offset="1" stop-color="#258fa3"/></linearGradient><linearGradient id="mir" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8eef0"/><stop offset="1" stop-color="#a9cdd3"/></linearGradient></defs>`;
+const planches=(y,c,d)=>`<rect x="-900" y="${y}" width="2200" height="900" fill="${c}"/>`+[0,1,2,3,4,5,6,7].map(i=>`<path d="M-900 ${y+18+i*i*4+i*20}H1300" stroke="${d}" stroke-width="2"/>`).join('');
+const P={
+chambre:{n:4,fond:`<rect x="-900" y="-900" width="2200" height="1324" fill="#efdcc6"/><rect x="-900" y="404" width="2200" height="16" fill="#d9bf9f"/>${planches(420,'#c4935f','#ab7b4a')}
+ <g transform="translate(262 62)"><rect x="-6" y="-6" width="118" height="196" rx="4" fill="#8a5f3a"/><svg x="0" y="0" width="106" height="184" viewBox="0 0 106 184">${vue(0,0,106,184)}${pal(86,170,.95,'#3f8f4b',-1)}</svg><path d="M53 0V184" stroke="#8a5f3a" stroke-width="5"/></g>
+ <path d="M250 600L330 424H388L372 620Z" fill="#ffe9bd" opacity=".28"/>
+ <ellipse cx="196" cy="556" rx="190" ry="44" fill="#a4553f"/><ellipse cx="196" cy="556" rx="176" ry="38" fill="none" stroke="#e2b07c" stroke-width="3" stroke-dasharray="9 7"/>
+ <rect x="46" y="212" width="212" height="150" rx="20" fill="#a87a4b"/><path d="M58 230h188M58 246h188M58 262h188M58 278h188" stroke="#8f6439" stroke-width="3"/><path d="M84 214V320M118 212V320M152 212V320M186 212V320M220 214V320" stroke="#8f6439" stroke-width="3" opacity=".7"/>`,
+ z:[
+ {s:`<rect x="-8" y="352" width="52" height="66" rx="4" fill="#9a6b40"/><rect x="-14" y="344" width="62" height="11" rx="4" fill="#b58351"/><rect x="260" y="352" width="66" height="66" rx="4" fill="#9a6b40"/><rect x="254" y="344" width="78" height="11" rx="4" fill="#b58351"/><path d="M272 384h42M0 384h36" stroke="#7d5430" stroke-width="3"/>`},
+ {k:'clim',b:[24,34,104,70],o:`<rect x="26" y="36" width="100" height="32" rx="7" fill="#fbf7f1"/><path d="M34 58h84" stroke="#d5cabd" stroke-width="3"/><circle cx="116" cy="46" r="2.6" fill="#57a653"/>`,m:`<path d="M40 74Q34 130 42 176Q50 210 44 236" stroke="#c9ad8c" stroke-width="12" fill="none" opacity=".75" stroke-linecap="round"/><rect x="26" y="36" width="100" height="32" rx="7" fill="#fbf7f1"/><path d="M34 58h84" stroke="#d5cabd" stroke-width="3"/><circle cx="116" cy="46" r="2.6" fill="#57a653"/><g fill="#5fb3cf"><path d="M48 72q-7 11 0 14q7-3 0-14Z"/><path d="M66 78q-8 13 0 17q8-4 0-17Z"/><path d="M42 100q-6 10 0 13q6-3 0-13Z"/></g>`},
+ {k:'cadre',b:[142,96,96,84],o:`<g transform="translate(190 138)"><rect x="-44" y="-36" width="88" height="72" rx="3" fill="#7d5430"/><rect x="-37" y="-29" width="74" height="58" fill="#f7eedf"/><path d="M-37 12Q-14 -14 4 4T37 0V29H-37Z" fill="#3aa0a8"/><circle cx="16" cy="-12" r="8" fill="#e58a5a"/></g>`,m:`<g transform="translate(190 140) rotate(-13)"><rect x="-44" y="-36" width="88" height="72" rx="3" fill="#7d5430"/><rect x="-37" y="-29" width="74" height="58" fill="#f7eedf"/><path d="M-37 12Q-14 -14 4 4T37 0V29H-37Z" fill="#3aa0a8"/><circle cx="16" cy="-12" r="8" fill="#e58a5a"/></g>`},
+ {k:'gecko',d:1,b:[222,184,40,56],o:gecko(240,206,28)},
+ {k:'rideau',b:[338,44,60,240],o:`<path d="M244 48H392" stroke="#6b4a33" stroke-width="5" stroke-linecap="round"/><path d="M344 50H392V280Q376 286 366 278Q352 286 346 276Q356 210 342 176Q352 120 344 50Z" fill="#f6ead7"/><path d="M356 54Q362 120 350 176Q360 220 356 276M374 54V278" stroke="#dcc7a8" stroke-width="2.6" fill="none"/><rect x="341" y="170" width="52" height="9" rx="4" fill="#c98d5e"/>`,m:`<path d="M244 48H392" stroke="#6b4a33" stroke-width="5" stroke-linecap="round"/><path d="M356 104Q338 130 328 186Q322 240 330 300Q346 310 362 298Q376 306 392 296V50H380Q376 76 356 104Z" fill="#f6ead7"/><path d="M362 108Q346 170 348 300M382 60Q372 160 376 298" stroke="#dcc7a8" stroke-width="2.6" fill="none"/><g fill="none" stroke="#6b4a33" stroke-width="2.6"><circle cx="352" cy="55" r="5"/><circle cx="366" cy="55" r="5"/></g>`},
+ {k:'fleurs',d:1,b:[-12,286,52,60],o:`<path d="M4 344Q-4 320 6 314H22Q32 320 24 344Z" fill="#3aa0a8"/><path d="M14 314Q10 300 2 292M14 314V286M15 314Q20 300 28 294" stroke="#4d8a45" stroke-width="3" fill="none"/>${frangi(2,290,.9)}${frangi(14,280,1.05)}${frangi(29,292,.9)}`},
+ {k:'lampe',b:[252,268,54,82],o:lampe(278,300,1),m:lampe(278,300,0)},
+ {k:'verre',b:[298,306,36,42],o:`<path d="M306 346V322Q306 318 309 316V310H317V316Q320 318 320 322V346Z" fill="#8fc7cc"/><rect x="308" y="305" width="10" height="6" rx="2" fill="#4a8f97"/><rect x="306" y="327" width="14" height="10" fill="#f7f2ee"/>`,m:`<path d="M302 320H324L321 346H305Z" fill="#dfeef0" stroke="#a6bfc4" stroke-width="2"/><path d="M304 334H322L321 345H305Z" fill="#a4553f" opacity=".8"/><path d="M304 322q5-4 10 0" stroke="#d2504a" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M325 344h7M328 340h5" stroke="#8f6439" stroke-width="3" stroke-linecap="round"/>`},
+ {s:`<path d="M54 330H250V392H54Z" fill="#fdf8f0"/>`},
+ {k:'oreiller',d:1,b:[64,288,82,50],o:`<path d="M66 300Q104 286 142 300Q150 318 142 338Q104 346 66 338Q58 318 66 300Z" fill="#fffdf8" stroke="#e2d6c4" stroke-width="2"/><path d="M78 306Q104 298 130 306" stroke="#eee4d4" stroke-width="3" fill="none"/>`},
+ {k:'cheveu',b:[156,288,86,50],o:`<path d="M160 300Q198 286 236 300Q244 318 236 338Q198 346 160 338Q152 318 160 300Z" fill="#fffdf8" stroke="#e2d6c4" stroke-width="2"/><path d="M172 306Q198 298 224 306" stroke="#eee4d4" stroke-width="3" fill="none"/>`,m:`<path d="M160 300Q198 286 236 300Q244 318 236 338Q198 346 160 338Q152 318 160 300Z" fill="#fffdf8" stroke="#e2d6c4" stroke-width="2"/><path d="M178 310Q200 298 208 314Q214 330 196 328Q184 324 200 316Q216 310 226 324" stroke="#4a2c1c" stroke-width="2" fill="none" stroke-linecap="round"/>`},
+ {s:`<path d="M46 352Q152 338 258 352L284 494Q152 512 20 494Z" fill="#fffaf2"/><path d="M20 494Q152 512 284 494L282 520Q152 538 22 520Z" fill="#e9dccb"/><path d="M46 352Q152 338 258 352L261 370Q152 356 43 370Z" fill="#e9dccb"/>`},
+ {k:'drap',b:[8,440,74,92],o:`<path d="M28 446L20 494Q50 499 80 501L82 452Z" fill="#fffaf2"/><path d="M20 494Q50 499 80 501V527Q50 525 22 520Z" fill="#e9dccb"/>`,m:`<path d="M30 440L20 494Q54 502 84 501L84 446Z" fill="#e9dccb"/><path d="M34 438Q60 452 58 474Q74 480 76 496L54 540Q38 548 24 556Q4 556 6 540Q12 520 14 498Z" fill="#fffaf2" stroke="#d9c9b2" stroke-width="2.4" stroke-linejoin="round"/><path d="M40 458Q46 486 30 516M58 476Q56 506 42 534M20 520Q22 536 20 548" stroke="#d9c9b2" stroke-width="3" fill="none" stroke-linecap="round"/>`},
+ {k:'chaussette',b:[206,514,66,44],o:'',m:`<g transform="translate(-24 28)">${ombre(262,524,26,5)}<path d="M236 494L258 490L262 508Q282 506 288 516Q288 526 276 526H246Q240 524 240 516Z" fill="#e58a5a"/><path d="M236 494L258 490L259.500 497L238 501ZM239 508L262 504" fill="#fbf4ea" stroke="#fbf4ea" stroke-width="2.4"/></g>`},
+ {s:`<path d="M32 424Q152 410 272 424L279 462Q152 448 25 462Z" fill="#a4553f"/><path d="M30 432Q152 418 274 432M27 454Q152 440 277 454" stroke="#e2b07c" stroke-width="3" fill="none"/>`},
+ {k:'cygne',d:1,b:[118,364,72,66],o:`${ombre(154,424,32,5,.14)}<path d="M126 422Q118 400 142 398Q162 400 186 394Q188 424 160 426Q136 428 126 422Z" fill="#fff" stroke="#d9c9b2" stroke-width="2"/><path d="M134 404Q118 388 132 374Q144 366 148 378Q138 378 140 388Q148 396 144 404" fill="#fff" stroke="#d9c9b2" stroke-width="2"/><path d="M148 378l9 3l-9 3Z" fill="#e58a5a"/>${frangi(172,398,.8)}`},
+ {k:'tache',b:[194,370,62,46],o:'',m:`<path d="M204 392Q202 376 222 378Q236 372 244 384Q252 398 236 404Q222 412 212 404Q204 404 204 392Z" fill="#b98350" opacity=".75"/><path d="M212 392Q212 384 224 385Q236 382 238 392Q236 399 224 399Q214 399 212 392Z" fill="#d9ab7c" opacity=".8"/><circle cx="250" cy="406" r="3.4" fill="#b98350" opacity=".75"/>`},
+ {k:'chaussons',d:1,b:[96,546,74,38],o:`${ombre(132,578,36,6)}<path d="M100 572Q98 552 114 552Q128 554 128 574Q114 582 100 572ZM136 574Q136 554 150 552Q166 554 164 572Q150 582 136 574Z" fill="#f7eedf"/><path d="M101 566Q114 558 127 568M137 568Q150 558 163 566" stroke="#c98d5e" stroke-width="6" fill="none"/>`},
+ {k:'poubelle',b:[316,452,64,80],o:poub(346,480,0),m:poub(346,480,1)}
+ ]},
+bain:{n:4,fond:`<rect x="-900" y="-900" width="2200" height="1330" fill="#e9e2d3"/><g>${Array.from({length:7},(_,i)=>Array.from({length:22},(_,j)=>`<rect x="${-460+j*60+(i%2?30:0)}" y="${176+i*36}" width="56" height="32" rx="3" fill="${['#5f9d94','#6ba99f','#568f87','#74b0a5'][(i*3+j*5)%4]}"/>`).join('')).join('')}</g><rect x="-900" y="424" width="2200" height="800" fill="#d8cbb8"/>${Array.from({length:70},(_,i)=>`<circle cx="${(i*83)%430-20}" cy="${436+(i*47)%190}" r="${1.5+i%3}" fill="${['#a4553f','#6b8f87','#b9a68c'][i%3]}" opacity=".5"/>`).join('')}<rect x="-900" y="418" width="2200" height="8" fill="#b9a68c"/>
+ <g transform="translate(286 36)"><rect x="-5" y="-5" width="86" height="96" rx="4" fill="#8a5f3a"/><svg width="76" height="86" viewBox="0 0 76 86">${vue(0,0,76,86)}${pal(16,82,.6)}</svg></g>
+ <rect x="92" y="52" width="150" height="10" rx="5" fill="#8a5f3a"/>`,
+ z:[
+ {k:'ampoule',b:[86,56,46,50],o:`<ellipse cx="110" cy="80" rx="40" ry="38" fill="url(#halo)"/><rect x="106" y="60" width="8" height="8" fill="#6b4a33"/><circle cx="110" cy="80" r="13" fill="#fff0bd"/>`,m:`<rect x="106" y="60" width="8" height="8" fill="#6b4a33"/><circle cx="110" cy="80" r="13" fill="#8d837d"/><path d="M105 80l5 4l5-4" stroke="#5d5450" stroke-width="2" fill="none"/>`},
+ {s:`<ellipse cx="167" cy="80" rx="40" ry="38" fill="url(#halo)"/><ellipse cx="224" cy="80" rx="40" ry="38" fill="url(#halo)"/><rect x="163" y="60" width="8" height="8" fill="#6b4a33"/><circle cx="167" cy="80" r="13" fill="#fff0bd"/><rect x="220" y="60" width="8" height="8" fill="#6b4a33"/><circle cx="224" cy="80" r="13" fill="#fff0bd"/>`},
+ {k:'miroir',b:[106,104,122,124],o:`<circle cx="167" cy="166" r="62" fill="#b98351"/><circle cx="167" cy="166" r="54" fill="url(#mir)"/><path d="M134 178L176 130M150 190L198 138" stroke="#fff" stroke-width="7" opacity=".6" stroke-linecap="round"/>`,m:`<circle cx="167" cy="166" r="62" fill="#b98351"/><circle cx="167" cy="166" r="54" fill="url(#mir)"/><path d="M134 178L176 130" stroke="#fff" stroke-width="7" opacity=".5" stroke-linecap="round"/><g opacity=".7" stroke="#7f979b" stroke-linecap="round" fill="none"><path d="M172 186v0" stroke-width="26"/><path d="M161 172l-7-18M169 168l-3-22M178 168l2-22M186 172l7-18M160 188l-14-8" stroke-width="7"/></g><path d="M138 196q10-9 20-1t18 0" stroke="#7f979b" stroke-width="6" opacity=".55" fill="none" stroke-linecap="round"/>`},
+ {k:'gecko',d:1,b:[24,86,44,58],o:gecko(46,112,-24)},
+ {s:`<rect x="34" y="288" width="232" height="18" rx="5" fill="#b98351"/><path d="M46 306H254V420H46Z" fill="#9a6b40"/><path d="M150 308V420" stroke="#7d5430" stroke-width="3"/><circle cx="142" cy="352" r="4" fill="#e2b07c"/><circle cx="158" cy="352" r="4" fill="#e2b07c"/>`},
+ {k:'cheveux',b:[112,258,104,34],o:`<path d="M112 264H216Q210 290 190 290H138Q118 290 112 264Z" fill="#fdf8f0"/><ellipse cx="164" cy="264" rx="52" ry="8" fill="#e2dccf"/>`,m:`<path d="M112 264H216Q210 290 190 290H138Q118 290 112 264Z" fill="#fdf8f0"/><ellipse cx="164" cy="264" rx="52" ry="8" fill="#e2dccf"/><path d="M130 262Q142 270 138 282M136 264Q156 258 150 278Q160 286 168 274M134 270Q144 286 156 268" stroke="#4a2c1c" stroke-width="2.2" fill="none" stroke-linecap="round"/>`},
+ {k:'robinet',b:[178,216,48,46],o:`<path d="M206 262V232Q206 222 196 222H184V232" stroke="#c9a25a" stroke-width="8" fill="none" stroke-linejoin="round"/><path d="M206 236h14" stroke="#c9a25a" stroke-width="6" stroke-linecap="round"/>`,m:`<path d="M206 262V232Q206 222 196 222H184V232" stroke="#c9a25a" stroke-width="8" fill="none" stroke-linejoin="round"/><path d="M206 236l12-10" stroke="#c9a25a" stroke-width="6" stroke-linecap="round"/><path class="goutte" d="M184 238q-7 11 0 15q7-4 0-15Z" fill="#3b9cc0"/>`},
+ {k:'orchidee',d:1,b:[40,214,46,76],o:`<path d="M50 288L46 266H76L72 288Z" fill="#fbf4ea"/><path d="M61 266Q58 240 72 224" stroke="#4d8a45" stroke-width="3" fill="none"/><path d="M60 266Q44 258 42 246Q58 250 60 266Z" fill="#57a653"/><g fill="#d98bb0"><circle cx="72" cy="224" r="7"/><circle cx="62" cy="236" r="6.500"/><circle cx="78" cy="238" r="6"/></g><g fill="#fbe6bd"><circle cx="72" cy="224" r="2.200"/><circle cx="62" cy="236" r="2.200"/><circle cx="78" cy="238" r="2"/></g>`},
+ {k:'savon',b:[222,230,42,60],o:`<rect x="230" y="248" width="26" height="40" rx="5" fill="#a86a44"/><rect x="233" y="260" width="20" height="16" fill="#fbf4ea"/><path d="M243 248V238H232" stroke="#3a2a30" stroke-width="5" fill="none"/>`,m:`<rect x="230" y="248" width="26" height="40" rx="5" fill="#eadfce" stroke="#b9a68c" stroke-width="2"/><rect x="232" y="282" width="22" height="4" fill="#a86a44"/><path d="M243 248V238H232" stroke="#3a2a30" stroke-width="5" fill="none"/>`},
+ {k:'papier',b:[272,262,46,56],o:`<rect x="276" y="270" width="40" height="6" rx="3" fill="#c9a25a"/><rect x="281" y="266" width="30" height="32" rx="5" fill="#fffdf8"/><path d="M302 296h9v16h-9Z" fill="#fffdf8"/><ellipse cx="296" cy="273" rx="6" ry="4" fill="#cbbda9"/>`,m:`<rect x="276" y="270" width="40" height="6" rx="3" fill="#c9a25a"/><rect x="284" y="267" width="24" height="13" rx="4" fill="#b98350"/><path d="M288 280l4 10l5-6l4 9" stroke="#fffdf8" stroke-width="3" fill="none"/>`},
+ {s:`<rect x="318" y="282" width="62" height="70" rx="7" fill="#fdf8f0"/><rect x="341" y="290" width="16" height="6" rx="3" fill="#c9bda9"/><path d="M322 368H378Q378 400 364 410V424H334V410Q322 400 322 368Z" fill="#fdf8f0"/><path d="M334 410h30" stroke="#d9cfbd" stroke-width="3"/>`},
+ {k:'cuvette',b:[312,302,78,72],o:`<rect x="316" y="356" width="68" height="14" rx="7" fill="#efe6d6"/><path d="M318 363h64" stroke="#d3c6b1" stroke-width="2.500"/>`,m:`<rect x="322" y="306" width="56" height="58" rx="26" fill="#efe6d6" stroke="#cbbda9" stroke-width="3"/><rect x="333" y="318" width="34" height="38" rx="16" fill="#d9e6e6"/><ellipse cx="350" cy="367" rx="31" ry="6" fill="#a9cdd3" stroke="#cbbda9" stroke-width="2.500"/>`},
+ {k:'pile',d:1,b:[58,430,84,58],o:`${ombre(100,484,42,6)}<rect x="60" y="464" width="80" height="18" rx="8" fill="#fffdf8"/><rect x="62" y="448" width="76" height="17" rx="8" fill="#e9dccb"/><rect x="64" y="433" width="72" height="16" rx="8" fill="#fffdf8"/><path d="M130 441h4M132 457h4M133 473h5" stroke="#cbbda9" stroke-width="3"/>`},
+ {k:'serviette',b:[172,434,96,50],o:`<path d="M176 436Q220 428 264 436L272 478Q220 488 168 478Z" fill="#fbf4ea"/><path d="M174 446Q220 438 266 446M170 470Q220 480 270 470" stroke="#c98d5e" stroke-width="3" fill="none"/>`,m:`${ombre(220,482,46,6)}<path d="M172 474Q170 452 190 452Q194 434 214 442Q230 430 244 446Q268 446 266 466Q276 482 254 482Q222 488 188 482Q172 484 172 474Z" fill="#fbf4ea" stroke="#d3c2a8" stroke-width="2.400"/><path d="M190 454Q204 460 200 476M216 444Q226 460 220 480M244 448Q244 464 252 478" stroke="#d3c2a8" stroke-width="3" fill="none"/><path d="M160 484q8-7 14 0M262 488q8-6 16 0" stroke="#5fb3cf" stroke-width="4" fill="none" stroke-linecap="round"/>`},
+ {k:'poubelle',b:[318,436,64,80],o:poub(346,464,0),m:poub(346,464,1)},
+ {s:`${ombre(178,612,150,9)}<path d="M26 520H330Q326 612 278 612H78Q30 612 26 520Z" fill="#fffdf8"/><path d="M34 540Q40 604 80 606" stroke="#e2dccf" stroke-width="6" fill="none"/>`},
+ {k:'bouchon',b:[210,496,112,52],o:`<rect x="16" y="510" width="324" height="16" rx="8" fill="#f1e8d9"/>`,m:`<rect x="16" y="510" width="324" height="16" rx="8" fill="#f1e8d9"/><path d="M226 522Q232 534 226 548M244 522Q252 538 244 556M262 520Q268 536 263 550M280 522Q286 532 281 542" stroke="#c2a06f" stroke-width="7" fill="none" stroke-linecap="round" opacity=".8"/><path d="M216 517Q250 511 294 517" stroke="#c2a06f" stroke-width="7" fill="none" stroke-linecap="round" opacity=".8"/>`},
+ {k:'bougie',d:1,b:[36,472,48,42],o:`<ellipse cx="58" cy="490" rx="26" ry="24" fill="url(#halo)"/><rect x="48" y="492" width="20" height="20" rx="3" fill="#a86a44"/><path d="M58 474q-6 9 0 14q6-5 0-14Z" fill="#ffc45a"/>${frangi(78,506,.7)}`},
+ {k:'brosse',b:[102,488,72,26],o:'',m:`<path d="M108 508L158 498" stroke="#d2504a" stroke-width="6" stroke-linecap="round"/><path d="M150 494L164 491L166 499L152 502Z" fill="#fffdf8" stroke="#cbbda9" stroke-width="1.500"/><circle cx="170" cy="506" r="4" fill="#9fd3dc"/>`}
+ ]},
+terrasse:{n:5,fond:`<rect x="-900" y="-900" width="2200" height="1200" fill="#e07a78"/><rect x="-900" y="0" width="2200" height="300" fill="url(#soir)"/><rect x="-900" y="-900" width="2200" height="901" fill="#5a4688"/><circle cx="196" cy="196" r="30" fill="#fff0c4"/><path d="M-900 240Q-200 200 60 226T390 214T1300 220V320H-900Z" fill="#5c4b78"/><path d="M-900 262Q-100 240 120 254T400 244T1300 250V340H-900Z" fill="#3f7f4a"/>
+ ${pal(22,300,1.5,'#2f7a44')}${pal(352,296,1.1,'#2f7a44',-1)}
+ <rect x="-900" y="296" width="2200" height="900" fill="#c99a6c"/>${[312,330,352,378].map(y=>`<path d="M-900 ${y}H1300" stroke="#b58455" stroke-width="2.500"/>`).join('')}
+ <path d="M-14 470L48 404H330L402 470V700H-14Z" fill="#f4e9d6"/><path d="M4 478L58 418H320L386 478V700H4Z" fill="url(#eau)"/><path d="M-900 470H-14V1300H-900ZM402 470H1300V1300H402Z" fill="#c99a6c"/><path d="M60 452q12-6 24 0t24 0M190 440q12-6 24 0t24 0M40 598q14-7 28 0t28 0M250 604q14-7 28 0t28 0M150 540q12-6 24 0t24 0" stroke="#fff" stroke-opacity=".6" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+ z:[
+ {s:`<path d="M280 296V148L324 106H470V296Z" fill="#fbf2e4"/><path d="M262 154L322 92H480V122H334L282 166Z" fill="#7d5a3c"/>`},
+ {k:'porte',b:[300,176,64,122],o:`<rect x="304" y="180" width="56" height="116" rx="3" fill="#7d5430"/><rect x="309" y="185" width="46" height="111" fill="#9a6b40"/><path d="M332 185V296" stroke="#7d5430" stroke-width="3"/><circle cx="326" cy="244" r="3" fill="#e2b07c"/><circle cx="338" cy="244" r="3" fill="#e2b07c"/>`,m:`<rect x="304" y="180" width="56" height="116" rx="3" fill="#7d5430"/><rect x="309" y="185" width="46" height="111" fill="#2b1b27"/><path d="M309 185L322 194V304L309 296Z" fill="#9a6b40"/><path d="M355 185L334 196V308L355 296Z" fill="#b07d4c"/><circle cx="340" cy="250" r="3" fill="#e2b07c"/>`},
+ {k:'gecko',d:1,b:[362,186,34,52],o:gecko(378,206,14)},
+ {k:'applique',b:[266,176,42,56],o:`<ellipse cx="290" cy="200" rx="44" ry="42" fill="url(#halo)"/><rect x="283" y="186" width="14" height="24" rx="5" fill="#ffe3a3"/><path d="M280 186h20M282 211h16" stroke="#5d4030" stroke-width="4" stroke-linecap="round"/>`,m:`<rect x="283" y="186" width="14" height="24" rx="5" fill="#8d837d"/><path d="M280 186h20M282 211h16" stroke="#5d4030" stroke-width="4" stroke-linecap="round"/>`},
+ {k:'offrande',d:1,b:[266,290,42,34],o:`${ombre(287,318,18,4)}<path d="M270 302h34l-4 14h-26Z" fill="#6fae4c"/><path d="M270 302l8-7h18l8 7Z" fill="#8ac65c"/><circle cx="281" cy="298" r="4" fill="#e85d75"/><circle cx="289" cy="296" r="4" fill="#f3b94a"/><circle cx="296" cy="299" r="3.600" fill="#fffaf0"/><path d="M292 294q6-10 0-18" stroke="#fff" stroke-width="2" opacity=".7" fill="none"/>`},
+ {k:'parasol',b:[82,158,146,176],o:`<path d="M154 336V184" stroke="#8a5f3a" stroke-width="7"/><path d="M80 220Q132 206 154 160Q176 206 228 220Z" fill="#fbf4ea"/><path d="M154 160Q176 206 228 220H154Z" fill="#e6d8c4"/>${ombre(154,338,20,4)}`,m:`<g transform="rotate(24 154 336)"><path d="M154 336V184" stroke="#8a5f3a" stroke-width="7"/><path d="M80 220Q132 206 154 160Q176 206 228 220Z" fill="#fbf4ea"/><path d="M154 160Q176 206 228 220H154Z" fill="#e6d8c4"/><path d="M196 219l10-14l5 16Z" fill="#c7707a"/></g>${ombre(154,338,20,4)}`},
+ {k:'serviette',b:[24,292,104,66],o:`${ombre(72,366,56,6)}<path d="M24 336H122M38 338V362M110 338V362" stroke="#8a5f3a" stroke-width="7" stroke-linecap="round"/><path d="M20 332L12 288L26 284L46 322H126V336H22Z" fill="#fbf4ea"/><rect x="92" y="308" width="26" height="14" rx="6" fill="#3aa0a8"/>`,m:`${ombre(72,366,56,6)}<path d="M24 336H122M38 338V362M110 338V362" stroke="#8a5f3a" stroke-width="7" stroke-linecap="round"/><path d="M20 332L12 288L26 284L46 322H126V336H22Z" fill="#fbf4ea"/><path d="M58 320Q66 306 80 314Q96 304 104 318Q120 318 116 338Q112 362 98 370Q88 360 80 366Q70 350 60 352Q50 336 58 320Z" fill="#3aa0a8" stroke="#2b7f88" stroke-width="2.400"/><path d="M78 318Q74 336 82 356M98 320Q104 340 98 362" stroke="#2b7f88" stroke-width="3" fill="none"/><path d="M88 374q-4 6 0 9q4-3 0-9Z" fill="#5fb3cf"/>`},
+ {s:`${ombre(212,372,34,6)}<path d="M198 336L190 370M226 336L234 370M212 336V370" stroke="#7d5430" stroke-width="5" stroke-linecap="round"/><ellipse cx="212" cy="334" rx="38" ry="9" fill="#a87a4b"/><ellipse cx="212" cy="331" rx="38" ry="9" fill="#c4935f"/>`},
+ {k:'bouteilles',b:[176,284,46,50],o:'',m:`<path d="M184 330V306Q184 300 187 297V286H193V297Q196 300 196 306V330Z" fill="#4d8a45"/><rect x="184" y="310" width="12" height="11" fill="#f3e3b0"/><path d="M201 334V310Q201 304 204 301V290H210V301Q213 304 213 310V334Z" fill="#4d8a45"/><rect x="201" y="314" width="12" height="11" fill="#f3e3b0"/>`},
+ {k:'cendrier',b:[218,304,40,32],o:`<path d="M224 326q-2-12 10-12t10 12Z" fill="#f3b94a"/><path d="M234 314q-2-7 5-9" stroke="#4d8a45" stroke-width="3" fill="none"/>`,m:`<path d="M222 322H250L246 334H226Z" fill="#6f8f96"/><ellipse cx="236" cy="322" rx="14" ry="4" fill="#4c5f64"/><path d="M228 321l-5-9M234 320l1-11M240 321l7-9" stroke="#fbf4ea" stroke-width="4" stroke-linecap="round"/><path d="M223 312l-1.500-3M235 309v-3M247 312l2-3" stroke="#e58a5a" stroke-width="4" stroke-linecap="round"/><path d="M240 304q6-8 0-16" stroke="#fff" stroke-width="2.400" opacity=".6" fill="none"/>`},
+ {k:'chat',d:1,b:[318,324,62,56],o:`${ombre(348,376,28,5)}<path d="M330 374Q322 346 342 342H354Q376 348 370 374Z" fill="#e0a060"/><path d="M328 336L330 320L340 328H350L360 320L360 338Q356 352 344 352Q330 350 328 336Z" fill="#e0a060"/><path d="M370 370Q386 366 378 350" stroke="#e0a060" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M336 337q3-3 6 0M347 337q3-3 6 0M344 342v3" stroke="#4a2c1c" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M352 352h14M356 360h14" stroke="#c07f42" stroke-width="3.500" stroke-linecap="round"/>`},
+ {k:'tong',b:[96,378,60,28],o:'',m:`${ombre(124,400,24,4)}<path d="M102 394Q100 382 116 384Q136 380 148 388Q152 398 138 400Q116 404 102 394Z" fill="#e85d75"/><path d="M110 390Q124 382 130 398M130 398Q122 396 112 398" stroke="#fbf4ea" stroke-width="3.400" fill="none"/>`},
+ {k:'feuilles',b:[30,484,124,62],o:'',m:`<g stroke="#4d6b2c" stroke-width="1.500"><path d="M44 506q14-16 32-4q-14 14 -32 4Z" fill="#a9a13f"/><path d="M92 494q8-14 26-10q-6 16 -26 10Z" fill="#c98d3e"/><path d="M106 530q14-14 32-2q-14 12 -32 2Z" fill="#8a9a3b"/><path d="M58 538q8-12 24-6q-8 12 -24 6Z" fill="#b5702f"/><path d="M130 506q6-10 18-6q-6 10 -18 6Z" fill="#a9a13f"/></g>`},
+ {k:'bouee',d:1,b:[282,462,80,62],o:`<ellipse cx="322" cy="506" rx="40" ry="16" fill="#1f7f92" opacity=".35"/><ellipse cx="322" cy="498" rx="38" ry="17" fill="#ef6f8e"/><ellipse cx="322" cy="495" rx="17" ry="6.500" fill="#2f9aac"/><path d="M292 494Q286 466 300 464Q312 464 310 474" stroke="#ef6f8e" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M310 474l6 6l-9 1Z" fill="#2b1b27"/><circle cx="303" cy="466" r="1.800" fill="#2b1b27"/>`},
+ {k:'coussin',b:[176,464,70,48],o:'',m:`<ellipse cx="212" cy="500" rx="36" ry="9" fill="#1f7f92" opacity=".4"/><path d="M184 476Q210 466 238 474Q244 486 238 500Q210 508 182 498Q178 486 184 476Z" fill="#f3b94a"/><path d="M196 474V502M210 471V504M224 472V503" stroke="#d2853c" stroke-width="4"/><path d="M178 506q14 8 28 2t30 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>`},
+ {k:'epuisette',b:[196,548,160,58],o:'',m:`<path d="M250 580L372 558" stroke="#d9dee0" stroke-width="6" stroke-linecap="round"/><path d="M206 580Q206 562 230 566L252 576L248 590L224 600Q204 600 206 580Z" fill="#dff1f2" fill-opacity=".7" stroke="#3a6f86" stroke-width="4"/><path d="M214 572l22 22M228 568l14 20M212 588l28-16" stroke="#3a6f86" stroke-width="1.500" opacity=".7"/>`}
+ ]}};
+
+const SALLES=['chambre','bain','terrasse'],NOMS=['ch','ba','te'];
+const q=new URLSearchParams(location.search).get('lang');
+let l=['fr','en','id'].includes(q)?q:/^fr/i.test(navigator.language)?'fr':/^(id|ms|jv|su)\b/i.test(navigator.language)?'id':'en';
+let view='home',mode='jeu',salle=0,plan=[],vu=[],reste=TEMPS,arret=true,av=0,calme=0,gl=0,tm=0,son=true,ac=null,fini=false,ouvert=null;
+const mel=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const cle=(s,k)=>s+'.'+k,nomE=k=>E[k.split('.')[1]];
+const total=()=>plan.flat().length;
+function note(f,d,t,g=.12){if(!son)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),v=ac.createGain(),n=ac.currentTime+(t||0);o.type='sine';o.frequency.value=f;v.gain.setValueAtTime(0,n);v.gain.linearRampToValueAtTime(g,n+.012);v.gain.exponentialRampToValueAtTime(.0008,n+d);o.connect(v).connect(ac.destination);o.start(n);o.stop(n+d+.02)}catch(e){}}
+const S={ok:()=>{note(784,.25);note(1175,.4,.08)},non:()=>{note(196,.22,0,.16);note(156,.28,.1,.16)},piece:()=>{[659,784,988,1319].forEach((f,i)=>note(f,.4,i*.09))},tic:()=>note(990,.06,0,.05),ding:()=>{note(880,.7);note(698,1,.35)}};
+const dessin=(s,mal,interactif)=>{const p=P[s];return `<svg viewBox="0 0 390 620" preserveAspectRatio="xMidYMid meet" ${interactif?'':'aria-hidden="true"'}>${p.fond}${p.z.map(z=>z.s||`<g class="it" data-k="${z.k}"${interactif&&(z.o||mal.includes(z.k))?' tabindex="0" role="button"':''}>${mal.includes(z.k)?z.m:z.o}</g>`).join('')}<g class="fx"></g></svg>`};
+function entre(){
+ const s=SALLES[salle];$('sc3').innerHTML=dessin(s,plan[salle].filter(k=>!vu.includes(cle(s,k))),true);noms();barre();calme=0;
+}
+function noms(){for(const g of $('sc3').querySelectorAll('.it[role]')){const z=P[SALLES[salle]].z.find(z=>z.k===g.dataset.k),i=P[SALLES[salle]].z.filter(z=>z.k).indexOf(z);g.setAttribute('aria-label',T[l][NOMS[salle]]+' '+(i+1))}}
+function barre(){
+ const s=SALLES[salle],n=plan[salle].length,f=plan[salle].filter(k=>vu.includes(cle(s,k))).length;
+ $('rn').textContent=T[l][NOMS[salle]];$('rc').textContent=f+' / '+n;$('clk').hidden=$('tps').hidden=mode==='train';horl();
+}
+function horl(){const r=Math.max(0,Math.ceil(reste));if($('clk').textContent!==String(r)){$('clk').textContent=r;if(r<=10&&r>0&&!arret&&mode==='jeu')S.tic()}$('clk').classList.toggle('vite',r<=10);$('tps').firstChild.style.transform=`scaleX(${Math.max(0,reste/TEMPS)})`}
+function boucle(t){
+ if(view!=='play')return;const d=Math.min(.25,(t-av)/1000);av=t;
+ if(!arret&&!document.hidden){calme+=d;if(mode==='jeu'){reste-=d;horl();if(reste<=0){reste=0;fin(false);return}}
+  if(calme>(mode==='train'?12:8)){calme=0;indice()}}
+ requestAnimationFrame(boucle);
+}
+const centre=z=>[z.b[0]+z.b[2]/2,z.b[1]+z.b[3]/2];
+const fx=()=>$('sc3').querySelector('.fx');
+function indice(){const s=SALLES[salle],r=plan[salle].filter(k=>!vu.includes(cle(s,k)));if(!r.length)return;const z=P[s].z.find(z=>z.k===r[Math.random()*r.length|0]),[x,y]=centre(z);
+ fx().insertAdjacentHTML('beforeend',`<circle class="aide" cx="${x}" cy="${y}" r="42" fill="none" stroke="#fff" stroke-width="6"/>`);const n=fx().lastElementChild;setTimeout(()=>n.remove(),4000)}
+function toast(x,p){$('toast').innerHTML='';if(p){const b=document.createElement('b');b.textContent=p;$('toast').append(b)}const s=document.createElement('span');s.textContent=x;$('toast').append(s);$('toast').hidden=true;$('toast').offsetWidth;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('toast').hidden=true,2600)}
+function punit(n){if(mode!=='jeu')return;reste=Math.max(0,reste-n);$('clk').classList.remove('moins');$('clk').offsetWidth;$('clk').classList.add('moins')}
+function trouve(z){
+ const s=SALLES[salle],g=$('sc3').querySelector(`[data-k="${z.k}"]`),[x,y]=centre(z);vu.push(cle(s,z.k));calme=0;
+ g.innerHTML=z.o;if(!z.o)g.removeAttribute('tabindex');g.classList.remove('pop');g.getBoundingClientRect();g.classList.add('pop');
+ fx().insertAdjacentHTML('beforeend',`<circle class="r" cx="${x}" cy="${y}" r="40" fill="none" stroke="#fff" stroke-width="7"/><g class="v"><circle cx="${x}" cy="${y}" r="17" fill="#2f7a55" stroke="#fff" stroke-width="3"/><path d="M${x-7} ${y+.5}l5 5.500l9.500-11" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`);
+ const v=fx().lastElementChild;setTimeout(()=>v.remove(),1500);
+ S.ok();try{navigator.vibrate?.(35)}catch(e){}barre();$('toast').hidden=true;
+ const reussi=plan[salle].every(k=>vu.includes(cle(s,k)));
+ if(mode==='train'){arret=true;ouvert=z.k;feuille();$('sheet').hidden=false;$('sh').focus({preventScroll:true});return}
+ toast(E[z.k][l][0]);if(reussi)suite();
+}
+function feuille(){$('sh').textContent=E[ouvert][l][0];$('sf').textContent=E[ouvert][l][1]}
+function suite(){
+ arret=true;const g=++gl,der=salle===2;setTimeout(()=>{if(g!==gl)return;S.piece();$('toast').hidden=true;$('c1').textContent=T[l].ok[salle];$('c2').textContent=der?'':T[l].nx+T[l][NOMS[salle+1]];$('carte').hidden=false},650);
+ setTimeout(()=>{if(g!==gl)return;$('carte').hidden=true;if(der){fin(true);return}salle++;entre();arret=false},2150);
+}
+function tape(e){
+ if(arret||view!=='play')return;const svg=$('sc3').firstElementChild,m=svg.getScreenCTM();if(!m)return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());vise(p.x,p.y);
+}
+function vise(x,y){
+ const s=SALLES[salle],ech=390/Math.max(300,$('sc3').clientWidth),mg=12*Math.max(1,ech);
+ const dist=z=>{const[a,b,c,d]=z.b,dx=Math.max(a-x,0,x-a-c),dy=Math.max(b-y,0,y-b-d);return Math.hypot(dx,dy)},loin=z=>{const[a,b]=centre(z);return Math.hypot(a-x,b-y)};
+ const mal=z=>plan[salle].includes(z.k)&&!vu.includes(cle(s,z.k)),Z=P[s].z.filter(z=>z.k);
+ const c=Z.filter(z=>mal(z)&&dist(z)<=mg).sort((a,b)=>loin(a)-loin(b))[0];if(c){trouve(c);return}
+ const d=Z.filter(z=>!mal(z)&&(z.o)&&dist(z)<=2).sort((a,b)=>z0(a)-z0(b)||loin(a)-loin(b))[0];
+ if(d&&vu.includes(cle(s,d.k)))return;
+ fx().insertAdjacentHTML('beforeend',`<g><path d="M${x-10} ${y-10}l20 20M${x+10} ${y-10}l-20 20" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M${x-10} ${y-10}l20 20M${x+10} ${y-10}l-20 20" stroke="#c2402a" stroke-width="5.500" stroke-linecap="round"/></g>`);const n=fx().lastElementChild;setTimeout(()=>n.remove(),600);
+ S.non();if(d){const g=$('sc3').querySelector(`[data-k="${d.k}"]`);g.classList.remove('non');g.getBoundingClientRect();g.classList.add('non');punit(3);toast(D[l][d.k]||D[l].ok,mode==='jeu'?'−3 '+T[l].s:'')}else{punit(1);if(mode==='jeu')toast(D[l].ok,'−1 '+T[l].s)}
+}
+const z0=z=>z.d?0:1;
+const etoiles=()=>Math.max(1,Math.round((5-4*Math.pow(1-vu.length/total(),.8))*10)/10);
+function fin(ok){
+ arret=true;gl++;fini=ok;const voir=()=>{$('carte').hidden=true;view='end';texts();scrollTo(0,0);$('et').focus({preventScroll:true})};
+ $('toast').hidden=true;if(mode==='train'||ok){voir();return}
+ S.ding();try{navigator.vibrate?.([60,60,60])}catch(e){}$('c1').textContent=T[l].ding;$('c2').textContent='';$('carte').hidden=false;const g=gl;setTimeout(()=>{if(g===gl)voir()},1700);
+}
+function texts(){
+ const L=T[l];document.documentElement.lang=l;document.title=L.title;
+ for(const e of document.querySelectorAll('[data-t]'))e.textContent=L[e.dataset.t]||'';
+ $('lang').textContent=l==='en'?'FR':'EN';$('lang').setAttribute('aria-label',l==='en'?'Passer en français':'Switch to English');$('lang').hidden=view==='play';
+ for(const k of ['home','play','end'])$(k).hidden=view!==k;
+ if(view!=='end')return;
+ const f=vu.length,n=total(),e=etoiles(),tr=mode==='train';
+ const man=plan.flatMap((r,i)=>r.map(k=>cle(SALLES[i],k))).filter(k=>!vu.includes(k)),nm=k=>nomE(k)[l];
+ $('sc').textContent=f+' / '+n;$('et').textContent=tr?L.tend:L.r[f===n?4:e>=4?3:e>=3?2:e>=2?1:0];$('es').textContent=tr?L.tes(n):L.es(f,n,Math.max(0,Math.floor(reste)));
+ $('avis').hidden=tr;$('st').style.width=e/5*100+'%';$('nb').textContent=l==='en'?e.toFixed(1):e.toFixed(1).replace('.',',');
+ const pire=['cheveu','tache','papier','feuilles','clim','porte','bouchon','brosse','chaussette','lampe'],mk=man.map(k=>k.split('.')[1]),w=pire.find(k=>mk.includes(k))||mk[0];
+ $('av').textContent=!w?L.good:l==='id'?L.bad(E[w].id[0]):E[w][l][2];
+ const li=man.length?man:plan.flatMap((r,i)=>r.map(k=>cle(SALLES[i],k)));
+ $('lh').textContent=man.length?L.miss:L.all;$('list').innerHTML=li.map(k=>`<li><div><b>${nm(k)[0]}</b><span>${nm(k)[1]}</span></div></li>`).join('');
+ $('cta').hidden=l==='id';$('share').hidden=tr;$('share').textContent=L.share;$('txt').hidden=true;
+ $('wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(L.wa||'')}`;$('fo').href=l==='fr'?'/fr/proprietaires/':'/owners/';
+}
+function begin(m){
+ mode=m;gl++;vu=[];salle=0;reste=TEMPS;fini=false;ouvert=null;let der='';
+ // le même défaut (poubelle, serviette) ne revient pas dans deux pièces d'une même partie
+ const pris=new Set();plan=SALLES.map(s=>{const t=P[s].z.filter(z=>z.m!=null).map(z=>z.k);if(m==='train')return t;const r=mel(t).filter(k=>!pris.has(k)).slice(0,P[s].n);r.forEach(k=>pris.add(k));return r});
+ for(const i of ['carte','sheet','toast'])$(i).hidden=true;view='play';texts();entre();arret=true;const g=gl;
+ $('c1').textContent=T[l][NOMS[0]];$('c2').textContent=T[l].go;$('carte').hidden=false;note(660,.01,0,.001);
+ setTimeout(()=>{if(g!==gl)return;$('carte').hidden=true;arret=false;av=performance.now()},1500);av=performance.now();requestAnimationFrame(boucle);
+}
+$('start').onclick=()=>begin('jeu');$('train').onclick=()=>begin('train');$('again').onclick=()=>begin('jeu');
+$('sc3').addEventListener('pointerdown',tape);
+$('sc3').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!arret){const g=e.target.closest('.it');if(g){e.preventDefault();const z=P[SALLES[salle]].z.find(z=>z.k===g.dataset.k);vise(...centre(z))}}});
+$('next').onclick=()=>{$('sheet').hidden=true;ouvert=null;const s=SALLES[salle];if(plan[salle].every(k=>vu.includes(cle(s,k))))suite();else arret=false};
+$('snd').onclick=()=>{son=!son;$('snd').setAttribute('aria-pressed',son)};
+$('lang').onclick=()=>{l=l==='en'?'fr':'en';texts()};
+$('share').onclick=async()=>{const e=etoiles(),m=T[l].msg(l==='en'?e.toFixed(1):e.toFixed(1).replace('.',','))+GAME_URL;
+ if(navigator.share&&/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){try{await navigator.share({text:m});return}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(m);$('share').textContent=T[l].done}catch(e){$('txt').value=m;$('txt').hidden=false;$('txt').select()}};
+window.essai={get G(){return{plan,vu,salle,reste,view,arret,mode}},P,set reste(v){reste=v}};
+document.body.insertAdjacentHTML('beforeend',`<svg width="0" height="0" style="position:absolute" aria-hidden="true">${DEFS}</svg>`);
+$('shot').innerHTML=dessin('chambre',['cadre','cheveu','lampe','drap','poubelle'],false).replace('meet',innerWidth>700?'meet':'slice').replace('0 0 390 620','0 40 390 460');texts();
+}
+</script>
+<script src="/assets/js/fete.js?v=5" data-n="#sc" data-paliers="7,10,13" data-pluie="petale"></script>
+</body>
+</html>

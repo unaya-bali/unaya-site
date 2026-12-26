@@ -2,7 +2,7 @@
 // Les fonctions de paiement (/api/pay/...) ne sont pas redirigées, pour ne pas casser Beds24 / Midtrans pendant la transition.
 
 // Jeux (24/12/2026) : /jeu/ et 7 jeux sont publics, accord de Seb (« Trouve l'erreur » = /jeu/annonce/, ajouté le 24/12 à 18 h).
-// Reste privé, avec une clé dans le lien (?cle=…, ici seulement son empreinte) : /jeu/tresor/ (voyageurs dans la villa).
+// Reste privé, avec une clé dans le lien (?cle=…, ici seulement son empreinte) : /jeu/tresor/ (voyageurs dans la villa) et, le temps des essais, /jeu/menage/ (26/12/2026).
 // Sans la clé → page 404. JEU_HASH = clé générale de Seb.
 const JEU_HASH = '2c2b5b1355c500df0f3ba8a7e375283cae8e3355b36ca8da675c8bba254d9cb3';
 // Chasse au trésor : 2e clé, imprimée sur les cartes QR des villas. Elle n'ouvre que /jeu/tresor/, pas les autres jeux.
@@ -48,7 +48,7 @@ export async function onRequest({ request, next }) {
   }
   let chemin = url.pathname;
   try { for (let i = 0; i < 5; i++) chemin = decodeURIComponent(chemin); } catch (e) { /* adresse mal formée : on garde ce qui est décodé */ }
-  if (/[\\/]jeu([\\/.]|$)/i.test(chemin) && /[\\/]tresor([\\/.]|$)/i.test(chemin)) return jeu(request, url, chemin, next);
+  if (/[\\/]jeu([\\/.]|$)/i.test(chemin) && /[\\/](tresor|menage)([\\/.]|$)/i.test(chemin)) return jeu(request, url, chemin, next);
   // Ancienne adresse de l'annonce de Bingin (renommée « Heart of Bingin Villa » le 10/12/2026)
   const MOVED = {
     '/villas-for-sale/senara-oasis-bingin': '/villas-for-sale/heart-of-bingin-villa/',
