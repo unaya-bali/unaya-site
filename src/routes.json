@@ -47,6 +47,10 @@
     "en": "/owners/list-your-villa/",
     "fr": "/fr/proprietaires/confier-ma-villa/"
   },
+  "VerifierContrat": {
+    "en": "/owners/contract-check/",
+    "fr": "/fr/proprietaires/verifier-mon-contrat/"
+  },
   "Merci": {
     "en": "/thank-you/",
     "fr": "/fr/merci/"

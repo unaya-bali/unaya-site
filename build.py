@@ -18,7 +18,7 @@ WHATSAPP = {'VillaSuma': '6285190211324', 'VillaYuga': '6281330617077', 'VillaRu
 # Cloudflare Turnstile (case anti-robot) : clé PUBLIQUE du widget (la clé secrète va dans Cloudflare, variable TURNSTILE_SECRET)
 TURNSTILE_SITEKEY = '0x4AAAAAAFl92qPSywb2bEJt'
 SOCIAL = {'instagram': 'https://www.instagram.com/unayabali/', 'linktree': 'https://linktr.ee/Unaya_Management', 'facebook': 'https://www.facebook.com/61596220109877/', 'expat': 'https://www.expat.com/en/business/144786_unaya-bali-grup.html'}
-OWNER_PAGES = ['Proprietaires', 'ProprietairesServices', 'ProprietairesTarifs', 'ConfierMaVilla']
+OWNER_PAGES = ['Proprietaires', 'ProprietairesServices', 'ProprietairesTarifs', 'ConfierMaVilla', 'VerifierContrat']
 INVEST_PAGES = ['Investir', 'Terrains', 'TerrainMelasti', 'TerrainMelasti795', 'VillasAVendre', 'ArawaVillas', 'ArawaVillaB', 'ArawaVillaD', 'VillaYugaVente', 'HeartOfBinginVente']
 INVEST_SUB = {'fr': [('Investir', 'Le guide pour investir'), ('VillasAVendre', 'Villas à vendre'), ('Terrains', 'Terrains disponibles')], 'en': [('Investir', 'Investment guide'), ('VillasAVendre', 'Villas for sale'), ('Terrains', 'Available land')]}
 NOINDEX = ('Merci', 'Paiement', 'Diagnostic')  # pages hors moteurs de recherche et hors sitemap / IndexNow (Diagnostic : 17/12/2026)
@@ -27,13 +27,13 @@ BEDS24 = {'VillaSuma': '359817', 'VillaYuga': '359816', 'VillaRumahJambu': '3598
 T = {  # textes communs
  'fr': dict(nav=[('Proprietaires','Propriétaires'),('Villas','Nos villas'),('Investir','Investir à Bali'),('ServicesVoyageurs','Services voyageurs'),('APropos','À propos'),('Contact','Contact')],
             book='Réserver', owner='Confier ma villa', menu='Menu', skip='Aller au contenu', main_menu='Menu principal',
-            sub=[('Proprietaires',"Vue d'ensemble"),('ProprietairesServices','Nos services'),('ProprietairesTarifs','Formules & tarifs'),('ConfierMaVilla','Confier ma villa')], sub_label='Propriétaires', portal='Espace propriétaire',
+            sub=[('Proprietaires',"Vue d'ensemble"),('ProprietairesServices','Nos services'),('ProprietairesTarifs','Formules & tarifs'),('ConfierMaVilla','Confier ma villa'),('VerifierContrat','Vérifier mon contrat')], sub_label='Propriétaires', portal='Espace propriétaire',
             f_nav='Navigation', f_contact='Contact', f_company='Société', f_links=[('Proprietaires','Propriétaires'),('Villas','Nos villas'),('Investir','Investir à Bali'),('VillasAVendre','Villas à vendre'),('Terrains','Terrains'),('ServicesVoyageurs','Services voyageurs'),('FAQ','FAQ'),('Contact','Contact')], f_zh='Zones & guides', f_zones=[('ZoneUluwatu','Uluwatu & Jimbaran'),('ZoneTanahLot','Tanah Lot & Canggu'),('ZoneSeminyak','Seminyak & Kerobokan'),('Guides','Nos guides'),('GuideGestion','Gestion de villa'),('GuideRendement','Combien rapporte une villa'),('GuideLeasehold','Le leasehold expliqué'),('GuideOuLoger','Où louer à Bali')],
             legal=[('MentionsLegales','Mentions légales'),('Confidentialite','Confidentialité'),('Conditions','Conditions de réservation')],
             country='Indonésie', build='Unaya Build — Investir à Bali', ogloc='fr_FR'),
  'en': dict(nav=[('Proprietaires','Owners'),('Villas','Our villas'),('Investir','Invest in Bali'),('ServicesVoyageurs','Guest services'),('APropos','About'),('Contact','Contact')],
             book='Book', owner='List my villa', menu='Menu', skip='Skip to content', main_menu='Main menu',
-            sub=[('Proprietaires','Overview'),('ProprietairesServices','Our services'),('ProprietairesTarifs','Plans & pricing'),('ConfierMaVilla','List my villa')], sub_label='Owners', portal='Owner portal',
+            sub=[('Proprietaires','Overview'),('ProprietairesServices','Our services'),('ProprietairesTarifs','Plans & pricing'),('ConfierMaVilla','List my villa'),('VerifierContrat','Check my contract')], sub_label='Owners', portal='Owner portal',
             f_nav='Navigation', f_contact='Contact', f_company='Company', f_links=[('Proprietaires','Owners'),('Villas','Our villas'),('Investir','Invest in Bali'),('VillasAVendre','Villas for sale'),('Terrains','Land'),('ServicesVoyageurs','Guest services'),('FAQ','FAQ'),('Contact','Contact')], f_zh='Areas & guides', f_zones=[('ZoneUluwatu','Uluwatu & Jimbaran'),('ZoneTanahLot','Tanah Lot & Canggu'),('ZoneSeminyak','Seminyak & Kerobokan'),('Guides','Our guides'),('GuideGestion','Villa management'),('GuideRendement','Villa rental income'),('GuideLeasehold','Leasehold explained'),('GuideOuLoger','Where to stay in Bali')],
             legal=[('MentionsLegales','Legal notice'),('Confidentialite','Privacy'),('Conditions','Booking terms')],
             country='Indonesia', build='Unaya Build — Invest in Bali', ogloc='en_US'),
@@ -124,7 +124,7 @@ def with_subnav(body, lang, page):
     if b.startswith('<section class="u-hero'):
         i = b.index('</section>') + len('</section>')
         return b[:i] + '\n' + sn + b[i:]
-    if page in INVEST_PAGES and '<section' in body:
+    if (page in INVEST_PAGES or page == 'VerifierContrat') and '<section' in body:
         i = body.index('</section>', body.index('<section')) + len('</section>')
         return body[:i] + '\n' + sn + body[i:]
     return sn + '\n' + body
@@ -564,6 +564,8 @@ SEO_TITLES = {
  ('en','ProprietairesServices'): 'Bali Villa Management Services — Unaya Bali',
  ('fr','ConfierMaVilla'): 'Confier ma villa en gestion à Bali — Unaya Bali',
  ('en','ConfierMaVilla'): 'List Your Villa for Management in Bali — Unaya Bali',
+ ('fr','VerifierContrat'): 'Contrat de gestion villa Bali : 10 points à vérifier | Unaya',
+ ('en','VerifierContrat'): 'Bali Villa Management Contract: 10 Points to Check | Unaya',
  ('fr','Investir'): 'Investir dans une villa à Bali : le guide — Unaya Bali',
  ('en','Investir'): 'Investing in a Villa in Bali: the Guide — Unaya Bali',
  ('fr','Terrains'): 'Terrains à Bali (bail, zone rose) — Unaya Bali',
@@ -583,6 +585,9 @@ SEO_TITLES = {
  ('en','TerrainMelasti795'): '795 m² Land in Melasti, Uluwatu — Leasehold or Freehold | Unaya Bali',
  ('en','TerrainMelasti'): '500 m² Land in Melasti, Uluwatu — Leasehold or Freehold | Unaya Bali',
 }
+OG_IMG = {'VerifierContrat': 'og-contrat-{}.jpg'}  # image de partage propre à une page (sinon og-unaya.jpg)
+DESC[('fr','VerifierContrat')] = 'Quelqu’un gère votre villa à Bali ? Passez votre contrat de gestion au scanner : 10 questions, 2 minutes, et les questions à envoyer à votre gérant.'
+DESC[('en','VerifierContrat')] = 'Does someone manage your villa in Bali? Scan your management contract: 10 questions, 2 minutes, and the questions to send your manager.'
 SEO_TITLES.update(KW.TITLES)
 DESC.update(KW.DESCS)
 import lastmod as _LM
@@ -596,7 +601,7 @@ LODGING = {
  'VillaRumahJambu': dict(name='Rumah Jambu', loc='Balangan, Uluwatu', img='rj-g1.jpg', rooms=2, guests=4),
 }
 PARENT = {'VillaYugaVente':'VillasAVendre','HeartOfBinginVente':'VillasAVendre','VillaSuma':'Villas','VillaYuga':'Villas','VillaRumahJambu':'Villas','TerrainMelasti':'Terrains','TerrainMelasti795':'Terrains','ArawaVillas':'VillasAVendre','ArawaVillaB':'ArawaVillas','ArawaVillaD':'ArawaVillas',
-          'ProprietairesServices':'Proprietaires','ProprietairesTarifs':'Proprietaires','ConfierMaVilla':'Proprietaires','SiteWeb':'Proprietaires','GuideLeasehold':'Guides','GuideRendement':'Guides','GuideGestion':'Guides','GuideCout':'Guides','GuideOuLoger':'Guides'}
+          'ProprietairesServices':'Proprietaires','ProprietairesTarifs':'Proprietaires','ConfierMaVilla':'Proprietaires','VerifierContrat':'Proprietaires','SiteWeb':'Proprietaires','GuideLeasehold':'Guides','GuideRendement':'Guides','GuideGestion':'Guides','GuideCout':'Guides','GuideOuLoger':'Guides'}
 
 def jsonld(lang, page, title, body):
     canon = SITE + url(page, lang)
@@ -637,10 +642,11 @@ def layout(lang, page, title, desc, body):
     def _ver(m):  # version des scripts de page (cache navigateur 7 jours)
         f = os.path.join(base, 'assets/js', m.group(1))
         return m.group(0) if not os.path.exists(f) else f'/assets/js/{m.group(1)}?v={hashlib.md5(open(f, "rb").read()).hexdigest()[:8]}"'
-    out = re.sub(r'/assets/js/((?:arawa-charts|invest|diagnostic)\.js)"', _ver, out)
-    if page == 'Diagnostic':
-        f = os.path.join(base, 'assets/css/diagnostic.css')
-        out = out.replace('/assets/css/diagnostic.css"', f'/assets/css/diagnostic.css?v={hashlib.md5(open(f, "rb").read()).hexdigest()[:8]}"')
+    out = re.sub(r'/assets/js/((?:arawa-charts|invest|diagnostic|contrat)\.js)"', _ver, out)
+    if page in ('Diagnostic', 'VerifierContrat'):
+        css = 'contrat.css' if page == 'VerifierContrat' else 'diagnostic.css'
+        f = os.path.join(base, 'assets/css', css)
+        out = out.replace(f'/assets/css/{css}"', f'/assets/css/{css}?v={hashlib.md5(open(f, "rb").read()).hexdigest()[:8]}"')
     return out
 
 def _layout(lang, page, title, desc, body):
@@ -658,7 +664,7 @@ def _layout(lang, page, title, desc, body):
 <link rel="alternate" hreflang="{other}" href="{SITE + url(page, other)}">
 <link rel="alternate" hreflang="x-default" href="{SITE + url(page, 'en')}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Unaya Bali"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:url" content="{canon}"><meta property="og:image" content="{SITE}/assets/images/og-unaya.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Unaya Management"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}/assets/images/og-unaya.jpg"><meta property="og:locale" content="{T[lang]['ogloc']}">
+<meta property="og:url" content="{canon}"><meta property="og:image" content="{SITE}/assets/images/{OG_IMG.get(page, "og-unaya.jpg").format(lang)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Unaya Management"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}/assets/images/{OG_IMG.get(page, "og-unaya.jpg").format(lang)}"><meta property="og:locale" content="{T[lang]['ogloc']}">
 <meta name="color-scheme" content="only light">
 <link rel="icon" href="/assets/logos/symbole.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/jost-v20-latin-regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/cormorant-garamond-v21-latin-regular.woff2" as="font" type="font/woff2" crossorigin>

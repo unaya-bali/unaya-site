@@ -1,0 +1,87 @@
+/* « Passez votre contrat au scanner » — fichier fabriqué par tools/contrat/construire.py (source : tools/contrat/contrat.css) */
+.cs{--aub:#3f2a3a;--deep:#2b1b27;--or:#d2a48c;--perle:#f7f2ee;--mute:#cdbcc4;--v:#2f7a55;--o:#b9771c;--r:#b93a26}
+.cs *{box-sizing:border-box;min-width:0}
+.cs{position:relative;scroll-margin-top:80px;background:var(--deep);color:var(--perle);font:17px/1.45 Jost,"Avenir Next",sans-serif;font-weight:400;overflow-x:clip}
+.cs h1,.cs h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.06;margin:0;text-wrap:balance}
+.cs h1:focus,.cs h2:focus{outline:0}
+.cs p{margin:0;text-wrap:pretty}
+.cs button,.cs a.btn{font:500 18px/1.25 Jost,sans-serif;min-height:54px;padding:15px 22px;border:0;border-radius:27px;cursor:pointer;text-align:center;text-decoration:none;display:block;width:100%;touch-action:manipulation;color:inherit}
+.cs .main,.cs a.btn.main{background:var(--or);color:var(--deep)}
+.cs .ghost{background:none;color:var(--perle);box-shadow:inset 0 0 0 1.5px #ffffff66}
+.cs button:active,.cs a.btn:active{transform:scale(.985)}
+.cs :focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.cs [hidden]{display:none!important}
+.cs .cs-m{max-width:600px;margin:auto}
+
+/* accueil */
+.cs #cs-home{min-height:calc(100vh - 80px);min-height:calc(100svh - 80px);display:flex;flex-direction:column;padding:30px 22px 34px;gap:22px}
+.cs #cs-home .feuille{flex:1 1 0;min-height:230px;max-height:440px}
+.cs .txt{display:grid;gap:14px;margin-top:auto}
+.cs .txt h1{font-size:clamp(42px,12.4vw,62px)}
+.cs .petit{font-size:15px;color:var(--mute)}
+
+/* la feuille */
+.cs .feuille{position:relative;display:flex;justify-content:center;overflow:hidden}
+.cs .feuille svg{height:100%;width:auto;max-width:100%;display:block}
+.cs .rayon{animation:cs-scan 3.2s ease-in-out infinite alternate}
+@keyframes cs-scan{from{transform:translateY(0)}to{transform:translateY(330px)}}
+.cs .pose{animation:cs-pose .4s cubic-bezier(.2,1.7,.4,1) both;transform-box:fill-box;transform-origin:center}
+@keyframes cs-pose{from{transform:scale(0) rotate(-40deg)}}
+
+/* questions */
+.cs #cs-quiz{min-height:calc(100vh - 80px);min-height:calc(100svh - 80px);display:flex;flex-direction:column;padding:22px 20px}
+.cs #cs-quiz .feuille{height:29vh;height:29svh;min-height:150px;flex:none}
+.cs #cs-quiz .feuille svg{height:auto;width:min(100%,430px);align-self:flex-start;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.cs #cs-num{margin:16px 0 6px;color:var(--or);font-weight:500}
+.cs #cs-q{font-size:clamp(29px,8.2vw,38px);min-height:2.12em}
+.cs #cs-rep{display:grid;gap:10px;margin-top:14px}
+.cs #cs-rep button{background:var(--aub);text-align:left;border-radius:18px;padding:14px 18px;line-height:1.3;min-height:58px}
+.cs #cs-rep button.pris{background:var(--or);color:var(--deep)}
+.cs #cs-rep button.sais{background:none;box-shadow:inset 0 0 0 1.5px #ffffff44;color:var(--mute);text-align:center;min-height:50px;padding:11px}
+.cs #cs-retour{background:none;color:var(--mute);width:auto;margin:10px auto 0;min-height:44px;padding:8px 20px;font-size:16px;text-decoration:underline;text-underline-offset:3px}
+@media(max-height:720px){.cs #cs-quiz{padding:14px 18px 12px}
+.cs #cs-quiz .feuille{height:104px;min-height:0}
+.cs #cs-num{margin:10px 0 2px;font-size:16px}
+.cs #cs-q{font-size:27px;min-height:0}
+.cs #cs-rep{gap:8px;margin-top:10px}
+.cs #cs-rep button{min-height:50px;padding:10px 16px;font-size:17px}
+.cs #cs-rep button.sais{min-height:44px;padding:8px}
+.cs #cs-retour{margin-top:4px}
+}
+
+/* résultat */
+.cs #cs-res{padding:30px 20px 44px;display:grid;gap:16px}
+.cs .jauge{position:relative;width:min(250px,64vw);margin:6px auto 0}
+.cs .jauge svg{display:block;width:100%}
+.cs .jauge circle{transition:stroke-dashoffset .1s}
+.cs .jauge b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 clamp(72px,20vw,92px)/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;padding-bottom:.12em}
+.cs .jauge small{position:absolute;left:0;right:0;bottom:19%;text-align:center;color:var(--mute);font-size:15px}
+.cs #cs-verdict{text-align:center}
+.cs #cs-verdict .vt{font-size:clamp(34px,9.6vw,44px)}
+.cs #cs-verdict p{margin-top:8px}
+.cs .trois{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.cs .trois div{background:var(--aub);border-radius:16px;padding:12px 6px;font-size:15px;line-height:1.2}
+.cs .trois strong{display:block;font:600 34px/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;margin-bottom:3px}
+.cs .pt{background:var(--perle);color:#2e2429;border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:30px 1fr;column-gap:12px;row-gap:4px}
+.cs .pt i{grid-row:1/3;width:30px;height:30px;border-radius:50%;color:#fff;font:600 19px/30px Jost,sans-serif;text-align:center}
+.cs .pt b{font-weight:500;line-height:1.3;align-self:center}
+.cs .pt p{font-size:16.5px}
+.cs .pt.r i{background:var(--r)}
+.cs .pt.o i{background:var(--o)}
+.cs .pt.v i{background:var(--v)}
+.cs #cs-res h2{font-size:31px;margin-top:10px}
+.cs #cs-ok{color:var(--mute)}
+.cs .bloc{background:var(--aub);border-radius:20px;padding:20px;display:grid;gap:12px}
+.cs .bloc h2{margin:0!important}
+.cs .bloc ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.cs #cs-msg{width:100%;height:190px;resize:vertical;background:var(--deep);color:var(--perle);border:0;border-radius:14px;padding:14px;font:16px/1.45 Jost,sans-serif}
+.cs .fine{font-size:14px;color:var(--mute);text-align:center}
+@media (prefers-reduced-motion:reduce){.cs *,.cs *::before,.cs *::after{animation:none!important;transition:none!important}
+}
+
+.cs p,.cs h1,.cs h2,.cs li{color:inherit}.cs .petit,.cs .fine,.cs .jauge small,.cs #cs-ok{color:var(--mute)}.cs #cs-num{color:var(--or)}
+@media(min-width:900px){.cs #cs-home{max-width:1080px;flex-direction:row-reverse;align-items:center;gap:70px;min-height:620px;padding:50px 32px}.cs #cs-home .feuille{flex:0 0 380px;height:540px;max-height:none}.cs #cs-home .txt{margin:0;flex:1;gap:20px}.cs #cs-home .txt h1{font-size:72px}.cs #cs-home button{max-width:340px}.cs #cs-quiz{min-height:700px}.cs #cs-rep button:hover{box-shadow:inset 0 0 0 1.5px var(--or)}}
+/* les 10 points, sous le scanner */
+.cs-pts{max-width:860px;margin:0 auto;padding:0;list-style:none;counter-reset:p;display:grid;gap:14px}.cs-pts li{counter-increment:p;position:relative;background:#fbf8f5;border:1px solid var(--ligne);border-radius:20px;padding:22px 24px 20px 74px}.cs-pts li::before{content:counter(p);position:absolute;left:22px;top:20px;width:34px;height:34px;border-radius:50%;background:var(--aubergine);color:#fff;font:500 16px/34px Jost,sans-serif;text-align:center;font-variant-numeric:lining-nums}.cs-pts h3{font:500 26px/1.1 "Cormorant Garamond",serif;margin:3px 0 6px}.cs-pts p{margin:0;font-size:16.5px;line-height:1.55}.cs-note{max-width:860px;margin:20px auto 0;font-size:14.5px;text-align:center;opacity:.8}
+@media(max-width:640px){.cs-pts li{padding:18px 18px 18px 62px}.cs-pts li::before{left:16px;top:16px}}
+main .cs h1,main .cs h2{line-height:1.08!important}@media(max-width:899px){.cs #cs-home .petit{padding-right:64px}}

@@ -1,0 +1,28 @@
+<!-- title: {{titre}} -->
+<link rel="stylesheet" href="/assets/css/contrat.css">
+<div class="hm">
+<section class="cs" id="cs" data-lang="{{lang}}">
+<div class="cs-m" id="cs-home">
+  <div class="feuille" id="cs-f0" aria-hidden="true"></div>
+  <div class="txt"><h1 data-t="title">{{h1}}</h1><p data-t="sub">{{sub}}</p><button id="cs-start" class="main" type="button" data-t="play">{{play}}</button><p class="petit" data-t="priv">{{priv}}</p></div>
+</div>
+<div class="cs-m" id="cs-quiz" hidden>
+  <div class="feuille" id="cs-f1" aria-hidden="true"></div>
+  <p id="cs-num"></p><h2 id="cs-q" tabindex="-1"></h2>
+  <div id="cs-rep"></div><button id="cs-retour" type="button" data-t="back"></button>
+</div>
+<div class="cs-m" id="cs-res" hidden>
+  <div class="jauge"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" fill="none" stroke="#3f2a3a" stroke-width="13"/><circle id="cs-arc" cx="100" cy="100" r="88" fill="none" stroke-width="13" stroke-linecap="round" transform="rotate(-90 100 100)"/></svg><b id="cs-note"></b><small data-t="sur"></small></div>
+  <div id="cs-verdict"><h2 class="vt" id="cs-vt" tabindex="-1"></h2><p id="cs-vp"></p></div>
+  <div class="trois" id="cs-trois"></div>
+  <h2 id="cs-ph"></h2><div id="cs-pts" style="display:grid;gap:12px"></div><p id="cs-ok"></p>
+  <div class="bloc" id="cs-bmsg"><h2 data-t="mh"></h2><p data-t="mp"></p><textarea id="cs-msg" readonly aria-label="Message"></textarea><button id="cs-copie" class="main" type="button"></button></div>
+  <div class="bloc"><h2 data-t="uh"></h2><p data-t="up"></p><a id="cs-wa" class="btn main" target="_blank" rel="noopener" data-t="ub"></a></div>
+  <div class="bloc"><h2 data-t="ch"></h2><ul id="cs-chez"></ul><a id="cs-tar" class="btn ghost" data-t="cb"></a></div>
+  <button id="cs-again" class="ghost" type="button" data-t="again"></button>
+  <p class="fine" data-t="fine"></p>
+</div>
+</section>
+<section class="u-sec u-sec--white hm-sec"><div class="u-wrap"><div class="u-head u-head--c"><h2>{{h2}}</h2><p>{{p2}}</p></div><ol class="cs-pts">{{points}}</ol><p class="cs-note">{{fine}}</p></div></section>
+</div>
+<script src="/assets/js/contrat.js" defer></script>

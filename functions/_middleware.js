@@ -2,7 +2,7 @@
 // Les fonctions de paiement (/api/pay/...) ne sont pas redirigées, pour ne pas casser Beds24 / Midtrans pendant la transition.
 
 // Jeux (24/12/2026) : /jeu/ et 7 jeux sont publics, accord de Seb (« Trouve l'erreur » = /jeu/annonce/, ajouté le 24/12 à 18 h).
-// Reste privé, avec une clé dans le lien (?cle=…, ici seulement son empreinte) : /jeu/tresor/ (voyageurs dans la villa) et, le temps des essais, /jeu/contrat/ (scanner de contrat, 26/12/2026).
+// Reste privé, avec une clé dans le lien (?cle=…, ici seulement son empreinte) : /jeu/tresor/ (voyageurs dans la villa).
 // /jeu/menage/ et /jeu/arnaque/ : publics depuis le 26/12/2026 (accord de Seb), mais pas sur la page des jeux ni dans Google (noindex).
 // Sans la clé → page 404. JEU_HASH = clé générale de Seb.
 const JEU_HASH = '2c2b5b1355c500df0f3ba8a7e375283cae8e3355b36ca8da675c8bba254d9cb3';
@@ -49,7 +49,9 @@ export async function onRequest({ request, next }) {
   }
   let chemin = url.pathname;
   try { for (let i = 0; i < 5; i++) chemin = decodeURIComponent(chemin); } catch (e) { /* adresse mal formée : on garde ce qui est décodé */ }
-  if (/[\\/]jeu([\\/.]|$)/i.test(chemin) && /[\\/](tresor|contrat)([\\/.]|$)/i.test(chemin)) return jeu(request, url, chemin, next);
+  if (/[\\/]jeu([\\/.]|$)/i.test(chemin) && /[\\/](tresor)([\\/.]|$)/i.test(chemin)) return jeu(request, url, chemin, next);
+  // Scanner de contrat : passé de /jeu/contrat/ (privé, essais) à la partie propriétaires, public (accord de Seb du 26/12/2026)
+  if (/^\/jeu\/contrat(\/|$)/.test(url.pathname)) return Response.redirect('https://unayabali.com' + (url.searchParams.get('lang') === 'fr' ? '/fr/proprietaires/verifier-mon-contrat/' : '/owners/contract-check/'), 301);
   // Ancienne adresse de l'annonce de Bingin (renommée « Heart of Bingin Villa » le 10/12/2026)
   const MOVED = {
     '/villas-for-sale/senara-oasis-bingin': '/villas-for-sale/heart-of-bingin-villa/',

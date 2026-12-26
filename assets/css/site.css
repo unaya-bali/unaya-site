@@ -1480,3 +1480,6 @@ a.ow-zone{display:block;text-decoration:none}
 
 .px-usd{display:block;font-family:'Jost',sans-serif;font-size:13px;font-weight:400;opacity:.75;margin-top:2px;letter-spacing:0}
 .ar-pr strong small.px-usd{font-size:13px;margin-right:0}
+
+/* Propriétaires : renvoi vers le scanner de contrat (26/12/2026) */
+.ow-scan{max-width:1040px;margin:20px auto 0;background:#fff;border:1px solid var(--ligne);border-radius:22px;padding:28px 34px;display:flex;align-items:center;justify-content:space-between;gap:28px}.ow-scan h3{font:500 30px/1.1 'Cormorant Garamond',serif;margin:0 0 6px;color:var(--aubergine)}.ow-scan p{margin:0;max-width:620px}.ow-scan .u-btn{flex:none}@media(max-width:760px){.ow-scan{flex-direction:column;align-items:flex-start;padding:24px}.ow-scan .u-btn{width:100%;text-align:center}}
