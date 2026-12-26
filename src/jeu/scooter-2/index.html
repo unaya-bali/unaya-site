@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Scooter Bali 2</title>
-<meta name="description" content="Dodge the dogs, catch the coconuts, get to the villa on time.">
-<link rel="canonical" href="https://unayabali.com/jeu/scooter-2/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Unaya Bali"><meta property="og:title" content="Scooter Bali 2"><meta property="og:description" content="Dodge the dogs, catch the coconuts, get to the villa on time."><meta property="og:url" content="https://unayabali.com/jeu/scooter-2/"><meta property="og:image" content="https://unayabali.com/jeu/partage/scooter-2.jpg?v=1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+
+<meta name="description" content="Ride the real roads of Bali to our three villas, before sunset.">
 <meta name="darkreader-lock">
+<link rel="canonical" href="https://unayabali.com/jeu/scooter-2/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Unaya Bali"><meta property="og:title" content="Scooter Bali 2"><meta property="og:description" content="Ride the real roads of Bali to our three villas, before sunset."><meta property="og:url" content="https://unayabali.com/jeu/scooter-2/"><meta property="og:image" content="https://unayabali.com/jeu/partage/scooter-2.jpg?v=1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/logos/symbole.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -71,7 +72,7 @@ button:active,a.btn:active{transform:scale(.98)}
 
   <main id="home" class="panel">
     <div class="logo"><svg viewBox="17.5 11.5 65 75" aria-hidden="true"><g fill="none" stroke="#D2A48C" stroke-linecap="round"><path d="M20 14V54A30 30 0 0 0 80 54V14" stroke-width="5"/><path d="M34 14V53A16 16 0 0 0 66 53V14" stroke-width="2.4"/></g><circle cx="50" cy="30" r="5" fill="#D2A48C"/></svg>UNAYA</div>
-    <div class="in"><h1>Scooter Bali 2</h1><p data-t="sub"></p><div class="how"><p data-t="how1"></p><p data-t="how2"></p></div><button id="start" class="main" type="button" data-t="play"></button><p id="best" class="fine" hidden></p></div>
+    <div class="in"><h1>Scooter Bali 2</h1><p data-t="sub"></p><div class="how"><p data-t="how1"></p><p data-t="how2"></p></div><button id="start" class="main" type="button" data-t="play"></button><p id="best" class="fine" hidden></p><p class="fine">Carte / Map: <a style="color:inherit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></p></div>
   </main>
 
   <main id="stop" class="panel solid" hidden>
@@ -90,11 +91,11 @@ button:active,a.btn:active{transform:scale(.98)}
       <button id="again" class="ghost" type="button" data-t="again"></button>
       <a class="btn ghost" id="book" data-t="book"></a>
       <a class="btn ghost" href="/jeu/" data-t="other"></a>
-      <p class="fine" data-t="safe"></p>
+      <p class="fine" data-t="safe"></p><p class="fine">Carte / Map: <a style="color:inherit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></p>
     </div>
   </main>
 </div>
-<script src="monde.js?v=3"></script>
+<script src="monde.js?v=4"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -103,18 +104,18 @@ const STORY_URL='unayabali.com/jeu';
 
 // ---- Les trois trajets : longueur (m), vitesse, temps avant la nuit (s), écart entre obstacles ----
 const LV=[
- {len:900,v:26,t:41,gap:[34,25],g:['#79b544','#69a53b'],sea:0,deco:['palm','hut','palm','rice','shrine','rice','penjor'],ob:['dog','hen','hole','hen','canang'],u:'yuga',n:'YUGA Bali',img:'/jeu/dessins/res-n.jpg',fr:'De Canggu à Nyanyi',en:'Canggu to Nyanyi'},
- {len:1150,v:30,t:47,gap:[31,22],g:['#c4b063','#b5a157'],sea:1,deco:['palm','bush','shrine','palm','bush','penjor'],ob:['dog','hole','bike','hen','canang','hole'],u:'suma',n:'SUMA Bali',img:'/jeu/dessins/res-b.jpg',fr:'De Jimbaran à Balangan',en:'Jimbaran to Balangan'},
- {len:1400,v:34,t:50,gap:[29,20],g:['#5b9450','#4f8646'],sea:1,deco:['palm','bush','palm','shrine','penjor','bush','palm'],ob:['monkey','dog','bike','hole','monkey','hen','canang'],u:'rumah-jambu',n:'Rumah Jambu',img:'/jeu/dessins/res-j.jpg',fr:'D’Uluwatu à Balangan',en:'Uluwatu to Balangan'}
+ {len:980,v:23,t:62,gap:[30,22],g:['#79b544','#69a53b'],sea:0,deco:['palm'],ob:['dog','hen','hole','hen','canang','bike'],u:'yuga',n:'YUGA Bali',img:'yuga-entree.jpg',fr:'Jalan Pantai Nyanyi, jusqu’à YUGA',en:'Jalan Pantai Nyanyi, down to YUGA'},
+ {len:1100,v:24,t:66,gap:[30,21],g:['#c4b063','#b5a157'],sea:1,deco:['palm'],ob:['dog','hole','bike','hen','canang','hole'],u:'suma',n:'SUMA Bali',img:'suma-entree.jpg',fr:'Jalan Pantai Balangan, jusqu’à SUMA',en:'Jalan Pantai Balangan, down to SUMA'},
+ {len:1080,v:25,t:72,gap:[29,20],g:['#5b9450','#4f8646'],sea:0,deco:['palm'],ob:['monkey','dog','bike','hole','hen','canang'],u:'rumah-jambu',n:'Rumah Jambu',img:'rumah-jambu.jpg',fr:'Jalan Pantai Balangan, puis la petite rue',en:'Jalan Pantai Balangan, then the little lane'}
 ];
 const T={
-fr:{sub:'Rentre à la villa avant le coucher du soleil. Cette fois, tout est en 3D.',how1:'Touche à gauche ou à droite, ou glisse, pour changer de file.',how2:'Évite les chiens, les poules et les trous. Ramasse les noix de coco. Et contourne les offrandes.',play:'Démarrer',pts:'points',best:'Ton record : ',on:'Son',off:'Muet',ready:'Trajet',left:' s',paused:'Pause',resume:'Reprendre',
+fr:{sub:'Les vraies routes de YUGA, SUMA et Rumah Jambu, avec leurs virages et leurs maisons.',how1:'Touche à gauche ou à droite, ou glisse, pour changer de file.',how2:'Évite les chiens, les poules et les trous. Ramasse les noix de coco. Et contourne les offrandes.',play:'Démarrer',pts:'points',best:'Ton record : ',on:'Son',off:'Muet',ready:'Trajet',left:' s',paused:'Pause',resume:'Reprendre',
  hit:{dog:'Un chien !',hen:'La poule !',hole:'Nid-de-poule !',bike:'Un scooter en face !',monkey:'Un singe !',canang:'Aïe, l’offrande'},steal:'Il t’a pris une noix de coco',respect:'On passe à côté',
  ok:'Arrivé avant la nuit',okp:n=>`Te voilà à ${n}. Pose le scooter, la piscine est ouverte.`,okj:n=>`Te voilà à ${n}. Pose le scooter, le jardin est à toi.`,ko:'La nuit est tombée',kop:m=>`Il restait ${m} m. Les nids-de-poule, ça ralentit.`,
  s1:'Noix de coco',s2:'Avance sur le soleil',s3:'Sans un seul choc',averse:'Averse !',averse2:'Ça va passer, garde le cap',s4:'Offrandes écrasées',sum:'Total',next:'Trajet suivant',fin:'Voir mon score',retry:'Réessayer',see:n=>`Voir ${n}`,
  story:'Partager en story',help:'Appuie longtemps sur l’image pour l’enregistrer, puis ajoute-la à ta story.',friend:'Copier le défi pour un ami',done:'Copié, colle-le dans WhatsApp',again:'Rejouer',book:'Voir les trois villas',other:'Voir les autres jeux',safe:'Dans la vraie vie : casque, permis moto, et on roule doucement.',
  rank:[['Tu livres des nasi goreng ou quoi ?','Aucun trou ne te résiste.'],['Vraie conduite locale','Encore un peu et tu doubles les ojek.'],['Pas mal du tout','Tu arrives entier, c’est le principal.'],['Prends plutôt un chauffeur','On peut t’en trouver un.']],you:'Et toi ?',mine:'Mon score',msg:s=>`J’ai fait ${s} points à Scooter Bali 2. Tu fais mieux ?\n${GAME_URL}`},
-en:{sub:'Get back to the villa before sunset. This time, in full 3D.',how1:'Tap left or right, or swipe, to change lanes.',how2:'Dodge dogs, hens and potholes. Grab the coconuts. And steer around the offerings.',play:'Start',pts:'points',best:'Your best: ',on:'Sound',off:'Muted',ready:'Ride',left:' s',paused:'Paused',resume:'Resume',
+en:{sub:'The real roads to YUGA, SUMA and Rumah Jambu, with their bends and their houses.',how1:'Tap left or right, or swipe, to change lanes.',how2:'Dodge dogs, hens and potholes. Grab the coconuts. And steer around the offerings.',play:'Start',pts:'points',best:'Your best: ',on:'Sound',off:'Muted',ready:'Ride',left:' s',paused:'Paused',resume:'Resume',
  hit:{dog:'A dog!',hen:'Mind the hen!',hole:'Pothole!',bike:'Oncoming scooter!',monkey:'A monkey!',canang:'Oh no, the offering'},steal:'It took one of your coconuts',respect:'Go around them',
  ok:'Home before dark',okp:n=>`Welcome to ${n}. Park the scooter, the pool is open.`,okj:n=>`Welcome to ${n}. Park the scooter, the garden is yours.`,ko:'Night has fallen',kop:m=>`${m} m to go. Potholes do slow you down.`,
  s1:'Coconuts',s2:'Ahead of the sun',s3:'Not a single bump',averse:'Downpour!',averse2:'It won’t last, hold on',s4:'Offerings run over',sum:'Total',next:'Next ride',fin:'See my score',retry:'Try again',see:n=>`See ${n}`,
@@ -123,7 +124,7 @@ en:{sub:'Get back to the villa before sunset. This time, in full 3D.',how1:'Tap 
 };
 let l=/^fr/i.test(navigator.language)?'fr':'en',mute=false,scr='home';
 const num=n=>n.toLocaleString(l==='fr'?'fr-FR':'en-US').replace(/[\u202f\u00a0]/g,'\u00a0');
-const best=n=>{try{if(n!=null)localStorage.setItem('unaya-scooter-2',n);return +localStorage.getItem('unaya-scooter-2')||0}catch(e){return 0}};
+const best=n=>{try{if(n!=null)localStorage.setItem('unaya-scooter-vrai',n);return +localStorage.getItem('unaya-scooter-vrai')||0}catch(e){return 0}};
 
 // ---------------- Dessins (préparés une fois, puis agrandis) ----------------
 const spr={};
@@ -245,13 +246,14 @@ function scene(x,W,H,g){
 function make(lv){
  const L=LV[lv],ob=[];let d=52,free=1,last='';
  while(d<L.len-24){
-  const p=d/L.len;let f=Math.max(0,Math.min(2,free+[-1,-1,0,1,1][Math.random()*5|0]));const others=[0,1,2].filter(k=>k!==f);
+  if(L.virage&&L.virage(d)){d+=7;continue}const p=d/L.len;let f=Math.max(0,Math.min(2,free+[-1,-1,0,1,1][Math.random()*5|0]));const others=[0,1,2].filter(k=>k!==f);
   const two=Math.random()<.18+p*.3+lv*.12,ls=two?others:[others[Math.random()*2|0]];
   for(const k of ls){let q;do q=L.ob[Math.random()*L.ob.length|0];while(q===last&&Math.random()<.7);if(q==='bike'&&k!==2)q='hole';ob.push({k:q,l:k,d,f:Math.random()<.5});last=q}
   const n=Math.random()<.62?3:0,gap=L.gap[0]+(L.gap[1]-L.gap[0])*p;for(let i=0;i<n;i++)ob.push({k:'nut',l:f,d:d-3.6+i*3.6});
   free=f;d+=gap*(.9+Math.random()*.25)}
  return{lv,ob,dist:0,v:0,clock:0,time:0,px:0,tl:1,lean:0,inv:0,nuts:0,hits:0,off:0,wait:1.5,done:0};
 }
+const L0=LV[0];if(window.Monde&&Monde.init($('c3'))){for(const L of LV){const r=Monde.route(L.u);L.len=Math.floor(r.len);L.vmax=r.vmax;L.virage=r.virage}}
 let demo=make(0),scores=[],last=0,ac=null,eng=null,msgT=0;
 const cv=$('c'),cx2=cv.getContext('2d');let W=0,H=0;
 const fit=()=>{const r=$('stage').getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);cx2.setTransform(d,0,0,d,0,0)};
@@ -268,7 +270,7 @@ function step(g,dt,bot){
  if(g.wait>0){g.wait-=dt;return}
  if(g.done){g.v*=Math.pow(.12,dt);g.dist=Math.min(L.len+3.5,g.dist+g.v*dt);g.done+=dt;g.px+=(0-g.px)*Math.min(1,dt*4);g.lean*=.9;return}
  if(!bot||bot===2)g.clock+=dt;g.inv=Math.max(0,g.inv-dt);
- const top=L.v*(.86+.22*g.dist/L.len);g.v+=(top-g.v)*Math.min(1,dt*(g.inv>.5?.7:2.1));
+ const top=Math.min(L.v*(.86+.22*g.dist/L.len),L.vmax?L.vmax(g.dist):99);g.v+=(top-g.v)*Math.min(1,dt*(g.inv>.5?.7:top<g.v?4:2.1));
  if(bot){const n=g.ob.filter(o=>!o.gone&&o.k!=='nut'&&o.d>g.dist+1&&o.d<g.dist+26);if(n.length){const d0=Math.min(...n.map(o=>o.d)),bad=n.filter(o=>o.d-d0<1).map(o=>o.l);if(bad.includes(g.tl))g.tl=[0,1,2].filter(k=>!bad.includes(k)).sort((a,b)=>Math.abs(a-g.tl)-Math.abs(b-g.tl))[0]}}
  const want=lane(g.tl)-g.px;const mv=Math.sign(want)*Math.min(Math.abs(want),dt*6.6);g.px+=mv;g.lean+=((dt?mv/dt:0)*.028-g.lean)*Math.min(1,dt*12);
  const d0=g.dist;g.dist+=g.v*dt;
@@ -290,15 +292,15 @@ function frame(now){
   if(msgT>0&&(msgT-=dt)<=0)$('msg').textContent='';
   const left=Math.max(0,L.t-G.clock);$('nuts').textContent=T[l].s1+' '+G.nuts;$('time').textContent=Math.ceil(left)+T[l].left;$('time').className=left<9?'low':'';$('bar').style.transform=`scaleX(${Math.min(1,G.dist/L.len)})`;
   if(G.done>1.7)finish(true);else if(!G.done&&G.clock>=L.t)finish(false);
- }else if(scr==='home'){step(demo,dt,1);demo.clock=17+4*Math.sin(demo.time*.1);if(demo.dist>LV[0].len-190)demo=make(0),demo.wait=0}
+ }else if(scr==='home'){step(demo,dt,1);demo.clock=L0.t*(.3+.1*Math.sin(demo.time*.1));if(demo.dist>LV[0].len-190)demo=make(0),demo.wait=0}
  motor(scr==='play'?G.v:0);
  if(D3()){if(!vide){cx2.clearRect(0,0,W,H);vide=true}const g=scr==='home'?demo:(scr==='play'||scr==='pause')?G:null;if(g&&(scr!=='pause'||W!==Wp)){Wp=W;Monde.dessine($('c3'),g,LV[g.lv],W,H,scr==='pause'?0:dt,scr==='home')}return}
  if(scr==='home'){cx2.save();cx2.translate(0,-H*.23);scene(cx2,W,H,demo);cx2.restore();cx2.fillStyle='#2b1b27';cx2.fillRect(0,H*.72,W,H)}else if(scr==='play'||scr==='pause')scene(cx2,W,H,G);
 }
 function show(s){scr=s;if(pl&&s!=='play'){pl.disconnect();pl=null}for(const k of ['home','stop','pause','end'])$(k).hidden=s!==k;$('hud').hidden=!(s==='play'||s==='pause');$('ps').hidden=s!=='play';$('lang').hidden=s==='play'||s==='pause'}
-function ride(lv){gate(LV[lv].n);G=make(lv);show('play');say(T[l].ready+' '+(lv+1)+'/3',LV[lv][l],1.7);cv.focus&&cv.focus()}
+function ride(lv){gate(LV[lv].n);G=make(lv);show('play');say(LV[lv].n,LV[lv][l],1.9);cv.focus&&cv.focus()}
 let won=false;
-function finish(ok){won=ok;$('msg').textContent='';if(ok){const p=pts(G);scores[G.lv]=Object.values(p).reduce((a,b)=>a+b,0);snd(523,1046,.4,'triangle',.12)}else snd(300,90,.7,'sine',.14);show('stop');$('stop').scrollTop=0;texts()}
+function finish(ok){won=ok;$('msg').textContent='';if(ok){const p=pts(G);scores[G.lv]=Object.values(p).reduce((a,b)=>a+b,0);snd(523,1046,.4,'triangle',.12)}else snd(300,90,.7,'sine',.14);show('stop');ok&&LV[G.lv+1]&&window.Monde&&setTimeout(()=>Monde.prepare(LV[G.lv+1].u),900);$('stop').scrollTop=0;texts()}
 const total=()=>Math.max(0,scores.reduce((a,b)=>a+(b||0),0));
 function texts(){
  const L=T[l];document.documentElement.lang=l;for(const e of document.querySelectorAll('[data-t]'))e.textContent=L[e.dataset.t];
@@ -306,11 +308,11 @@ function texts(){
  const b=best();$('best').hidden=!b;$('best').textContent=L.best+num(b);const base='/'+(l==='fr'?'fr/':'')+'villas/';$('book').href=base;$('friend').textContent=L.friend;
  if(scr==='stop'){const V=LV[G.lv];$('sp').src=won?V.img:'/jeu/dessins/tanahlot.svg';$('st').textContent=won?L.ok:L.ko;$('sx').textContent=won?(G.lv===2?L.okj:L.okp)(V.n):L.kop(Math.max(1,Math.round(V.len-G.dist)));
   const p=pts(G),row=(a,v,c='')=>`<div class="${c}"><span>${a}</span><b>${v}</b></div>`;$('ss').innerHTML=won?row(L.s1+' × '+G.nuts,'+'+num(p.nut))+row(L.s2,'+'+num(p.sun))+(p.clean?row(L.s3,'+'+num(p.clean)):'')+(p.off?row(L.s4,'−'+num(-p.off)):'')+row(L.sum,num(total()),'sum'):'';
-  $('go').textContent=won?(G.lv<2?L.next:L.fin):L.retry;$('sv').hidden=!won;$('sv').textContent=L.see(V.n);$('sv').href=base+V.u+'/'}
- if(scr==='end'){const s=total(),k=s>=8500?0:s>=6000?1:s>=3500?2:3;$('total').textContent=num(s);$('rank').textContent=L.rank[k][0];$('rankp').textContent=L.rank[k][1];$('txt').hidden=$('prev').hidden=$('help').hidden=true;makeStory()}
+  $('go').textContent=won?(G.lv<LV.length-1?L.next:L.fin):L.retry;$('sv').hidden=!won;$('sv').textContent=L.see(V.n);$('sv').href=base+V.u+'/'}
+ if(scr==='end'){const s=total(),k=s>=8800?0:s>=6300?1:s>=3700?2:3;$('total').textContent=num(s);$('rank').textContent=L.rank[k][0];$('rankp').textContent=L.rank[k][1];$('txt').hidden=$('prev').hidden=$('help').hidden=true;makeStory()}
 }
 $('start').onclick=$('again').onclick=()=>{audio();scores=[];ride(0)};
-$('go').onclick=()=>{audio();if(!won)return ride(G.lv);if(G.lv<2)return ride(G.lv+1);const s=total();if(s>best())best(s);show('end');$('end').scrollTop=0;texts()};
+$('go').onclick=()=>{audio();if(!won)return ride(G.lv);if(G.lv<LV.length-1)return ride(G.lv+1);const s=total();if(s>best())best(s);show('end');$('end').scrollTop=0;texts()};
 $('lang').onclick=()=>{l=l==='fr'?'en':'fr';texts()};
 $('snd').onclick=()=>{mute=!mute;if(pl&&mute)pl.disconnect(),pl=null;audio();texts()};
 $('ps').onclick=()=>halt();
@@ -339,11 +341,11 @@ $('story').onclick=async()=>{
  show();
 };
 $('friend').onclick=async()=>{const m=T[l].msg(num(total()));try{await navigator.clipboard.writeText(m);$('friend').textContent=T[l].done}catch(e){$('txt').value=m;$('txt').hidden=false;$('txt').select()}};
-window.Monde&&Monde.init($('c3'));demo.wait=0;gate('YUGA Bali');addEventListener('resize',()=>{vide=false});document.fonts.load('600 40px "Cormorant Garamond"').then(()=>gate((G?LV[G.lv]:LV[0]).n));texts();requestAnimationFrame(frame);
+demo.wait=0;addEventListener('resize',()=>{vide=false});texts();requestAnimationFrame(frame);
 // Essais automatiques, seulement sur l'ordinateur de test
 if(location.hostname==='localhost')window.essai={set G(v){G=v},show,get demo(){return demo},get G(){return G},make,step,pts,LV,ride,scene,get scr(){return scr}};
 }
 </script>
-<script src="/assets/js/fete.js?v=5" data-n="#total" data-paliers="3500,6000,8500" data-pluie="coco"></script>
+<script src="/assets/js/fete.js?v=5" data-n="#total" data-paliers="3700,6300,8800" data-pluie="coco"></script>
 </body>
 </html>
