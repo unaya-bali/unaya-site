@@ -206,9 +206,10 @@ A['GuideGestion'] = dict(img='suma-chambre-1.jpg', min=9, iso='2026-12-09', date
    "Most companies offer two levels. With <strong>full management</strong> they handle everything, from the listing to paying out your income: the plan to choose if you live far from Bali.",
    "With <strong>marketing only</strong> (or “online management”) they run the listings, pricing and guest messages, and you keep the villa in hand on site: cleaning, staff, upkeep. It costs less, but you need someone reliable on the ground.",
    "Unaya offers both: <a href='/owners/services/'>our services page</a> shows what each plan includes."]),
-  ('Management company, rental agency or booking platform?', [
+  ('Management company, Airbnb manager, rental agency or booking platform?', [
    "These names are often mixed up, but they do not do the same job:",
    "<strong>A management company</strong> runs the whole villa for the owner: listings and prices, guests, staff, upkeep, tax and the monthly statement.",
+   "<strong>An Airbnb manager</strong> (or co-host) runs the listing and the guests on Airbnb, usually for a commission.",
    "<strong>A rental agency</strong> (or booking agency) sells nights, often on its own website or to travel agents, and takes a commission per booking. It usually does not run the villa day to day.",
    "<strong>A booking platform</strong> (Airbnb, Booking.com) is a marketplace that takes a commission on each booking. It does not run the villa.",
    "<strong>A destination management company</strong> (DMC) organises trips for groups and travel agencies. It may book a villa, but it does not manage it.",
