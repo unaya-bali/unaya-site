@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>La vague de Balangan</title>
+<meta name="description" content="Surf Balangan with one finger. How long can you hold on?">
+<link rel="canonical" href="https://unayabali.com/jeu/vague/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Unaya Bali"><meta property="og:title" content="La vague de Balangan"><meta property="og:description" content="Surf Balangan with one finger. How long can you hold on?"><meta property="og:url" content="https://unayabali.com/jeu/vague/"><meta property="og:image" content="https://unayabali.com/jeu/partage/vague.jpg?v=1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="darkreader-lock">
+<link rel="icon" href="/assets/logos/symbole.svg" type="image/svg+xml">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:'Cormorant Garamond';font-weight:600;font-display:swap;src:url(/assets/fonts/cormorant-garamond-v21-latin-600.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:400;font-display:swap;src:url(/assets/fonts/jost-v20-latin-regular.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:500 600;font-display:swap;src:url(/assets/fonts/jost-v20-latin-500.woff2) format('woff2')}
+:root{color-scheme:dark;--aub:#3f2a3a;--deep:#2b1b27;--or:#d2a48c;--perle:#f7f2ee;--mute:#cdbcc4}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--deep);color:var(--perle);font:17px/1.45 Jost,"Avenir Next",sans-serif;overflow:hidden}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+button,a.btn{font:500 18px/1.2 Jost,sans-serif;min-height:54px;padding:16px 22px;border:0;border-radius:27px;cursor:pointer;text-align:center;text-decoration:none;display:block;width:100%;touch-action:manipulation}
+.main{background:var(--or);color:var(--deep)}
+.ghost{background:none;color:var(--perle);box-shadow:inset 0 0 0 1.5px #ffffff66}
+button:active,a.btn:active{transform:scale(.98)}
+:focus-visible{outline:3px solid var(--perle);outline-offset:3px}
+[hidden]{display:none!important}
+#stage{position:relative;height:100%;max-width:620px;margin:auto;overflow:hidden;user-select:none;-webkit-user-select:none}
+#c3,#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.top{position:absolute;z-index:5;top:12px;right:12px;display:flex;gap:8px}
+.top button{width:auto;min-width:48px;min-height:44px;padding:8px 14px;font-size:15px;background:#2b1b27cc;color:var(--perle)}
+.logo{position:absolute;z-index:4;top:18px;left:18px;display:flex;align-items:center;gap:10px;font:600 21px "Cormorant Garamond",Georgia,serif;letter-spacing:.2em;background:#2b1b27cc;padding:8px 14px 8px 12px;border-radius:24px}
+.logo svg{height:26px}
+#hud{position:absolute;z-index:3;top:12px;left:12px;right:150px;pointer-events:none;background:#2b1b27cc;border-radius:16px;padding:9px 13px 11px}
+#hud div{display:flex;justify-content:space-between;font-weight:500;font-size:16px;font-variant-numeric:tabular-nums}
+#hud i{display:block;height:6px;border-radius:3px;background:#ffffff33;margin-top:7px;overflow:hidden}
+#hud i b{display:block;height:100%;width:100%;background:var(--or);transform-origin:0 0}
+#hud .low{color:#ffb59a}
+#msg{position:absolute;z-index:3;top:27%;left:16px;right:16px;text-align:center;pointer-events:none;font:600 38px/1.05 "Cormorant Garamond",Georgia,serif;text-shadow:0 2px 14px #2b1b27,0 0 3px #2b1b27}
+#msg small{display:block;font:400 18px Jost,sans-serif;margin-top:6px}
+.panel{position:absolute;z-index:4;inset:0;overflow:auto;display:flex;flex-direction:column}
+#home{justify-content:flex-end;background:linear-gradient(#2b1b2700 46%,#2b1b27 66%);pointer-events:none}
+#home>*{pointer-events:auto}
+.in{padding:18px 22px 30px;display:grid;gap:14px}
+.in h1{font-size:clamp(46px,14vw,70px)}
+#c3{pointer-events:none}
+.how{display:grid;gap:6px;font-size:16px;color:var(--mute)}
+.solid{background:var(--deep)}
+.pic{position:relative;flex:0 0 42%;min-height:210px;background:var(--aub)}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;position:absolute}
+.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(#2b1b2700 45%,#2b1b27)}
+.pic h2{position:absolute;z-index:1;left:22px;right:22px;bottom:4px;font-size:40px}
+.stats{display:grid;gap:8px}
+.stats div{display:flex;justify-content:space-between;gap:12px;padding-bottom:8px;box-shadow:0 1px #ffffff1f}
+.stats b{font-weight:500;font-variant-numeric:tabular-nums}
+.stats .sum{font:600 34px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--or);box-shadow:none;font-variant-numeric:lining-nums}
+.score{background:var(--or);color:var(--deep);padding:66px 22px 24px;text-align:center}
+.score b{display:block;font:600 clamp(72px,22vw,104px)/.95 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums}
+.score h2{font-size:33px;margin:10px 0 4px}
+#txt{width:100%;font:16px/1.4 Jost,sans-serif;background:var(--aub);color:var(--perle);border:0;border-radius:12px;padding:12px;height:112px;resize:none}
+#prev{width:100%;max-width:280px;margin:auto;border-radius:12px;display:block}
+.fine{font-size:14px;color:var(--mute);text-align:center}
+#hud .mousse{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:400;margin-top:5px;color:var(--mute)}
+#hud .mousse i{flex:1;margin:0}#hud .mousse b{background:#7fdcd6}#hud.danger .mousse{color:#ffb59a}#hud.danger .mousse b{background:#ff8a6a}
+#hud .gros{font:600 34px/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums tabular-nums}
+#blanc{position:absolute;inset:0;z-index:2;background:#f3fbfb;opacity:0;pointer-events:none}
+#no3d{position:absolute;inset:0;z-index:9;background:var(--deep);display:grid;place-content:center;gap:18px;padding:28px;text-align:center}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c3"></canvas><canvas id="c"></canvas><div id="blanc"></div>
+  <div class="top"><button id="ps" type="button" hidden>II</button><button id="snd" type="button"></button><button id="lang" type="button"></button></div>
+  <div id="hud" hidden><div><span class="gros" id="time"></span><span id="nuts"></span></div><div class="mousse"><span id="ml"></span><i><b id="bar"></b></i></div></div>
+  <div id="msg" aria-live="polite"></div>
+  <main id="home" class="panel">
+    <div class="logo"><svg viewBox="17.5 11.5 65 75" aria-hidden="true"><g fill="none" stroke="#D2A48C" stroke-linecap="round"><path d="M20 14V54A30 30 0 0 0 80 54V14" stroke-width="5"/><path d="M34 14V53A16 16 0 0 0 66 53V14" stroke-width="2.4"/></g><circle cx="50" cy="30" r="5" fill="#D2A48C"/></svg>UNAYA</div>
+    <div class="in"><h1 id="titre"></h1><p data-t="sub"></p><div class="how"><p data-t="how1"></p><p data-t="how2"></p></div><button id="start" class="main" type="button" data-t="play"></button><p id="best" class="fine" hidden></p></div>
+  </main>
+  <main id="pause" class="panel" hidden style="background:#2b1b27cc;justify-content:center"><div class="in" style="text-align:center"><h2 style="font-size:46px" data-t="paused"></h2><button id="res" class="main" type="button" data-t="resume"></button></div></main>
+  <main id="end" class="panel solid" hidden>
+    <div class="score"><b id="total"></b><span data-t="pts"></span><h2 id="rank"></h2><p id="rankp"></p></div>
+    <div class="in">
+      <button id="again" class="main" type="button" data-t="again"></button>
+      <div id="ss" class="stats"></div>
+      <button id="story" class="ghost" type="button" data-t="story"></button>
+      <p id="help" class="fine" data-t="help" hidden></p><img id="prev" alt="" hidden>
+      <button id="friend" class="ghost" type="button"></button><textarea id="txt" readonly hidden></textarea>
+      <a class="btn ghost" id="book" data-t="book"></a>
+      <a class="btn ghost" href="/jeu/" data-t="other"></a>
+      <p class="fine" data-t="safe"></p>
+    </div>
+  </main>
+  <div id="no3d" hidden><h2 data-t="no3d"></h2><a class="btn main" href="/jeu/scooter/" data-t="no3db"></a></div>
+</div>
+<script src="monde.js?v=1"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const GAME_URL='https://unayabali.com/jeu/vague/',STORY_URL='unayabali.com/jeu';
+const T={
+fr:{titre:'La vague de Balangan',sub:'Tiens le plus longtemps possible devant la mousse.',how1:'Glisse ton doigt : à gauche tu montes sur la vague, à droite tu descends.',how2:'Monte et descends pour prendre de la vitesse. Attrape les fleurs, évite les rochers, les surfeurs et les tortues.',play:'Prendre la vague',pts:'secondes sur la vague',best:'Ton record : ',s:' s',on:'Son',off:'Muet',paused:'Pause',resume:'Reprendre',mousse:'Mousse',
+ go:'C’est parti',go2:'Glisse à gauche et à droite',danger:'La mousse arrive !',danger2:'Monte, puis descends vite',tube:'Dans le tube !',sortie:'Sorti du tube !',air:'Aérien !',nuit:'Session de nuit',pala:n=>n+' secondes',
+ hit:{roche:['Le récif !','Reste plus haut sur la vague'],surfeur:['Pardon !','Un surfeur rame devant toi'],tortue:['Attention, une tortue !','On la laisse tranquille'],bois:['Un tronc !',''],pirogue:['Une pirogue !','']},fin:'Avalé par la mousse',
+ s1:'Fleurs attrapées',s2:'Temps dans le tube',s3:'Aériens réussis',s4:'Distance',story:'Partager en story',help:'Appuie longtemps sur l’image pour l’enregistrer, puis ajoute-la à ta story.',friend:'Copier le défi pour un ami',done:'Copié, colle-le dans WhatsApp',again:'Reprendre une vague',book:'Voir SUMA Bali, à 5 min de la plage',other:'Voir les autres jeux',safe:'Dans la vraie vie, la vague de Balangan casse sur du récif : demande conseil aux surfeurs du coin avant d’y aller.',
+ rank:[['Légende de Balangan','Les surfeurs du coin te laissent la priorité.'],['Tu surfes comme un local','Encore un peu et tu donnes des cours.'],['Tu tiens debout','C’est déjà mieux que la moitié de la plage.'],['Première vague','La prochaine sera la bonne.']],you:'Et toi ?',mine:'Mon score, en secondes',msg:s=>`J’ai tenu ${s} secondes sur la vague de Balangan. Tu fais mieux ?\n${GAME_URL}`,no3d:'Ce jeu a besoin de la 3D, et ce téléphone ne la propose pas.',no3db:'Jouer à Scooter Bali'},
+en:{titre:'The Balangan wave',sub:'Stay ahead of the foam for as long as you can.',how1:'Slide your finger: left to climb the wave, right to drop down.',how2:'Go up and down to gain speed. Grab the flowers, avoid the rocks, surfers and turtles.',play:'Catch the wave',pts:'seconds on the wave',best:'Your best: ',s:' s',on:'Sound',off:'Muted',paused:'Paused',resume:'Resume',mousse:'Foam',
+ go:'Here we go',go2:'Slide left and right',danger:'The foam is coming!',danger2:'Climb, then drop fast',tube:'In the barrel!',sortie:'Out of the barrel!',air:'Air!',nuit:'Night session',pala:n=>n+' seconds',
+ hit:{roche:['The reef!','Stay higher on the wave'],surfeur:['Sorry!','A surfer is paddling ahead'],tortue:['Watch out, a turtle!','Let it swim in peace'],bois:['A log!',''],pirogue:['A fishing boat!','']},fin:'Swallowed by the foam',
+ s1:'Flowers',s2:'Time in the barrel',s3:'Airs landed',s4:'Distance',story:'Share as a story',help:'Press and hold the image to save it, then add it to your story.',friend:'Copy the challenge for a friend',done:'Copied, paste it in WhatsApp',again:'Catch another wave',book:'See SUMA Bali, 5 min from the beach',other:'See the other games',safe:'In real life, Balangan breaks over reef: ask the local surfers before you paddle out.',
+ rank:[['Balangan legend','The locals give you priority.'],['You surf like a local','A bit more and you’ll be teaching.'],['You’re standing up','Already better than half the beach.'],['First wave','The next one is yours.']],you:'What about you?',mine:'My score, in seconds',msg:s=>`I lasted ${s} seconds on the Balangan wave. Can you beat me?\n${GAME_URL}`,no3d:'This game needs 3D, which this phone doesn’t offer.',no3db:'Play Scooter Bali'}};
+let l=/^fr/i.test(navigator.language)?'fr':'en',mute=false,scr='home';
+const num=n=>n.toLocaleString(l==='fr'?'fr-FR':'en-US').replace(/[\u202f\u00a0]/g,'\u00a0');
+const best=n=>{try{if(n!=null)localStorage.setItem('unaya-vague',n);return +localStorage.getItem('unaya-vague')||0}catch(e){return 0}};
+
+// ---------------- Règles du jeu ----------------
+// u = hauteur sur la vague (0 = en bas, 1 = la crête) ; lead = avance sur la mousse, en mètres
+const REG={debut:9.6,monte:.032,max:16.5,avance:15,plafond:24,descend:4.2,grimpe:1.5,frein:.5,fleur:1.1,choc:.42,dur:100,fmax:.56};
+const mousseV=t=>Math.min(REG.max,REG.debut+t*REG.monte)+Math.max(0,t-215)*.012;
+const LARG={roche:.15,surfeur:.12,tortue:.11,bois:.12,pirogue:.17};
+function make(){return{t:0,dist:0,u:.5,ut:.5,du:0,v:11.5,lead:REG.avance,ob:[],next:46,f:.5,fleurs:0,hits:0,tube:0,tubeT:0,sorties:0,airs:0,air:0,av:0,inv:0,fin:0,wait:.6,boost:0,last:''}}
+function pose(g){ // prépare la vague devant le surfeur
+ while(g.next<g.dist+175){const t=g.t+(g.next-g.dist)/13,dur=Math.min(1.6,t/90),d=g.next;
+  g.f=Math.max(.14,Math.min(.86,g.f+(Math.random()-.5)*(.7+.5*dur)));
+  const n=(Math.random()<.2+.45*dur?2:1)+(Math.random()<(dur-.9)*.7?1:0);let mis=0;
+  for(let i=0;i<9&&mis<n;i++){let k=['roche','surfeur','tortue','bois','roche','surfeur'][Math.random()*6|0];if(k==='roche'&&Math.random()<.3)k='pirogue';if(k===g.last&&Math.random()<.6)continue;
+   const u=k==='roche'?.02+Math.random()*.1:k==='pirogue'?-.02:.2+Math.random()*.66;if(Math.abs(u-g.f)<LARG[k]+Math.max(.09,.17-.05*dur)||g.ob.some(o=>o.d===d&&Math.abs(o.u-u)<.3))continue;g.ob.push({k,d,u,r:Math.random()});g.last=k;mis++}
+  if(Math.random()<.72){const h=Math.random()<.5?-1:1;for(let i=0;i<4;i++)g.ob.push({k:'fleur',d:d-4+i*3.1,u:Math.max(.08,Math.min(.92,g.f+h*(i-1.5)*.09)),r:i})}
+  g.next+=Math.max(11.5,27-10*dur)*(.85+Math.random()*.4)}
+ if(g.ob.length&&g.ob[0].d<g.dist-14)g.ob=g.ob.filter(o=>o.d>g.dist-14)}
+function step(g,dt,ev){
+ pose(g);if(g.wait>0){g.wait-=dt;g.dist+=g.v*dt;return}
+ if(g.fin){g.fin+=dt;g.v*=Math.pow(.3,dt);g.dist+=g.v*dt;g.lead-=dt*9;g.u+=(.25-g.u)*dt*2;return}
+ g.t+=dt;const vf=mousseV(g.t),e=vf/10;g.inv=Math.max(0,g.inv-dt);
+ if(g.air>0){g.air-=dt;g.av-=dt*2.35;g.u=Math.max(.8,g.u+g.av*dt);if(g.air<=0){g.u=.84;g.ut=Math.min(g.ut,.7);g.airs++;g.v+=1.7*e;ev&&ev('pose')}}
+ else{
+  const veut=Math.max(-1.7,Math.min(1.45,(Math.min(1.02,g.ut)-g.u)*6.5));g.du+=(veut-g.du)*Math.min(1,dt*11);
+  if(g.u>.95&&g.ut>1.1&&g.du>.12&&g.v>vf*.98){g.air=.85;g.av=1;ev&&ev('air')}
+  g.u=Math.max(0,Math.min(1,g.u+g.du*dt));
+  const poche=g.u<.18?.7+g.u:g.u>.86?.88-(g.u-.86)*.9:.88,fatigue=Math.min(REG.fmax,g.t/REG.dur),base=vf*poche*(1-.3*fatigue)*(g.tubeT>0?1.09:1); // dans le tube, la vague pousse plus fort
+  g.v+=(-(g.v-base)*REG.frein+(g.du<0?-g.du*REG.descend:-g.du*REG.grimpe)*e*Math.max(.35,1-.4*fatigue))*dt;
+ }
+ g.v=Math.max(vf*.45,Math.min(vf*1.42,g.v));const d0=g.dist;g.dist+=g.v*dt;g.lead=Math.min(REG.plafond,g.lead+(g.v-vf)*dt);
+ // le tube : tout près de la mousse, à mi-hauteur
+ if(!g.air&&g.lead<6.6&&g.u>.16&&g.u<.8){g.tube+=dt;g.tubeT+=dt;if(g.tubeT-dt<.35&&g.tubeT>=.35)ev&&ev('tube')}else if(g.tubeT>0&&g.lead>7){if(g.tubeT>.8){g.v+=Math.min(3.4,1+g.tubeT*.9)*e;g.sorties++;ev&&ev('sortie')}g.tubeT=0}
+ for(const o of g.ob){if(o.gone||o.d<=d0||o.d>g.dist)continue;const pres=Math.abs(o.u-g.u);
+  if(o.k==='fleur'){if(pres<.15&&!(g.air>0)){o.gone=1;g.fleurs++;g.v+=REG.fleur*e*Math.max(.3,.62-.3*Math.min(REG.fmax,g.t/REG.dur));ev&&ev('fleur')}continue}
+  if(g.air>0||g.inv>0||pres>LARG[o.k])continue;g.hits++;g.inv=1.3;g.v*=REG.choc;g.dernier=o.k;ev&&ev('choc',o.k)}
+ if(g.lead<=0){g.lead=0;g.fin=.001;ev&&ev('fin')}
+}
+// Robot d'essai : niv 0 = ne fait rien, 1 = débutant, 2 = bon joueur
+function robot(g,niv){if(!niv)return;g.b=(g.b||0);if(g.t<g.b)return;g.b=g.t+(niv>1?.09:.24);if(niv<2&&Math.random()<.22)return;
+ const vue=niv>1?26:13,dev=g.ob.filter(o=>!o.gone&&o.d>g.dist+.5&&o.d<g.dist+vue),dur=dev.filter(o=>o.k!=='fleur'),d0=dur.length?Math.min(...dur.map(o=>o.d)):0,mur=dur.filter(o=>o.d-d0<2),fl=dev.find(o=>o.k==='fleur');
+ let c=.52+.36*Math.sin(g.t*(niv>1?3.1:2.1));if(fl&&(!d0||fl.d<d0+6))c=fl.u+(niv>1?.12*Math.sin(g.t*3.1):0);
+ if(mur.length&&d0-g.dist<g.v*(niv>1?1:.6)){let m=null,b=9;for(let u=.06;u<.95;u+=.04){if(mur.every(o=>Math.abs(o.u-u)>LARG[o.k]+.05)){const q=Math.abs(u-c)+.5*Math.abs(u-g.u);if(q<b){b=q;m=u}}}if(m!==null)c=m}
+ g.ut=c+(niv>1?0:(Math.random()-.5)*.42)}
+
+// ---------------- Partie ----------------
+let G=null,demo=make(),last=0,ac=null,bruit=null,msgT=0,bruitF=null,W=0,H=0,dang=0,palier=0;demo.wait=0;
+const cv=$('c');const fit=()=>{const r=$('stage').getBoundingClientRect();W=r.width;H=r.height};new ResizeObserver(fit).observe($('stage'));fit();
+const say=(a,b='',s=1)=>{$('msg').textContent=a;if(b){const e=document.createElement('small');e.textContent=b;$('msg').append(e)}msgT=s};
+function snd(f,f2,d,type='sine',vol=.12,q=0){if(mute||!ac)return;const t=ac.currentTime+q,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}
+// Bruit de la mer : souffle filtré, plus grave et plus fort quand la mousse approche
+function audio(){try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();const n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate),a=b.getChannelData(0);let p=0;for(let i=0;i<a.length;i++){p=p*.96+(Math.random()*2-1)*.2;a[i]=p}for(let i=0;i<4000;i++){const k=i/4000;a[a.length-4000+i]=a[a.length-4000+i]*(1-k)+a[i]*k}n.buffer=b;n.loop=true;bruitF=ac.createBiquadFilter();bruitF.type='lowpass';bruitF.frequency.value=900;bruit=ac.createGain();bruit.gain.value=0;n.connect(bruitF).connect(bruit).connect(ac.destination);n.start()}ac.resume()}catch(e){}}
+function mer(g){if(!bruit)return;const t=ac.currentTime,p=g?Math.max(0,1-g.lead/13):0,jeu=scr==='play';bruit.gain.setTargetAtTime(mute||!jeu?0:.13+.4*p,t,.15);bruitF.frequency.setTargetAtTime(g&&g.tubeT>.3?420:1500-900*p+(g?Math.abs(g.du)*900:0),t,.12)}
+const vib=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
+function ev(k,o){const L=T[l];Monde.effet&&Monde.effet(k,o);
+ if(k==='fleur')snd(740,1240,.13,'triangle',.12);
+ else if(k==='choc'){say(L.hit[o][0],L.hit[o][1],1.3);snd(170,55,.3,'square',.09);vib(70)}
+ else if(k==='tube'){say(L.tube,'',1.1);snd(300,620,.5,'sine',.1)}
+ else if(k==='sortie'){say(L.sortie,'',1.1);[523,659,784].forEach((f,i)=>snd(f,f*1.01,.22,'triangle',.11,i*.09))}
+ else if(k==='air'){say(L.air,'',.9);snd(420,1100,.35,'triangle',.11)}
+ else if(k==='pose')snd(240,120,.16,'sine',.1);
+ else if(k==='fin'){say(L.fin,'',2);snd(260,60,1,'sine',.18);vib([80,60,140])}}
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.045,(now-last)/1000||0);last=now;let g=null;
+ if(scr==='play'){g=G;step(g,dt,ev);const L=T[l];if(msgT>0&&(msgT-=dt)<=0)$('msg').textContent='';
+  $('time').textContent=Math.floor(g.t)+L.s;$('nuts').textContent='';$('bar').style.transform=`scaleX(${Math.max(0,Math.min(1,g.lead/18))})`;const d=g.lead<5.5&&!g.fin;$('hud').classList.toggle('danger',d);
+  if(d&&g.t>dang&&g.tubeT<.2&&msgT<=0){dang=g.t+9;say(L.danger,L.danger2,1.3)}
+  if(!g.nuit&&g.t>57&&msgT<=0&&!g.fin){g.nuit=1;say(L.nuit,'',1.4)}
+  if(!g.fin&&Math.floor(g.t/30)>palier){palier=Math.floor(g.t/30);if(msgT<=0)say(L.pala(palier*30),'',1);snd(660,990,.25,'triangle',.08)}
+  $('blanc').style.opacity=g.fin?Math.min(1,Math.max(0,(g.fin-.7)/.7)):0;if(g.fin>1.75)finish()}
+ else if(scr==='home'){g=demo;robot(g,2);step(g,dt);if(g.lead<9)g.lead+=dt*6;if(g.fin||g.t>70){demo=make();demo.wait=0;g=demo}}
+ else if(scr==='pause')g=G;
+ mer(scr==='play'?g:null);
+ if(g&&window.Monde&&Monde.ok)Monde.dessine($('c3'),g,W,H,scr==='pause'?0:dt,scr==='home')}
+function show(s){scr=s;for(const k of ['home','pause','end'])$(k).hidden=s!==k;$('hud').hidden=!(s==='play'||s==='pause');$('ps').hidden=s!=='play';$('lang').hidden=s==='play'||s==='pause';if(s!=='play')$('blanc').style.opacity=0}
+function ride(){audio();G=make();dang=4;palier=0;show('play');say(T[l].go,T[l].go2,1.8)}
+function finish(){$('msg').textContent='';const s=total();if(s>best())best(s);show('end');$('end').scrollTop=0;texts()}
+const total=()=>G?Math.floor(G.t):0;
+function texts(){const L=T[l];document.documentElement.lang=l;document.title=L.titre;$('titre').textContent=L.titre;for(const e of document.querySelectorAll('[data-t]'))e.textContent=L[e.dataset.t];$('ml').textContent=L.mousse;
+ $('lang').textContent=l==='fr'?'EN':'FR';$('lang').setAttribute('aria-label',l==='fr'?'Switch to English':'Passer en français');$('snd').textContent=mute?L.off:L.on;$('ps').setAttribute('aria-label',L.paused);$('snd').setAttribute('aria-pressed',String(!mute));
+ const b=best();$('best').hidden=!b;$('best').textContent=L.best+num(b)+L.s;$('book').href='/'+(l==='fr'?'fr/':'')+'villas/suma/';$('friend').textContent=L.friend;
+ if(scr==='end'){const s=total(),k=s>=120?0:s>=60?1:s>=30?2:3;$('total').textContent=num(s);$('rank').textContent=L.rank[k][0];$('rankp').textContent=L.rank[k][1];const row=(a,v)=>`<div><span>${a}</span><b>${v}</b></div>`;$('ss').innerHTML=row(L.s1,G.fleurs)+row(L.s2,num(Math.round(G.tube*10)/10)+L.s)+row(L.s3,G.airs)+row(L.s4,num(Math.round(G.dist))+'\u00a0m');$('txt').hidden=$('prev').hidden=$('help').hidden=true;makeStory()}}
+$('start').onclick=$('again').onclick=ride;
+$('lang').onclick=()=>{l=l==='fr'?'en':'fr';texts()};
+$('snd').onclick=()=>{mute=!mute;audio();texts()};
+const halt=()=>{if(scr==='play'&&!G.fin)show('pause')};$('ps').onclick=halt;
+$('res').onclick=()=>{audio();G.wait=.6;last=performance.now();show('play')};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){halt();ac&&ac.suspend()}else if(ac&&!mute)ac.resume()});
+// Un doigt : le surfeur suit le geste, où que le doigt soit posé
+let px=null,u0=0;const borne=u=>Math.max(-.05,Math.min(1.25,u));
+cv.onpointerdown=e=>{if(!e.isPrimary)return;px=e.clientX;u0=G?G.u:.5;try{cv.setPointerCapture(e.pointerId)}catch(_){}};
+cv.onpointermove=e=>{if(px===null||scr!=='play'||G.fin)return;const k=Math.min(W,460)*.5;let u=u0-(e.clientX-px)/k;G.ut=borne(u);if(u>1.25||u<-.05){px=e.clientX;u0=G.ut}};
+cv.onpointerup=cv.onpointercancel=()=>{px=null;if(G&&G.ut>.95)G.ut=.9};
+const tch={};addEventListener('keydown',e=>{const d={ArrowLeft:1,ArrowUp:1,ArrowRight:-1,ArrowDown:-1,a:1,q:1,d:-1}[e.key];if(d&&scr==='play'){e.preventDefault();tch[d]=1;G.ut=d>0?1.2:.03}if(e.key==='Escape'||e.key==='p')scr==='pause'?$('res').click():halt()});
+addEventListener('keyup',e=>{const d={ArrowLeft:1,ArrowUp:1,ArrowRight:-1,ArrowDown:-1,a:1,q:1,d:-1}[e.key];if(d&&G)G.ut=Math.min(.9,G.u)});
+
+let blob=null,job=0;
+async function makeStory(){const n=++job;blob=null;$('story').disabled=true;try{const s=total(),b=await Fete.story({haut:T[l].titre,score:num(s),v:s,avant:T[l].mine,titre:$('rank').textContent,bouton:T[l].you+'  '+STORY_URL});if(n===job)blob=b}catch(e){console.warn(e)}if(n===job)$('story').disabled=false}
+$('story').onclick=async()=>{if(!blob)return;const f=new File([blob],'vague-balangan-unaya.jpg',{type:'image/jpeg'});if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}$('prev').src=URL.createObjectURL(blob);$('prev').hidden=$('help').hidden=false;$('prev').scrollIntoView({block:'center'})};
+$('friend').onclick=async()=>{const m=T[l].msg(num(total()));try{await navigator.clipboard.writeText(m);$('friend').textContent=T[l].done}catch(e){$('txt').value=m;$('txt').hidden=false;$('txt').select()}};
+if(!(window.Monde&&Monde.init($('c3'))))$('no3d').hidden=false;
+texts();requestAnimationFrame(frame);
+if(location.hostname==='localhost')window.essai={get G(){return G},set G(v){G=v},make,step,robot,ride,show,REG,mousseV,get scr(){return scr}};
+}
+</script>
+<script src="/assets/js/fete.js?v=5" data-n="#total" data-paliers="30,60,120" data-pluie="petale"></script>
+</body>
+</html>
