@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Arnaque ou pas ?</title>
+<meta name="description" content="10 messages from Bali. Do you trust them, or do you run?">
+<link rel="canonical" href="https://unayabali.com/jeu/arnaque/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Unaya Bali"><meta property="og:title" content="Scam or not? Bali edition"><meta property="og:description" content="10 messages from Bali. Do you trust them, or do you run?"><meta property="og:url" content="https://unayabali.com/jeu/arnaque/"><meta name="robots" content="noindex">
+<meta name="darkreader-lock">
+<link rel="icon" href="/assets/logos/symbole.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:'Cormorant Garamond';font-weight:600;font-display:swap;src:url(/assets/fonts/cormorant-garamond-v21-latin-600.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:400;font-display:swap;src:url(/assets/fonts/jost-v20-latin-regular.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:500 600;font-display:swap;src:url(/assets/fonts/jost-v20-latin-500.woff2) format('woff2')}
+:root{color-scheme:dark;--aub:#3f2a3a;--deep:#2b1b27;--or:#d2a48c;--perle:#f7f2ee;--mute:#cdbcc4}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;position:relative;background:var(--deep);color:var(--perle);font:17px/1.45 Jost,"Avenir Next",sans-serif;overflow-x:clip}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+button,a.btn{font:500 18px/1.2 Jost,sans-serif;min-height:54px;padding:16px 22px;border:0;border-radius:27px;cursor:pointer;text-align:center;text-decoration:none;display:block;width:100%;touch-action:manipulation}
+.main{background:var(--or);color:var(--deep)}
+.ghost{background:none;color:var(--perle);box-shadow:inset 0 0 0 1.5px #ffffff66}
+button:active,a.btn:active{transform:scale(.98)}
+:focus-visible{outline:3px solid var(--perle);outline-offset:3px}
+[hidden]{display:none!important}
+#lang{position:absolute;z-index:9;top:12px;right:12px;width:auto;min-height:44px;padding:8px 16px;font-size:15px;background:#2b1b27cc;color:var(--perle)}
+.logo{position:absolute;top:18px;left:18px;display:flex;align-items:center;gap:10px;font:600 21px "Cormorant Garamond",Georgia,serif;letter-spacing:.2em;background:#2b1b27cc;padding:8px 14px 8px 12px;border-radius:24px}
+.logo svg{height:26px}
+#home{position:relative;isolation:isolate;min-height:100%;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+#home>img{position:absolute;inset:0;width:100%;height:68%;object-fit:cover;object-position:50% 0;z-index:-2}
+#home::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#2b1b2700 47%,#2b1b27 67%)}
+.intro{width:100%;max-width:560px;margin:auto auto 0;padding:200px 22px 30px;display:grid;gap:16px}
+.intro h1{font-size:clamp(48px,14.5vw,70px)}
+
+
+#home img{position:absolute;left:0;top:0;width:100%;height:66%;object-fit:cover;object-position:50% 12%;z-index:-2}
+@media(min-aspect-ratio:1/1){#home::after{background:linear-gradient(#2b1b2700 52%,#2b1b27 66%)}}
+#game{height:100%;min-height:500px;max-width:560px;margin:auto;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;overflow:hidden;position:relative}
+#bars{display:flex;gap:4px;align-items:center;height:64px;padding:0 82px 0 16px}
+#bars i{flex:1;height:6px;border-radius:3px;background:#ffffff33}#bars i.now{background:var(--perle)}#bars i.ok{background:#7cc78f}#bars i.no{background:#e0705a}
+#qui{display:flex;gap:12px;align-items:center;padding:10px 16px;background:var(--aub);border-radius:22px 22px 0 0}
+#qui svg{flex:none;width:44px;height:44px}
+#qui h2{font:500 18px/1.2 Jost,sans-serif}#qui p{font-size:14px;color:var(--mute)}
+#fil{background:#f1e8e2;color:#2e2429;overflow:auto;padding:14px 14px 20px;display:flex;flex-direction:column;gap:9px;align-items:flex-start;overscroll-behavior:contain}
+#fil>*{flex:none}
+.b{font:400 17px/1.4 Jost,sans-serif;text-align:left;color:#2e2429;background:#fff;border:0;border-radius:18px 18px 18px 5px;padding:10px 14px;max-width:86%;width:auto;min-height:0;cursor:default;display:block;position:relative;user-select:none;-webkit-user-select:none}
+.b:disabled{color:#2e2429;opacity:1}
+.b.im{padding:5px}.b.im img{display:block;width:min(230px,58vw);height:min(140px,20vh);object-fit:cover;border-radius:14px}
+.anim .b,.b.pt{animation:bulle .28s cubic-bezier(.2,1.5,.5,1)}
+@keyframes bulle{from{transform:translateY(12px) scale(.9);opacity:0}}
+.b.pt{display:flex;gap:5px;padding:15px 16px}.b.pt i{width:8px;height:8px;border-radius:50%;background:#a08f99;animation:pt 1s infinite}.b.pt i:nth-child(2){animation-delay:.15s}.b.pt i:nth-child(3){animation-delay:.3s}
+@keyframes pt{30%{transform:translateY(-5px)}60%{transform:none}}
+#fil.cherche .b:not(.im){cursor:pointer;box-shadow:0 0 0 2px #8a5340;animation:appel 1.3s infinite}
+@keyframes appel{50%{box-shadow:0 0 0 5px #8a534055}}
+.b.louche{background:#ffe0d8;box-shadow:0 0 0 2px #c2402a}
+.b.louche::after{content:"!";position:absolute;right:-13px;top:-9px;width:26px;height:26px;border-radius:50%;background:#c2402a;color:#fff;font:600 17px/26px Jost,sans-serif;text-align:center}
+#bas{background:var(--deep);padding:14px 16px 18px;display:grid;gap:12px;z-index:2}
+#duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#fuir{background:#e0705a;color:#2b0f0a}#oui{background:#7cc78f;color:#0f2a18}
+#duo button:disabled{opacity:.45;cursor:default}
+#ask{text-align:center;font-size:17px;color:var(--perle)}
+.why{background:var(--perle);color:#2e2429;border-radius:20px;padding:16px 18px;display:grid;gap:6px;max-height:46vh;overflow:auto;animation:up .3s ease-out}
+@keyframes up{from{transform:translateY(40%);opacity:0}}
+.why b{font-weight:500}.why .bon{color:#23683f}.why .rate{color:#a83420}
+.why strong{font:600 29px/1.05 "Cormorant Garamond",Georgia,serif;color:var(--aub)}
+.why p{font-size:16.5px}
+#tampon{position:absolute;z-index:3;left:50%;top:34%;transform:translate(-50%,-50%) rotate(-9deg);padding:8px 24px 12px;border-radius:14px;font:600 clamp(40px,12vw,58px)/1 "Cormorant Garamond",Georgia,serif;white-space:nowrap;pointer-events:none;animation:tamp 1.15s both}
+#tampon.a{background:#c2402a;color:#fff}#tampon.o{background:#2f7a55;color:#fff}
+@keyframes tamp{0%{opacity:0;scale:2.4}18%{opacity:1;scale:1}75%{opacity:1}100%{opacity:0}}
+.signes{background:var(--perle);color:#2e2429;border-radius:20px;padding:20px 20px 22px}
+.signes h2{font-size:30px;color:var(--aub);margin-bottom:10px}.signes ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}.signes li{padding-left:36px;position:relative}
+.signes li::before{content:"!";position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:#c2402a;color:#fff;font:600 16px/24px Jost,sans-serif;text-align:center}
+.pro{background:var(--aub);border-radius:20px;padding:20px;display:grid;gap:12px}.pro h2{font-size:28px}
+.score{background:var(--or);color:var(--deep);padding:70px 22px 28px;text-align:center}
+.score b{display:block;font:600 clamp(84px,27vw,128px)/.95 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums}
+.score h1{font-size:34px;margin:10px 0 6px}
+.wrap{max-width:560px;margin:0 auto;padding:22px 20px 36px;display:grid;gap:14px}
+.miss:empty{display:none}.miss{display:grid;gap:12px}.miss h2{font-size:28px;margin-top:8px}
+.miss div{background:var(--aub);border-radius:14px;padding:14px 16px}.miss strong{font-weight:500;display:block}.miss p{color:var(--mute);font-size:16px;margin-top:4px}
+#txt{width:100%;font:16px/1.4 Jost,sans-serif;background:var(--aub);color:var(--perle);border:0;border-radius:12px;padding:12px;height:112px;resize:none}
+#prev{width:100%;max-width:300px;margin:auto;border-radius:12px;display:block}
+.fine{font-size:14px;color:var(--mute);text-align:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<button id="lang" type="button"></button>
+<main id="home">
+  <picture><source media="(min-aspect-ratio:1/1)" srcset="accueil-large.svg"><img src="accueil.svg" alt=""></picture>
+  <div class="logo"><svg viewBox="17.5 11.5 65 75" aria-hidden="true"><g fill="none" stroke="#D2A48C" stroke-linecap="round"><path d="M20 14V54A30 30 0 0 0 80 54V14" stroke-width="5"/><path d="M34 14V53A16 16 0 0 0 66 53V14" stroke-width="2.4"/></g><circle cx="50" cy="30" r="5" fill="#D2A48C"/></svg> UNAYA</div>
+  <div class="intro"><h1 data-t="title"></h1><p data-t="sub"></p><button id="start" class="main" type="button" data-t="play"></button></div>
+</main>
+<main id="game" hidden>
+  <div id="bars"></div>
+  <div id="qui"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#d2a48c"/><circle cx="22" cy="17" r="7.5" fill="#2b1b27"/><path d="M7.5 37a15 15 0 0 1 29 0A22 22 0 0 1 7.5 37Z" fill="#2b1b27"/></svg><div><h2 id="nom"></h2><p id="etat"></p></div></div>
+  <div id="fil" aria-live="polite"></div>
+  <div id="bas"></div>
+</main>
+<main id="end" hidden>
+  <div class="score"><b id="total"></b><h1 id="rank"></h1><p id="rankp"></p></div>
+  <div class="wrap">
+    <p id="flair" style="text-align:center"></p>
+    <button id="story" class="main" type="button" data-t="story"></button>
+    <p id="help" class="fine" data-t="help" hidden></p><img id="prev" alt="" hidden>
+    <button id="friend" class="ghost" type="button"></button><textarea id="txt" readonly hidden></textarea>
+    <button id="again" class="ghost" type="button" data-t="again"></button>
+    <div class="signes"><h2 data-t="sh"></h2><ul id="signes"></ul></div>
+    <div id="miss" class="miss"></div>
+    <div class="pro"><h2 data-t="ph"></h2><p data-t="pp"></p><a id="wa" class="btn main" target="_blank" rel="noopener" data-t="pb"></a></div>
+    <a class="btn ghost" href="/jeu/" data-t="other"></a>
+    <p class="fine" data-t="fine"></p>
+  </div>
+</main>
+<script>
+{
+/*MESSAGES*/
+const $=i=>document.getElementById(i);
+const GAME_URL='https://unayabali.com/jeu/arnaque/',STORY_URL='unayabali.com/jeu/arnaque',N=10;
+const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const T={
+fr:{title:'Arnaque ou pas ?',sub:'10 messages arrivent de Bali. Tu fais confiance, ou tu fuis ?',play:'Lire mes messages',oui:'Je fais confiance',fuir:'Je fuis',ecrit:'écrit…',ligne:'en ligne',cherche:'Bien vu ! Touche la phrase qui t’a alerté.',
+ indice:'Bien vu, et tu as trouvé l’indice.',presque:'C’est bien une arnaque, mais l’indice était ailleurs.',eu:'Aïe, tu t’es fait avoir.',peur:'Raté, celui-là était honnête.',ok:'Bien vu, tu peux y aller.',ta:'Arnaque !',to:'Honnête',nx:'Message suivant',fin:'Voir mon score',
+ rank:[['Impossible à arnaquer','Tes amis devraient t’appeler avant de payer.'],['Tu as le nez fin','Encore un ou deux pièges et tu les connais tous.'],['Prudence','Tu en as évité pas mal, mais certains sont passés.'],['Garde ton argent au chaud','Lis la liste juste en dessous avant de payer quoi que ce soit.']],
+ flair:(a,b)=>`Indices trouvés : ${a} sur ${b} arnaques`,story:'Partager en story',help:'Appuie longtemps sur l’image pour l’enregistrer, puis ajoute-la à ta story.',friend:'Copier le défi pour un ami',done:'Copié, colle-le dans WhatsApp',again:'Rejouer avec d’autres messages',
+ sh:'Les 6 signes qui doivent t’arrêter',signes:['On te presse : « avant ce soir », « dans l’heure ».','Le prix est trop beau pour le quartier.','Le compte n’est pas au nom écrit sur le contrat.','On refuse de te montrer : ni visite, ni vidéo, ni document.','On te dit « on verra ça plus tard » pour un papier.','On te promet un gain sans risque.'],
+ miss:'Tes erreurs',ph:'Tu prépares un projet de villa à Bali ?',pp:'Acheter, construire ou faire gérer : on est sur place. Parle-nous-en avant de signer.',pb:'Écrire à Unaya',wa:'Bonjour, je viens de jouer à « Arnaque ou pas ? ». J’ai un projet de villa à Bali et j’aimerais en parler.',other:'Voir les autres jeux',fine:'Messages inventés pour le jeu. Règles vérifiées en décembre 2026. Avant de signer, demande toujours à un notaire.',
+ st:['Arnaque ou pas ?','','Et toi, tu tombes dans le piège ?'],msg:s=>`J’ai eu ${s}/${N} à « Arnaque ou pas ? », version Bali. Et toi, tu te fais avoir ?\n${GAME_URL}`},
+en:{title:'Scam or not?',sub:'10 messages come in from Bali. Do you trust them, or do you run?',play:'Read my messages',oui:'I trust it',fuir:'I’m out',ecrit:'typing…',ligne:'online',cherche:'Good call! Tap the line that gave it away.',
+ indice:'Good call, and you found the clue.',presque:'It is a scam, but the clue was somewhere else.',eu:'Ouch, they got you.',peur:'Not this time, that one was honest.',ok:'Good call, you can go ahead.',ta:'Scam!',to:'Honest',nx:'Next message',fin:'See my score',
+ rank:[['Impossible to scam','Your friends should call you before they pay.'],['You’ve got a good nose','One or two more traps and you’ll know them all.'],['Careful','You dodged quite a few, but some got through.'],['Keep your money safe','Read the list just below before you pay for anything.']],
+ flair:(a,b)=>`Clues found: ${a} out of ${b} scams`,story:'Share as a story',help:'Press and hold the image to save it, then add it to your story.',friend:'Copy the challenge for a friend',done:'Copied, paste it in WhatsApp',again:'Play again with new messages',
+ sh:'6 signs that should stop you',signes:['They rush you: “before tonight”, “within the hour”.','The price is too good for the area.','The account isn’t in the name on the contract.','They won’t show you: no viewing, no video, no document.','They say “we’ll sort it out later” about a paper.','They promise profit with no risk.'],
+ miss:'Your mistakes',ph:'Planning a villa project in Bali?',pp:'Buying, building or having it managed: we’re here on the island. Talk to us before you sign.',pb:'Message Unaya',wa:'Hello, I just played “Scam or not?”. I have a villa project in Bali and I’d like to talk about it.',other:'See the other games',fine:'Messages made up for the game. Rules checked in December 2026. Always ask a notary before you sign.',
+ st:['Scam or not?','','Would you fall for it?'],msg:s=>`I got ${s}/${N} at “Scam or not?”, Bali edition. Would they get you?\n${GAME_URL}`}
+};
+const voulu=new URLSearchParams(location.search).get('lang');
+let l=voulu==='fr'||voulu==='en'?voulu:/^fr/i.test(navigator.language)?'fr':'en',v='home',P=[],i=0,g=[],e='',nb=0,clic=-1,tm=0,blob=null,job=0;
+// e = étape : lit (les bulles arrivent) · choix · cherche (toucher l'indice) · vu
+const mel=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
+let avant=[];
+function tirer(){ // 6 arnaques (3 voyage, 3 investir) et 4 messages honnêtes ; en rejouant, d'abord ceux qu'on n'a pas vus ; jamais 2 dessins pareils à la suite
+ const f=(s,c,n)=>mel(M.filter(m=>m.s===s&&m.c===c)).sort((a,b)=>avant.includes(a.k)-avant.includes(b.k)).slice(0,n);
+ const L=[...f(1,'v',3),...f(1,'i',3),...f(0,'v',2),...f(0,'i',2)];let r,n=0;
+ do r=mel(L);while(++n<200&&(!r[0].s||r.some((m,k)=>k&&m.d===r[k-1].d||k>2&&[1,2,3].every(q=>r[k-q].s===m.s))));
+ avant=r.map(m=>m.k);return r}
+const juste=k=>g[k]&&g[k].r===(P[k].s?0:1),score=()=>P.filter((_,k)=>juste(k)).length;
+const wait=f=>{clearTimeout(tm);tm=setTimeout(f,calme?0:nb<1?500:900)};
+function arrive(){if(nb<4){nb++;fil(true);if(nb<4)wait(arrive);else{e='choix';bas();etat()}}}
+const etat=()=>{$('etat').textContent=e==='lit'?T[l].ecrit:T[l].ligne};
+function fil(neuf){
+ const m=P[i],t=m[l][1],F=$('fil');F.className=e==='cherche'?'cherche':'';F.textContent='';
+ const add=(c,h)=>{const b=document.createElement('button');b.type='button';b.className='b '+c;if(h!==undefined)b.textContent=h;F.append(b);return b};
+ if(nb>0&&e!=='vu'){const b=add('im');b.disabled=true;const im=new Image();im.src='/jeu/dessins/'+m.d+'.svg';im.alt='';b.append(im)}
+ for(let k=0;k<Math.min(3,nb-1);k++){const b=add(e==='vu'&&m.s&&m.x.includes(k)?'louche':'',t[k]);b.disabled=e!=='cherche';b.onclick=()=>indice(k)}
+ if(neuf&&F.lastChild)F.lastChild.style.animation='bulle .28s cubic-bezier(.2,1.5,.5,1)';
+ if(e==='lit'){const b=add('pt');b.disabled=true;b.innerHTML='<i></i><i></i><i></i>';b.setAttribute('aria-hidden','true')}
+ const q=F.querySelector('.louche');F.scrollTop=e==='vu'?(q&&q.offsetTop-F.offsetTop+q.offsetHeight>F.clientHeight?q.offsetTop-F.offsetTop-12:0):F.scrollHeight;
+}
+function bas(){
+ const L=T[l],B=$('bas'),m=P[i];B.textContent='';
+ if(e==='lit'||e==='choix'){B.innerHTML='<div id="duo"><button id="fuir" type="button"></button><button id="oui" type="button"></button></div>';$('fuir').textContent=L.fuir;$('oui').textContent=L.oui;$('fuir').onclick=()=>repond(0);$('oui').onclick=()=>repond(1);$('fuir').disabled=$('oui').disabled=e==='lit'}
+ if(e==='cherche'){const p=document.createElement('p');p.id='ask';p.textContent=L.cherche;B.append(p)}
+ if(e==='vu'){const a=g[i],ok=juste(i),w=document.createElement('div');w.className='why';
+  const add=(t,x,c)=>{const n=document.createElement(t);n.textContent=x;if(c)n.className=c;w.append(n)};
+  add('b',m.s?(ok?(a.c?L.indice:L.presque):L.eu):(ok?L.ok:L.peur),ok?'bon':'rate');add('strong',m[l][2]);add('p',m[l][3]);B.append(w);
+  const n=document.createElement('button');n.type='button';n.id='nx';n.className='main';n.textContent=i<N-1?L.nx:L.fin;n.onclick=suite;B.append(n)}
+}
+function repond(r){if(e!=='choix')return;const m=P[i];g[i]={r,c:0};
+ if(m.s&&!r){e='cherche';fil();bas();return}
+ montre()}
+function indice(k){if(e!=='cherche')return;g[i].c=P[i].x.includes(k)?1:0;montre()}
+function montre(){e='vu';fil();bas();barres();const m=P[i],t=document.createElement('div');$('tampon')?.remove();t.id='tampon';t.className=m.s?'a':'o';t.textContent=m.s?T[l].ta:T[l].to;t.setAttribute('aria-hidden','true');if(!calme){$('game').append(t);setTimeout(()=>t.remove(),1200)}try{navigator.vibrate?.(juste(i)?20:[40,60,40])}catch(_){}}
+function suite(){if(e!=='vu')return;if(i<N-1){i++;ouvre()}else{v='end';draw();scrollTo(0,0)}}
+function ouvre(){e='lit';nb=0;$('tampon')?.remove();draw();wait(arrive);if(P[i+1])new Image().src='/jeu/dessins/'+P[i+1].d+'.svg'}
+const barres=()=>{$('bars').innerHTML=P.map((_,k)=>`<i class="${k<i||k===i&&e==='vu'?(juste(k)?'ok':'no'):k===i?'now':''}"></i>`).join('')};
+function draw(){
+ const L=T[l];document.documentElement.lang=l;document.title=L.title;
+ for(const n of document.querySelectorAll('[data-t]'))n.textContent=L[n.dataset.t];
+ $('lang').textContent=l==='fr'?'EN':'FR';$('lang').setAttribute('aria-label',l==='fr'?'Switch to English':'Passer en français');
+ for(const k of ['home','game','end'])$(k).hidden=v!==k;
+ if(v==='game'){barres();$('nom').textContent=P[i][l][0];etat();fil();bas()}
+ if(v==='end'){
+  const s=score(),k=s===N?0:s>=8?1:s>=5?2:3;
+  $('total').textContent=s+'/'+N;$('rank').textContent=L.rank[k][0];$('rankp').textContent=L.rank[k][1];$('friend').textContent=L.friend;
+  $('flair').textContent=L.flair(g.filter(a=>a.c).length,P.filter(m=>m.s).length);
+  $('signes').replaceChildren(...L.signes.map(t=>{const n=document.createElement('li');n.textContent=t;return n}));
+  const R=P.filter((_,k)=>!juste(k));$('miss').innerHTML=R.length?`<h2>${L.miss}</h2>`+R.map(m=>`<div><strong>${m[l][0]} : ${(m.s?L.ta:L.to).toLowerCase()}</strong><p>${m[l][3]}</p></div>`).join('').replace(/ : /g,l==='en'?': ':' : '):'';
+  $('wa').href='https://wa.me/6285190211324?text='+encodeURIComponent(L.wa);
+  $('txt').hidden=$('prev').hidden=$('help').hidden=true;makeStory();
+ }
+}
+$('start').onclick=$('again').onclick=()=>{P=tirer();i=0;g=[];v='game';ouvre();scrollTo(0,0)};
+$('lang').onclick=()=>{l=l==='fr'?'en':'fr';draw()};
+$('fil').onclick=()=>{if(e==='lit'){clearTimeout(tm);nb=4;e='choix';fil();bas();etat()}}; // toucher la conversation = tout afficher
+async function makeStory(){
+ const n=++job;blob=null;$('story').disabled=true;
+ try{const S=T[l].st,b=await Fete.story({haut:S[0],score:score()+'/'+N,v:score(),titre:$('rank').textContent,bouton:STORY_URL});if(n===job)blob=b}catch(x){console.warn(x)}
+ if(n===job)$('story').disabled=false;
+}
+$('story').onclick=async()=>{
+ if(!blob)return;
+ const f=new File([blob],'arnaque-ou-pas-unaya.jpg',{type:'image/jpeg'});
+ if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(x){if(x.name==='AbortError')return}}
+ $('prev').src=URL.createObjectURL(blob);$('prev').hidden=$('help').hidden=false;$('prev').scrollIntoView({block:'center'});
+};
+$('friend').onclick=async()=>{const m=T[l].msg(score());try{await navigator.clipboard.writeText(m);$('friend').textContent=T[l].done}catch(x){$('txt').value=m;$('txt').hidden=false;$('txt').select()}};
+draw();
+}
+</script>
+<script src="/assets/js/fete.js?v=5" data-n="#total" data-paliers="5,8,10" data-pluie="piece"></script>
+</body>
+</html>
