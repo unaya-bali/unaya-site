@@ -7,7 +7,7 @@ const V = {
   rj: { prop: '359818', min: 850000, rooms: { 741890: '' } },
 };
 // Codes de réduction Beds24 utilisables, du plus fort au plus faible. Ajouter ici un code seulement après l'avoir créé dans Beds24.
-const CODES = [{ code: 'RESA+5', pct: 5 }];
+const CODES = [{ code: 'THURSDAY10', pct: 10 }, { code: 'RESA+5', pct: 5 }]; // THURSDAY10 : emplacement 4 des 3 propriétés, créé le 27/12/2026 (accord de Seb)
 const TTL = 900, JOUR = 86400000, MAXN = 5;
 const iso = d => d.toISOString().slice(0, 10), ymd = d => iso(d).replace(/-/g, '');
 
@@ -55,7 +55,7 @@ async function lire(v) {
 export async function onRequestGet({ request, waitUntil }) {
   const nom = new URL(request.url).searchParams.get('v'), v = Object.hasOwn(V, nom || '') ? V[nom] : null;
   if (!v) return new Response('{"error":"villa"}', { status: 400, headers: { 'Content-Type': 'application/json' } });
-  const cache = caches.default, key = new Request(new URL('/api/jeudi?c=1&v=' + nom, request.url).toString());
+  const cache = caches.default, key = new Request(new URL('/api/jeudi?c=2&v=' + nom, request.url).toString());
   const hit = await cache.match(key);
   if (hit) return hit;
   const [data, fx] = await Promise.all([lire(v).catch(() => null), fetch('https://open.er-api.com/v6/latest/USD').then(r => r.json()).then(j => ({ EUR: j.rates.EUR / j.rates.IDR, USD: 1 / j.rates.IDR, AUD: j.rates.AUD / j.rates.IDR })).catch(() => null)]);
