@@ -164,8 +164,12 @@
   "fp": "bcde089c6c152e5f"
  },
  "https://unayabali.com/fr/villas/": {
-  "date": "2026-12-18",
-  "fp": "01e832658dfccea4"
+  "date": "2026-12-27",
+  "fp": "fd34c4455e6fc3b6"
+ },
+ "https://unayabali.com/fr/villas/nuits-du-jeudi/": {
+  "date": "2026-12-27",
+  "fp": "5ae660e23c0add3c"
  },
  "https://unayabali.com/fr/villas/rumah-jambu/": {
   "date": "2026-12-02",
@@ -296,8 +300,8 @@
   "fp": "9c57215c660958f8"
  },
  "https://unayabali.com/villas/": {
-  "date": "2026-12-18",
-  "fp": "3205b520466d7c4d"
+  "date": "2026-12-27",
+  "fp": "be7cc65861eca2c1"
  },
  "https://unayabali.com/villas/rumah-jambu/": {
   "date": "2026-12-02",
@@ -306,6 +310,10 @@
  "https://unayabali.com/villas/suma/": {
   "date": "2026-12-09",
   "fp": "1dbaa02ce732bc99"
+ },
+ "https://unayabali.com/villas/thursday-nights/": {
+  "date": "2026-12-27",
+  "fp": "64c7af3d6cf0a66b"
  },
  "https://unayabali.com/villas/yuga/": {
   "date": "2026-12-09",

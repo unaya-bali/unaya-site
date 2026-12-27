@@ -21,7 +21,7 @@ SOCIAL = {'instagram': 'https://www.instagram.com/unayabali/', 'linktree': 'http
 OWNER_PAGES = ['Proprietaires', 'ProprietairesServices', 'ProprietairesTarifs', 'ConfierMaVilla', 'VerifierContrat', 'VillaCinqAns']  # VillaCinqAns : privé (clé) tant que Seb n'a pas donné son accord, 27/12/2026
 INVEST_PAGES = ['Investir', 'Terrains', 'TerrainMelasti', 'TerrainMelasti795', 'VillasAVendre', 'ArawaVillas', 'ArawaVillaB', 'ArawaVillaD', 'VillaYugaVente', 'HeartOfBinginVente', 'VraiCout']  # VraiCout : public depuis le 27/12/2026 (accord de Seb)
 INVEST_SUB = {'fr': [('Investir', 'Le guide pour investir'), ('VillasAVendre', 'Villas à vendre'), ('Terrains', 'Terrains disponibles'), ('VraiCout', 'Le vrai coût')], 'en': [('Investir', 'Investment guide'), ('VillasAVendre', 'Villas for sale'), ('Terrains', 'Available land'), ('VraiCout', 'The real cost')]}
-NOINDEX = ('Merci', 'Paiement', 'Diagnostic', 'VillaCinqAns', 'NuitsJeudi')  # pages hors moteurs de recherche et hors sitemap / IndexNow (Diagnostic : 17/12/2026)
+NOINDEX = ('Merci', 'Paiement', 'Diagnostic', 'VillaCinqAns')  # pages hors moteurs de recherche et hors sitemap / IndexNow (Diagnostic : 17/12/2026)
 BEDS24 = {'VillaSuma': '359817', 'VillaYuga': '359816', 'VillaRumahJambu': '359818'}  # propriétés Unaya
 
 T = {  # textes communs
@@ -303,7 +303,7 @@ def wa_url(lang, page):
     return f'https://wa.me/{WA_MAIN}?text={quote(wa_text(lang, page))}'
 WA_SVG = '<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.5 6.5 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.4Z"/></svg>'
 def wa_float(lang, page):
-    if page in NOINDEX or page == 'VraiCout':  # VraiCout : la barre du résultat est à cette place, et la page a son bouton WhatsApp
+    if page in NOINDEX or page in ('VraiCout', 'NuitsJeudi'):  # VraiCout : la barre du résultat est à cette place, et la page a son bouton WhatsApp
         return ''
     lbl = 'Écrire sur WhatsApp' if lang == 'fr' else 'Chat on WhatsApp'
     return f'<a class="wa-float{" wa-float--bar" if page in BEDS24 else ""}" href="{wa_url(lang, page)}" target="_blank" rel="noopener" aria-label="{lbl}">{WA_SVG}<span>WhatsApp</span></a>'
@@ -523,6 +523,8 @@ def transform(body, lang, page):
     if page == 'Villas':
         body = re.sub(r'<a class="vl-card".*?</a>', lambda m: add_price(m.group(0), lang), body, flags=re.S)
         body = re.sub(r'<article class="vl-card.*?</article>', lambda m: add_price(m.group(0), lang), body, flags=re.S)
+        nj = ('Vous partez bientôt ?', 'Les nuits encore libres cette semaine') if lang == 'fr' else ('Leaving soon?', 'Nights still free this week')  # « Les nuits du jeudi » : public depuis le 27/12/2026 (accord de Seb)
+        body = body.replace('<div class="vl-filters vr-filters"', f'<p style="text-align:center;margin:0 0 22px">{nj[0]} <a href="{url("NuitsJeudi", lang)}" style="text-decoration:underline;text-underline-offset:4px">{nj[1]}</a></p><div class="vl-filters vr-filters"', 1)
     if page == 'Contact':
         body = body.replace('<div class="c-side"><div class="c-item">', '<div class="c-side">' + contact_wa(lang) + '<div class="c-item">', 1)
     if page in BEDS24:
