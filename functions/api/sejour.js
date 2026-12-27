@@ -34,17 +34,20 @@ export async function onRequestGet({ request, waitUntil }) {
   const n = Math.round((b - a) / JOUR);
   if (a < auj || a > auj + 730 * JOUR || n < 1 || n > MAXN) return err('dates');
 
-  const cache = caches.default, key = new Request(new URL(`/api/sejour?c=1&v=${nom}&in=${p.get('in')}&out=${p.get('out')}&g=${g}`, request.url).toString());
+  const cache = caches.default, key = new Request(new URL(`/api/sejour?c=2&v=${nom}&in=${p.get('in')}&out=${p.get('out')}&g=${g}`, request.url).toString());
   const hit = await cache.match(key);
   if (hit) return hit;
 
-  const [jf, jb] = await Promise.all([lire(v, a, n, g, '1'), lire(v, a, n, g, '')]);
+  // Chambres : une chambre se loue pour 2 personnes ; au-delà, on montre quand même le prix « à partir de » d'une chambre.
+  const gr = Math.min(g, 2), deux = v.rooms.length && g > gr;
+  const [jf, jb, rf, rb] = await Promise.all([lire(v, a, n, g, '1'), lire(v, a, n, g, ''),
+    deux ? lire(v, a, n, gr, '1') : null, deux ? lire(v, a, n, gr, '') : null]);
   if (!jf && !jb) return err('beds24', 502);
   const out = { n, villa: null, room: null, etat: 'ok', min: null };
   out.villa = offre(prix(jf, v.villa), prix(jb, v.villa));
   let best = null; // chambre la moins chère (tarif flexible), avec son non remboursable
   for (const id of v.rooms) {
-    const o = offre(prix(jf, id), prix(jb, id));
+    const o = deux ? offre(prix(rf, id), prix(rb, id)) : offre(prix(jf, id), prix(jb, id));
     if (o && (!best || o.total < best.total)) best = o;
   }
   out.room = best;
