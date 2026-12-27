@@ -40,6 +40,21 @@ async function jeu(request, url, chemin, next) {
   return out;
 }
 
+// « Le vrai coût d'une villa » : privé le temps des essais (27/12/2026), avec la clé générale de Seb. À enlever quand il dit d'ouvrir.
+async function prive(request, url, next) {
+  const k = url.searchParams.get('cle');
+  const c = ((request.headers.get('Cookie') || '').match(/(?:^|;\s*)unaya_prive=([a-z0-9]+)/) || [])[1];
+  const parLien = await cleOk(k, JEU_HASH);
+  if (!parLien && !(await cleOk(c, JEU_HASH))) return next(new Request(url.origin + '/page-introuvable/'));
+  const r = await next();
+  const out = new Response(r.body, r);
+  out.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  out.headers.set('Referrer-Policy', 'same-origin');
+  out.headers.set('Cache-Control', 'private, no-store');
+  if (parLien) out.headers.append('Set-Cookie', `unaya_prive=${k}; Path=/; Max-Age=7776000; Secure; HttpOnly; SameSite=Lax`);
+  return out;
+}
+
 export async function onRequest({ request, next }) {
   const url = new URL(request.url);
   const h = url.hostname;
@@ -50,6 +65,7 @@ export async function onRequest({ request, next }) {
   let chemin = url.pathname;
   try { for (let i = 0; i < 5; i++) chemin = decodeURIComponent(chemin); } catch (e) { /* adresse mal formée : on garde ce qui est décodé */ }
   if (/[\\/]jeu([\\/.]|$)/i.test(chemin) && /[\\/](tresor)([\\/.]|$)/i.test(chemin)) return jeu(request, url, chemin, next);
+  if (/[\\/](real-cost|vrai-cout)([\\/.]|$)/i.test(chemin)) return prive(request, url, next);
   // Scanner de contrat : passé de /jeu/contrat/ (privé, essais) à la partie propriétaires, public (accord de Seb du 26/12/2026)
   if (/^\/jeu\/contrat(\/|$)/.test(url.pathname)) return Response.redirect('https://unayabali.com' + (url.searchParams.get('lang') === 'fr' ? '/fr/proprietaires/verifier-mon-contrat/' : '/owners/contract-check/'), 301);
   // Ancienne adresse de l'annonce de Bingin (renommée « Heart of Bingin Villa » le 10/12/2026)

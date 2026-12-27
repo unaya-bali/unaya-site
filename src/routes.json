@@ -47,6 +47,10 @@
     "en": "/owners/list-your-villa/",
     "fr": "/fr/proprietaires/confier-ma-villa/"
   },
+  "VraiCout": {
+    "en": "/invest-in-bali/real-cost/",
+    "fr": "/fr/investir-a-bali/vrai-cout/"
+  },
   "VerifierContrat": {
     "en": "/owners/contract-check/",
     "fr": "/fr/proprietaires/verifier-mon-contrat/"

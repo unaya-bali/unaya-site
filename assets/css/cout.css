@@ -1,0 +1,45 @@
+/* « Le vrai coût d'une villa » — fichier fabriqué par tools/cout/construire.py */
+.vc{--or:#ffd2a6;--n:#062b40;--b:#0b4763;--eau:#0f7f97;--cl:#e9fffb;--mu:#b9dbe4;background:linear-gradient(#0a4f68,#083b54 45%,#052436);color:#fff;font:17px/1.45 Jost,"Avenir Next",sans-serif;scroll-margin-top:80px;overflow-x:clip}
+main section.vc{padding:0!important}
+.vc *,.vc-w *{box-sizing:border-box;min-width:0}.vc [hidden]{display:none!important}
+.vc p{margin:0;color:inherit;text-wrap:pretty}
+main .vc h1,main .vc h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.06!important;margin:0;color:#fff;text-wrap:balance}
+.vc h2{font-size:33px}.vc h3{font:500 15px/1.3 Jost,sans-serif;color:var(--or);margin:26px 0 4px}
+.vc button,.vc a.btn{font:500 17px/1.2 Jost,sans-serif;border:0;cursor:pointer;color:inherit;touch-action:manipulation;text-align:center;text-decoration:none;letter-spacing:0;text-transform:none}
+.vc a.btn.main,.vc a.btn.main:hover{color:var(--n);background:var(--or)}.vc a.btn.ghost,.vc a.btn.ghost:hover{color:#fff;background:none;border:0}
+.vc .main{display:block;width:100%;min-height:54px;padding:16px 22px;border-radius:27px;background:var(--or);color:var(--n);font-size:18px}
+.vc .ghost{display:block;min-height:54px;padding:16px 22px;border-radius:27px;box-shadow:inset 0 0 0 1.5px #ffffff66}
+.vc :focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.vc button:active{transform:scale(.985)}
+.vc-h{position:relative}.vc-im{position:relative;height:min(86svh,132vw);min-height:520px;overflow:hidden}.vc-im img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.vc-im::after{content:"";position:absolute;inset:36% 0 0;background:linear-gradient(#0a4f6800,#0a4f68cc 45%,#0a4f68)}
+.vc .tag{position:absolute;z-index:1;right:0;padding:7px 14px 7px 16px;border-radius:18px 0 0 18px;font-weight:500;font-size:15px;line-height:1.2}.vc .t1{top:9%;background:#fff;color:#083b54}.vc .t2{top:43%;background:var(--n);color:#fff}
+.vc-t{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:0 22px 14px;display:grid;gap:12px;max-width:600px;margin:auto}.vc-t h1{font-size:clamp(40px,11.6vw,60px)}.vc-t p{font-size:18px}
+.vc-c{max-width:600px;margin:auto;padding:34px 18px 0!important;scroll-margin-top:70px}
+.vc .q{position:relative}.vc .tete{display:flex;justify-content:space-between;align-items:center;gap:12px}.vc .mu{color:var(--mu);margin:6px 0 4px}
+.vc .ch{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:baseline;padding:17px 0;border-bottom:1px solid #ffffff1f}.vc .ch>:not(label):not(output){grid-column:1/-1}
+.vc label,.vc .lb{font-weight:400}.vc output{font-weight:500;color:var(--or);text-align:right;font-variant-numeric:tabular-nums lining-nums}
+.vc .seg{display:flex;background:#04202f88;border-radius:24px;padding:4px}.vc .seg button{flex:1 1 auto;min-height:44px;padding:8px 9px;border-radius:20px;background:none;font-size:16px;color:var(--cl)}.vc .seg button[aria-pressed=true]{background:#fff;color:var(--n)}.vc .dev button{padding:8px 15px}
+.vc .gl{display:flex;gap:10px;align-items:center}.vc .gl button{flex:none;width:46px;height:46px;border-radius:50%;background:#ffffff1c;font-size:25px;line-height:1}
+.vc input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer;touch-action:pan-y}
+.vc input[type=range]::-webkit-slider-runnable-track{height:7px;border-radius:4px;background:linear-gradient(90deg,var(--or) var(--p),#ffffff33 var(--p))}.vc input[type=range]::-moz-range-track{height:7px;border-radius:4px;background:linear-gradient(90deg,var(--or) var(--p),#ffffff33 var(--p))}
+.vc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11.5px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px #0006}.vc input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px #0006}
+.vc .barre{position:sticky;bottom:10px;z-index:5;margin:18px 0 0;background:#fff;color:var(--n);border-radius:22px;padding:11px 12px 11px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 10px 30px #0007}
+.vc .barre small{display:block;font-size:14px;line-height:1.2;color:#47606c}.vc .barre b{font-weight:500;font-size:18px;line-height:1.2;display:block;font-variant-numeric:lining-nums}.vc .barre button{flex:none;background:var(--b);color:#fff;border-radius:20px;padding:12px 15px;font-size:16px;min-height:44px}
+.vc .r{margin-top:34px;border-radius:26px;overflow:hidden;background:var(--eau);scroll-margin-top:84px}
+.vc .haut{background:linear-gradient(#a9d3e2,#dff1f3);color:#0b3346;padding:24px 22px 16px}.vc .haut small,.vc .gros small{font-size:16px;display:block}.vc .haut b,.vc .gros b{display:block;font:600 clamp(34px,9.4vw,46px)/1.05 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;margin:3px 0 6px;text-wrap:balance}
+.vc .vague{display:block;width:100%;height:24px;background:#dff1f3;margin-bottom:-1px}
+.vc .bas{background:linear-gradient(var(--eau),#0c5c78 22%,#083e59 60%,#052a3f);padding:12px 22px 28px}.vc .gros b{color:var(--or);font-size:clamp(29px,9.1vw,56px)}
+.vc #vc-cache{margin-top:14px;padding-top:14px;border-top:1px solid #ffffff33}
+.vc .li{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:14px 0;border-bottom:1px solid #ffffff1f}.vc .li b{font-weight:500}.vc .li .mt{text-align:right;font-weight:500;font-variant-numeric:lining-nums;max-width:190px}.vc .li small{display:block;font-weight:400;font-size:14.5px;color:var(--mu)}
+.vc .li i{grid-column:1/-1;height:8px;border-radius:4px;background:#ffffff1f;margin:6px 0 4px;position:relative;overflow:hidden}.vc .li i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:4px;background:var(--or);transition:width .35s}.vc .li p{grid-column:1/-1;font-size:16px;color:var(--mu)}
+.vc .non ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:10px;font-size:16px;color:var(--mu)}.vc .non b{font-weight:500;color:#fff}.vc .non li{color:inherit}
+.vc-f{max-width:600px;margin:auto;padding:22px 18px 40px!important;display:grid;gap:18px}.vc .bloc{background:#ffffff12;border-radius:24px;padding:22px;display:grid;gap:13px;align-content:start}
+.vc textarea{width:100%;height:210px;resize:vertical;background:var(--n);color:#fff;border:0;border-radius:14px;padding:14px;font:16px/1.45 Jost,sans-serif}.vc .fine{font-size:14.5px;color:var(--mu)}
+.vc-w{max-width:900px}.vc-w .u-head p{font-size:18px;line-height:1.55;max-width:62ch}.vc-faq{border-top:1px solid var(--ligne)}.vc-faq details{border-bottom:1px solid var(--ligne)}.vc-faq summary{cursor:pointer;padding:18px 0;font:500 24px/1.2 "Cormorant Garamond",serif;color:var(--aubergine)}.vc-faq p{margin:0 0 20px;line-height:1.6;max-width:66ch}.vc-src{margin:0;font-size:15px;line-height:1.6}
+@media(max-width:359px),(max-height:700px) and (max-width:959px){.vc .t2{top:37.5%}.vc-t h1{font-size:35px}.vc-t p{font-size:16.5px}.vc-im{min-height:560px}}
+@media(min-width:960px){
+.vc-h{display:grid;grid-template-columns:1fr 1fr;align-items:center;max-width:1180px;margin:auto;padding:36px 32px 0;gap:60px}.vc-im{order:2;height:660px;border-radius:30px}.vc-im::after{display:none}.vc-t{position:static;padding:0;margin:0;gap:20px}.vc-t h1{font-size:74px}.vc-t p{font-size:21px;max-width:26em}.vc-t .main{max-width:300px}
+.vc-c{max-width:1180px;padding:70px 32px 0!important;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px;align-items:start}.vc .q{position:sticky;top:var(--haut,90px)}.vc .r{margin:0}.vc .barre{display:none}.vc .ch{padding:12px 0}.vc .haut,.vc .bas{padding-left:32px;padding-right:32px}.vc .li .mt{max-width:260px}
+.vc-f{max-width:1180px;padding:34px 32px 64px!important;grid-template-columns:1fr 1fr}.vc .fine{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.vc *{transition:none!important}}

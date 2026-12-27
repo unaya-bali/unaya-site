@@ -19,9 +19,9 @@ WHATSAPP = {'VillaSuma': '6285190211324', 'VillaYuga': '6281330617077', 'VillaRu
 TURNSTILE_SITEKEY = '0x4AAAAAAFl92qPSywb2bEJt'
 SOCIAL = {'instagram': 'https://www.instagram.com/unayabali/', 'linktree': 'https://linktr.ee/Unaya_Management', 'facebook': 'https://www.facebook.com/61596220109877/', 'expat': 'https://www.expat.com/en/business/144786_unaya-bali-grup.html'}
 OWNER_PAGES = ['Proprietaires', 'ProprietairesServices', 'ProprietairesTarifs', 'ConfierMaVilla', 'VerifierContrat']
-INVEST_PAGES = ['Investir', 'Terrains', 'TerrainMelasti', 'TerrainMelasti795', 'VillasAVendre', 'ArawaVillas', 'ArawaVillaB', 'ArawaVillaD', 'VillaYugaVente', 'HeartOfBinginVente']
+INVEST_PAGES = ['Investir', 'Terrains', 'TerrainMelasti', 'TerrainMelasti795', 'VillasAVendre', 'ArawaVillas', 'ArawaVillaB', 'ArawaVillaD', 'VillaYugaVente', 'HeartOfBinginVente', 'VraiCout']  # VraiCout : privé (clé) tant que Seb n'a pas donné son accord, 27/12/2026
 INVEST_SUB = {'fr': [('Investir', 'Le guide pour investir'), ('VillasAVendre', 'Villas à vendre'), ('Terrains', 'Terrains disponibles')], 'en': [('Investir', 'Investment guide'), ('VillasAVendre', 'Villas for sale'), ('Terrains', 'Available land')]}
-NOINDEX = ('Merci', 'Paiement', 'Diagnostic')  # pages hors moteurs de recherche et hors sitemap / IndexNow (Diagnostic : 17/12/2026)
+NOINDEX = ('Merci', 'Paiement', 'Diagnostic', 'VraiCout')  # pages hors moteurs de recherche et hors sitemap / IndexNow (Diagnostic : 17/12/2026)
 BEDS24 = {'VillaSuma': '359817', 'VillaYuga': '359816', 'VillaRumahJambu': '359818'}  # propriétés Unaya
 
 T = {  # textes communs
@@ -585,9 +585,13 @@ SEO_TITLES = {
  ('en','TerrainMelasti795'): '795 m² Land in Melasti, Uluwatu — Leasehold or Freehold | Unaya Bali',
  ('en','TerrainMelasti'): '500 m² Land in Melasti, Uluwatu — Leasehold or Freehold | Unaya Bali',
 }
-OG_IMG = {'VerifierContrat': 'og-contrat-{}.jpg'}  # image de partage propre à une page (sinon og-unaya.jpg)
+OG_IMG = {'VerifierContrat': 'og-contrat-{}.jpg', 'VraiCout': 'og-cout-{}.jpg'}  # image de partage propre à une page (sinon og-unaya.jpg)
 DESC[('fr','VerifierContrat')] = 'Quelqu’un gère votre villa à Bali ? Passez votre contrat de gestion au scanner : 10 questions, 2 minutes, et les questions à envoyer à votre gérant.'
 DESC[('en','VerifierContrat')] = 'Does someone manage your villa in Bali? Scan your management contract: 10 questions, 2 minutes, and the questions to send your manager.'
+SEO_TITLES[('fr','VraiCout')] = 'Vrai coût d’une villa à Bali : le calcul complet | Unaya'
+SEO_TITLES[('en','VraiCout')] = 'Real Cost of a Villa in Bali: Calculator | Unaya'
+DESC[('fr','VraiCout')] = 'Notaire, taxe, personnel, réparations, prolongation du bail : entrez le prix de l’annonce et voyez ce que la villa coûte vraiment. Gratuit, sans inscription.'
+DESC[('en','VraiCout')] = 'Notary, tax, staff, repairs, lease extension: enter the asking price and see what the villa really costs. Free, no sign-up.'
 SEO_TITLES.update(KW.TITLES)
 DESC.update(KW.DESCS)
 import lastmod as _LM
@@ -600,7 +604,7 @@ LODGING = {
  'VillaYuga': dict(name='YUGA Bali', loc='Nyanyi, Tanah Lot', img='yuga-g1.jpg', rooms=4, guests=8),
  'VillaRumahJambu': dict(name='Rumah Jambu', loc='Balangan, Uluwatu', img='rj-g1.jpg', rooms=2, guests=4),
 }
-PARENT = {'VillaYugaVente':'VillasAVendre','HeartOfBinginVente':'VillasAVendre','VillaSuma':'Villas','VillaYuga':'Villas','VillaRumahJambu':'Villas','TerrainMelasti':'Terrains','TerrainMelasti795':'Terrains','ArawaVillas':'VillasAVendre','ArawaVillaB':'ArawaVillas','ArawaVillaD':'ArawaVillas',
+PARENT = {'VraiCout':'Investir','VillaYugaVente':'VillasAVendre','HeartOfBinginVente':'VillasAVendre','VillaSuma':'Villas','VillaYuga':'Villas','VillaRumahJambu':'Villas','TerrainMelasti':'Terrains','TerrainMelasti795':'Terrains','ArawaVillas':'VillasAVendre','ArawaVillaB':'ArawaVillas','ArawaVillaD':'ArawaVillas',
           'ProprietairesServices':'Proprietaires','ProprietairesTarifs':'Proprietaires','ConfierMaVilla':'Proprietaires','VerifierContrat':'Proprietaires','SiteWeb':'Proprietaires','GuideLeasehold':'Guides','GuideRendement':'Guides','GuideGestion':'Guides','GuideCout':'Guides','GuideOuLoger':'Guides'}
 
 def jsonld(lang, page, title, body):
@@ -621,7 +625,7 @@ def jsonld(lang, page, title, body):
         a = _AR.A[page]; t = a[lang]
         graph.append({'@type': 'Article', '@id': canon + '#article', 'headline': t['h1'], 'description': t['desc'], 'image': SITE + '/assets/images/' + a['img'],
                       'datePublished': a.get('pub', _AR.ISO) + 'T00:00:00+08:00', 'dateModified': a.get('iso', _AR.ISO) + 'T00:00:00+08:00', 'inLanguage': lang, 'mainEntityOfPage': canon, 'author': {'@id': ORG_ID}, 'publisher': {'@id': ORG_ID}})
-    if page in ('FAQ', 'Investir', 'Proprietaires', 'ConfierMaVilla', 'Terrains', 'GuideCout') or page.startswith('Zone'):
+    if page in ('FAQ', 'Investir', 'Proprietaires', 'ConfierMaVilla', 'Terrains', 'GuideCout', 'VraiCout') or page.startswith('Zone'):
         qa = re.findall(r'<details(?![^>]*f-more)[^>]*>\s*<summary[^>]*>(.*?)</summary>(.*?)</details>', body, re.S)
         clean = lambda x: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', html.unescape(x))).strip()
         if qa: graph.append({'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': clean(q), 'acceptedAnswer': {'@type': 'Answer', 'text': clean(a)}} for q, a in qa]})
@@ -642,9 +646,9 @@ def layout(lang, page, title, desc, body):
     def _ver(m):  # version des scripts de page (cache navigateur 7 jours)
         f = os.path.join(base, 'assets/js', m.group(1))
         return m.group(0) if not os.path.exists(f) else f'/assets/js/{m.group(1)}?v={hashlib.md5(open(f, "rb").read()).hexdigest()[:8]}"'
-    out = re.sub(r'/assets/js/((?:arawa-charts|invest|diagnostic|contrat)\.js)"', _ver, out)
-    if page in ('Diagnostic', 'VerifierContrat'):
-        css = 'contrat.css' if page == 'VerifierContrat' else 'diagnostic.css'
+    out = re.sub(r'/assets/js/((?:arawa-charts|invest|diagnostic|contrat|cout)\.js)"', _ver, out)
+    if page in ('Diagnostic', 'VerifierContrat', 'VraiCout'):
+        css = {'VerifierContrat': 'contrat.css', 'VraiCout': 'cout.css'}.get(page, 'diagnostic.css')
         f = os.path.join(base, 'assets/css', css)
         out = out.replace(f'/assets/css/{css}"', f'/assets/css/{css}?v={hashlib.md5(open(f, "rb").read()).hexdigest()[:8]}"')
     return out

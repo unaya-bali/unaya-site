@@ -1,0 +1,35 @@
+<!-- title: {{titre}} -->
+<link rel="stylesheet" href="/assets/css/cout.css">
+<div class="hm">
+<section class="vc" id="vc-app" data-lang="{{lang}}">
+<div class="vc-h"><div class="vc-im"><img src="/assets/images/cout-ile.jpg" alt="" width="1000" height="1350" fetchpriority="high"><span class="tag t1">{{tag1}}</span><span class="tag t2">{{tag2}}</span></div>
+<div class="vc-t"><h1>{{h1}}</h1><p>{{sub}}</p><button class="main" id="vc-start" type="button">{{play}}</button></div></div>
+<div class="vc-c" id="vc-calc">
+<div class="q">
+<div class="tete"><h2>{{q0}}</h2><div class="seg dev" data-g="dev" role="group" aria-label="{{dev}}"><button type="button" data-v="idr">Rp</button><button type="button" data-v="usd">USD</button></div></div><p class="mu">{{q0p}}</p>
+<div class="ch"><label for="vc-prix">{{prix}}</label><output id="vc-v-prix"></output><div class="gl"><button type="button" data-k="prix" data-pas="-1" aria-label="{{moins_l}}">−</button><input type="range" id="vc-prix" min="0" max="1000"><button type="button" data-k="prix" data-pas="1" aria-label="{{plus_l}}">+</button></div></div>
+<div class="ch"><label for="vc-ans">{{ans}}</label><output id="vc-v-ans"></output><div class="gl"><button type="button" data-k="ans" data-pas="-1" aria-label="{{moins_l}}">−</button><input type="range" id="vc-ans" min="5" max="40"><button type="button" data-k="ans" data-pas="1" aria-label="{{plus_l}}">+</button></div></div>
+<div class="ch"><span class="lb">{{ch}}</span><div class="seg" data-g="ch" role="group" aria-label="{{ch}}"><button type="button" data-v="0">{{ch0}}</button><button type="button" data-v="1">{{ch1}}</button><button type="button" data-v="2">{{ch2}}</button></div></div>
+<div class="ch"><label for="vc-m2">{{m2}}</label><output id="vc-v-m2"></output><input type="range" id="vc-m2" min="50" max="600" step="10"></div>
+<div class="ch"><span class="lb">{{meuble}}</span><div class="seg" data-g="meuble" role="group" aria-label="{{meuble}}"><button type="button" data-v="1">{{oui}}</button><button type="button" data-v="0">{{non}}</button></div></div>
+<div class="ch"><span class="lb">{{taxe}}</span><div class="seg" data-g="taxe" role="group" aria-label="{{taxe}}"><button type="button" data-v="0">{{taxe0}}</button><button type="button" data-v="1">{{taxe1}}</button><button type="button" data-v="2">{{taxe2}}</button></div></div>
+<div class="ch"><span class="lb">{{plus}}</span><div class="seg" data-g="plus" role="group" aria-label="{{plus}}"><button type="button" data-v="0">{{plus0}}</button><button type="button" data-v="10">{{plus1}}</button><button type="button" data-v="20">{{plus2}}</button><button type="button" data-v="30">{{plus3}}</button></div></div>
+<div id="vc-bloc-plus" hidden><div class="ch"><label for="vc-ares">{{ares}}</label><output id="vc-v-ares"></output><input type="range" id="vc-ares" min="1" max="15" step="0.5"></div>
+<div class="ch"><span class="lb">{{zone}}</span><div class="seg" data-g="zone" role="group" aria-label="{{zone}}"><button type="button" data-v="1">{{zone1}}</button><button type="button" data-v="0">{{zone0}}</button></div></div></div>
+<div class="barre"><div><small>{{btot}}</small><b id="vc-b-tot" aria-live="polite"></b></div><button type="button" id="vc-voir">{{voir}}</button></div>
+</div>
+<div class="r" id="vc-res">
+<div class="haut"><small>{{r1}}</small><b id="vc-aff"></b><p id="vc-aff2"></p></div>
+<svg class="vague" viewBox="0 0 600 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14Q37 2 75 12T150 12 225 12 300 12 375 12 450 12 525 12 600 12V26H0Z" fill="#0f7f97"/><path d="M0 14Q37 2 75 12T150 12 225 12 300 12 375 12 450 12 525 12 600 12" fill="none" stroke="#e9fffb" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>
+<div class="bas"><div class="gros"><small>{{r2}}</small><b id="vc-tot"></b><p id="vc-tot2"></p></div><p id="vc-cache"></p><div id="vc-liste"></div>
+<div class="non"><h3>{{nh}}</h3><ul><li>{{n1}}</li><li>{{n2}}</li><li>{{n3}}</li></ul></div></div>
+</div>
+</div>
+<div class="vc-f">
+<div class="bloc"><h2>{{mh}}</h2><p>{{mp}}</p><textarea id="vc-msg" readonly aria-label="Message"></textarea><button class="main" id="vc-copie" type="button"></button></div>
+<div class="bloc"><h2>{{uh}}</h2><p>{{up}}</p><a class="btn main" id="vc-wa" target="_blank" rel="noopener">{{ub}}</a><a class="btn ghost" href="{{vl}}">{{vb}}</a></div>
+<p class="fine">{{fine}}</p></div>
+</section>
+<section class="u-sec u-sec--white hm-sec"><div class="u-wrap vc-w"><div class="u-head"><h2>{{th}}</h2><p>{{tp}}</p></div><div class="gd-table"><table><thead><tr><th>{{c1}}</th><th>{{c2}}</th><th>{{c3}}</th></tr></thead><tbody>{{lignes}}</tbody></table></div><div class="vc-faq">{{faq}}</div><p class="vc-src">{{lire}}</p><p class="vc-src">{{src}}</p></div></section>
+</div>
+<script src="/assets/js/cout.js" defer></script>
