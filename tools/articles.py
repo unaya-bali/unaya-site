@@ -42,7 +42,7 @@ A['GuideLeasehold'] = dict(img='arawa-allee.jpg', min=7, fr=dict(
    "La solution la plus simple : confier la villa à une société de gestion déjà en règle, comme Unaya Villa Management, qui la loue pour vous et vous reverse les revenus chaque mois. Et à éviter absolument : acheter au nom d’un ami indonésien (prête-nom). Le bien lui appartient légalement, et ces montages sont interdits."]),
  ],
  key=('À retenir', ['Un leasehold, c’est un bail long (souvent 20-30 ans) signé chez le notaire.', 'La prolongation, le droit de sous-louer et le droit de céder doivent être écrits.', 'Vérifiez zonage, accès, permis et litiges : le notaire ne fait pas tout.', 'Pour louer à la nuit en 2026, passez par une société de gestion licenciée.']),
- links=['Investir', 'VillasAVendre', 'GuideRendement', 'Terrains'],
+ links=['VraiCout', 'Investir', 'VillasAVendre', 'GuideRendement', 'Terrains'],
  src=[('Guide Unaya : investir à Bali (sources officielles citées)', '/fr/investir-a-bali/#sources'), ('NusaBali — 18 codes d’activité fermés aux nouvelles PT PMA (22/07/2026)', 'https://www.nusabali.com/berita/226314/gubernur-koster-batasi-akses-oss-bagi-pma-lindungi-ruang-usaha-umkm-bali')]),
  en=dict(
  title='Leasehold in Bali: How It Works and What to Check Before Signing | Unaya',
@@ -76,7 +76,7 @@ A['GuideLeasehold'] = dict(img='arawa-allee.jpg', min=7, fr=dict(
    "The simplest solution: hand the villa to a management company that is already licensed, such as Unaya Villa Management, which rents it out for you and pays you the income every month. And avoid at all costs buying in an Indonesian friend’s name (nominee): the property legally belongs to them, and these arrangements are banned."]),
  ],
  key=('Key points', ['A leasehold is a long lease (often 20–30 years) signed before a notary.', 'Extension, the right to sublet and the right to transfer must be in writing.', 'Check zoning, access, permits and disputes: the notary does not do it all.', 'To rent by the night in 2026, go through a licensed management company.']),
- links=['Investir', 'VillasAVendre', 'GuideRendement', 'Terrains'],
+ links=['VraiCout', 'Investir', 'VillasAVendre', 'GuideRendement', 'Terrains'],
  src=[('Unaya guide: investing in Bali (official sources listed)', '/invest-in-bali/#sources'), ('NusaBali — 18 business codes closed to new PT PMA (22/07/2026)', 'https://www.nusabali.com/berita/226314/gubernur-koster-batasi-akses-oss-bagi-pma-lindungi-ruang-usaha-umkm-bali')]))
 
 # ---------------------------------------------------------------- 2. Rendement
@@ -325,7 +325,8 @@ def rel_card(p, lang):
     if p in A:
         a = A[p]; t = a[lang]
         return f'<a class="gd-rel" href="{R(p, lang)}"><img src="/assets/images/{a["img"]}" alt="" loading="lazy"><span><small>{t["kick"]}</small><strong>{t["h1"]}</strong></span></a>'
-    names = {'Investir': ('arawa-facade.jpg', {'fr': 'Le guide pour investir à Bali', 'en': 'The guide to investing in Bali'}),
+    names = {'VraiCout': ('cout-ile.jpg', {'fr': 'Le vrai coût d’une villa à Bali : le calcul', 'en': 'The real cost of a villa in Bali: do the maths'}),
+             'Investir': ('arawa-facade.jpg', {'fr': 'Le guide pour investir à Bali', 'en': 'The guide to investing in Bali'}),
              'VillasAVendre': ('arawa-piscine.jpg', {'fr': 'Nos villas à vendre', 'en': 'Our villas for sale'}),
              'Proprietaires': ('yuga-drone.jpg', {'fr': 'Gestion de villa à Bali avec Unaya', 'en': 'Villa management in Bali with Unaya'}),
              'ProprietairesTarifs': ('suma-terrasse.jpg', {'fr': 'Nos tarifs de gestion', 'en': 'Our management fees'}),
