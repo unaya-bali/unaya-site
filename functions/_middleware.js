@@ -40,7 +40,7 @@ async function jeu(request, url, chemin, next) {
   return out;
 }
 
-// « Votre villa dans 5 ans » : privé le temps des essais (27/12/2026), avec la clé générale de Seb. À enlever quand il dit d'ouvrir.
+// « Votre villa dans 5 ans » et « Les nuits du jeudi » : privé le temps des essais (27/12/2026), avec la clé générale de Seb. À enlever quand il dit d'ouvrir.
 async function prive(request, url, next) {
   const k = url.searchParams.get('cle');
   const c = ((request.headers.get('Cookie') || '').match(/(?:^|;\s*)unaya_prive=([a-z0-9]+)/) || [])[1];
@@ -83,7 +83,7 @@ export async function onRequest({ request, next }) {
   try { for (let i = 0; i < 5; i++) chemin = decodeURIComponent(chemin); } catch (e) { /* adresse mal formée : on garde ce qui est décodé */ }
   if (/[\\/]jeu([\\/.]|$)/i.test(chemin) && /[\\/](tresor)([\\/.]|$)/i.test(chemin)) return jeu(request, url, chemin, next);
   if (/[\\/]sekolah([\\/.]|$)/i.test(chemin)) return sekolah(request, url, next);
-  if (/[\\/](villa-in-5-years|villa-dans-5-ans)([\\/.]|$)/i.test(chemin)) return prive(request, url, next);
+  if (/[\\/](villa-in-5-years|villa-dans-5-ans|thursday-nights|nuits-du-jeudi)([\\/.]|$)/i.test(chemin)) return prive(request, url, next);
   // Scanner de contrat : passé de /jeu/contrat/ (privé, essais) à la partie propriétaires, public (accord de Seb du 26/12/2026)
   if (/^\/jeu\/contrat(\/|$)/.test(url.pathname)) return Response.redirect('https://unayabali.com' + (url.searchParams.get('lang') === 'fr' ? '/fr/proprietaires/verifier-mon-contrat/' : '/owners/contract-check/'), 301);
   // Ancienne adresse de l'annonce de Bingin (renommée « Heart of Bingin Villa » le 10/12/2026)

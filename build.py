@@ -21,7 +21,7 @@ SOCIAL = {'instagram': 'https://www.instagram.com/unayabali/', 'linktree': 'http
 OWNER_PAGES = ['Proprietaires', 'ProprietairesServices', 'ProprietairesTarifs', 'ConfierMaVilla', 'VerifierContrat', 'VillaCinqAns']  # VillaCinqAns : privé (clé) tant que Seb n'a pas donné son accord, 27/12/2026
 INVEST_PAGES = ['Investir', 'Terrains', 'TerrainMelasti', 'TerrainMelasti795', 'VillasAVendre', 'ArawaVillas', 'ArawaVillaB', 'ArawaVillaD', 'VillaYugaVente', 'HeartOfBinginVente', 'VraiCout']  # VraiCout : public depuis le 27/12/2026 (accord de Seb)
 INVEST_SUB = {'fr': [('Investir', 'Le guide pour investir'), ('VillasAVendre', 'Villas à vendre'), ('Terrains', 'Terrains disponibles'), ('VraiCout', 'Le vrai coût')], 'en': [('Investir', 'Investment guide'), ('VillasAVendre', 'Villas for sale'), ('Terrains', 'Available land'), ('VraiCout', 'The real cost')]}
-NOINDEX = ('Merci', 'Paiement', 'Diagnostic', 'VillaCinqAns')  # pages hors moteurs de recherche et hors sitemap / IndexNow (Diagnostic : 17/12/2026)
+NOINDEX = ('Merci', 'Paiement', 'Diagnostic', 'VillaCinqAns', 'NuitsJeudi')  # pages hors moteurs de recherche et hors sitemap / IndexNow (Diagnostic : 17/12/2026)
 BEDS24 = {'VillaSuma': '359817', 'VillaYuga': '359816', 'VillaRumahJambu': '359818'}  # propriétés Unaya
 
 T = {  # textes communs
@@ -585,7 +585,7 @@ SEO_TITLES = {
  ('en','TerrainMelasti795'): '795 m² Land in Melasti, Uluwatu — Leasehold or Freehold | Unaya Bali',
  ('en','TerrainMelasti'): '500 m² Land in Melasti, Uluwatu — Leasehold or Freehold | Unaya Bali',
 }
-OG_IMG = {'VerifierContrat': 'og-contrat-{}.jpg', 'VraiCout': 'og-cout-{}.jpg', 'VillaCinqAns': 'og-age-{}.jpg'}  # image de partage propre à une page (sinon og-unaya.jpg)
+OG_IMG = {'VerifierContrat': 'og-contrat-{}.jpg', 'VraiCout': 'og-cout-{}.jpg', 'VillaCinqAns': 'og-age-{}.jpg', 'NuitsJeudi': 'og-jeudi-{}.jpg'}  # image de partage propre à une page (sinon og-unaya.jpg)
 DESC[('fr','VerifierContrat')] = 'Quelqu’un gère votre villa à Bali ? Passez votre contrat de gestion au scanner : 10 questions, 2 minutes, et les questions à envoyer à votre gérant.'
 DESC[('en','VerifierContrat')] = 'Does someone manage your villa in Bali? Scan your management contract: 10 questions, 2 minutes, and the questions to send your manager.'
 SEO_TITLES[('fr','VraiCout')] = 'Vrai coût d’une villa à Bali : le calcul complet | Unaya'
@@ -596,6 +596,10 @@ SEO_TITLES[('fr','VillaCinqAns')] = 'Entretien d’une villa à Bali : la vôtre
 SEO_TITLES[('en','VillaCinqAns')] = 'Bali Villa Maintenance: Yours in 5 Years | Unaya'
 DESC[('fr','VillaCinqAns')] = 'La même villa à Bali, avec et sans entretien, de 6 mois à 5 ans. Glissez pour comparer, et copiez les 6 photos à demander quand vous vivez loin.'
 DESC[('en','VillaCinqAns')] = 'The same Bali villa with and without care, from 6 months to 5 years. Slide to compare, and copy the 6 photos to ask for when you live far away.'
+SEO_TITLES[('fr','NuitsJeudi')] = 'Villa à Bali dernière minute : les nuits du jeudi | Unaya'
+SEO_TITLES[('en','NuitsJeudi')] = 'Last-Minute Bali Villas: Thursday Nights | Unaya'
+DESC[('fr','NuitsJeudi')] = 'Les nuits encore libres dans nos trois villas à Bali sur les 7 prochains jours, avec le prix en direct. Réservation immédiate, sans plateforme.'
+DESC[('en','NuitsJeudi')] = 'The nights still free in our three Bali villas over the next 7 days, with live prices. Book direct, no platform in between.'
 SEO_TITLES.update(KW.TITLES)
 DESC.update(KW.DESCS)
 import lastmod as _LM
@@ -608,7 +612,7 @@ LODGING = {
  'VillaYuga': dict(name='YUGA Bali', loc='Nyanyi, Tanah Lot', img='yuga-g1.jpg', rooms=4, guests=8),
  'VillaRumahJambu': dict(name='Rumah Jambu', loc='Balangan, Uluwatu', img='rj-g1.jpg', rooms=2, guests=4),
 }
-PARENT = {'VillaCinqAns':'Proprietaires','VraiCout':'Investir','VillaYugaVente':'VillasAVendre','HeartOfBinginVente':'VillasAVendre','VillaSuma':'Villas','VillaYuga':'Villas','VillaRumahJambu':'Villas','TerrainMelasti':'Terrains','TerrainMelasti795':'Terrains','ArawaVillas':'VillasAVendre','ArawaVillaB':'ArawaVillas','ArawaVillaD':'ArawaVillas',
+PARENT = {'NuitsJeudi':'Villas','VillaCinqAns':'Proprietaires','VraiCout':'Investir','VillaYugaVente':'VillasAVendre','HeartOfBinginVente':'VillasAVendre','VillaSuma':'Villas','VillaYuga':'Villas','VillaRumahJambu':'Villas','TerrainMelasti':'Terrains','TerrainMelasti795':'Terrains','ArawaVillas':'VillasAVendre','ArawaVillaB':'ArawaVillas','ArawaVillaD':'ArawaVillas',
           'ProprietairesServices':'Proprietaires','ProprietairesTarifs':'Proprietaires','ConfierMaVilla':'Proprietaires','VerifierContrat':'Proprietaires','SiteWeb':'Proprietaires','GuideLeasehold':'Guides','GuideRendement':'Guides','GuideGestion':'Guides','GuideCout':'Guides','GuideOuLoger':'Guides'}
 
 def jsonld(lang, page, title, body):
@@ -650,9 +654,9 @@ def layout(lang, page, title, desc, body):
     def _ver(m):  # version des scripts de page (cache navigateur 7 jours)
         f = os.path.join(base, 'assets/js', m.group(1))
         return m.group(0) if not os.path.exists(f) else f'/assets/js/{m.group(1)}?v={hashlib.md5(open(f, "rb").read()).hexdigest()[:8]}"'
-    out = re.sub(r'/assets/js/((?:arawa-charts|invest|diagnostic|contrat|cout|age)\.js)"', _ver, out)
-    if page in ('Diagnostic', 'VerifierContrat', 'VraiCout', 'VillaCinqAns'):
-        css = {'VerifierContrat': 'contrat.css', 'VraiCout': 'cout.css', 'VillaCinqAns': 'age.css'}.get(page, 'diagnostic.css')
+    out = re.sub(r'/assets/js/((?:arawa-charts|invest|diagnostic|contrat|cout|age|jeudi)\.js)"', _ver, out)
+    if page in ('Diagnostic', 'VerifierContrat', 'VraiCout', 'VillaCinqAns', 'NuitsJeudi'):
+        css = {'VerifierContrat': 'contrat.css', 'VraiCout': 'cout.css', 'VillaCinqAns': 'age.css', 'NuitsJeudi': 'jeudi.css'}.get(page, 'diagnostic.css')
         f = os.path.join(base, 'assets/css', css)
         out = out.replace(f'/assets/css/{css}"', f'/assets/css/{css}?v={hashlib.md5(open(f, "rb").read()).hexdigest()[:8]}"')
     return out

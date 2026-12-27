@@ -1,0 +1,26 @@
+/* « Les nuits du jeudi » — fichier fabriqué par tools/jeudi/construire.py */
+main section.nj{padding:0 0 44px!important}
+.nj{--or:#d2a48c;--n:#2b1b27;--a:#3f2a3a;--mu:#cdbcc4;background:var(--n);color:#f7f2ee;font:17px/1.45 Jost,"Avenir Next",sans-serif;overflow-x:clip}
+.nj *{box-sizing:border-box;min-width:0}.nj p{margin:0;color:inherit;text-wrap:pretty}
+main .nj h1,main .nj h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05!important;margin:0;color:#fff;text-wrap:balance}
+.nj :focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.nj-h{max-width:1180px;margin:auto!important;padding:26px 20px 20px!important}.nj-h h1{font-size:clamp(42px,12vw,72px)}.nj-h p{margin-top:8px!important;color:var(--mu);max-width:36em;font-size:18px}
+.nj-g{max-width:1180px;margin:auto!important;padding:0 14px!important;display:grid;gap:18px}
+.nj-v{background:var(--a);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.nj-v .ph{position:relative;aspect-ratio:3/2;overflow:hidden}.nj-v .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.nj-v .ph::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(#2b1b2700,#2b1b27d9)}
+.nj-v .nm{position:absolute;z-index:1;left:18px;right:18px;bottom:14px}.nj-v .nm h2{font-size:36px}.nj-v .nm p{font-size:16px;color:#f7f2ee}
+.nj-v .co{padding:16px 16px 18px!important;display:flex;flex-direction:column;gap:14px;flex:1}
+.nj .js{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;min-height:62px}
+.nj .js button{font:400 14px/1.15 Jost,sans-serif;letter-spacing:0;text-transform:none;border:0;border-radius:13px;min-height:62px;padding:6px 0;background:#ffffff17;color:#f7f2ee;cursor:pointer;touch-action:manipulation}
+.nj .js button b{display:block;font:500 21px/1.2 Jost,sans-serif}
+.nj .js button[aria-pressed=true]{background:var(--or);color:var(--n)}
+.nj .js button:disabled{background:none;color:#cdbcc48f;cursor:default;box-shadow:inset 0 0 0 1px #ffffff1f}.nj .js button:disabled b{text-decoration:line-through;font-weight:400}
+.nj .of{display:grid;gap:12px;flex:1;align-content:start}.nj .of .at{color:var(--mu)}
+.nj .se{font-size:17px}.nj .se small{display:block;font-size:16px;color:var(--mu)}
+.nj .px{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}.nj .px b{font:600 38px/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;color:#fff}.nj .px s{color:var(--mu);font-size:18px}.nj .px span{flex-basis:100%;color:var(--mu);font-size:16px}
+main .nj a.rs,main .nj a.rs:hover{display:block;min-height:54px;padding:15px 18px!important;border-radius:27px;background:var(--or);color:var(--n);font:500 18px/1.3 Jost,sans-serif;text-align:center;text-decoration:none;letter-spacing:0;text-transform:none}
+main .nj a.tt{color:#f7f2ee;text-align:center;text-decoration:underline;text-underline-offset:4px;padding:6px!important;min-height:36px}
+.nj-c{max-width:1152px;margin:22px auto 0!important;padding:20px!important;border-radius:24px;background:#fff;color:var(--n);width:calc(100% - 28px)}main .nj .nj-c h2{color:var(--n);font-size:29px;margin-bottom:8px}
+.nj-c ul{margin:0 0 12px;padding-left:20px;display:grid;gap:6px;color:var(--n)}.nj-c li{color:var(--n)}.nj-c a{color:#8a4a33;font-weight:500;text-decoration:underline;white-space:nowrap}
+@media(min-width:900px){.nj-g{grid-template-columns:repeat(3,1fr)}.nj-h{padding-top:44px!important}}
