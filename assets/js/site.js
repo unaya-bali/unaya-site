@@ -1,4 +1,4 @@
-/* v 18/12/2026 b */
+/* v 27/12/2026 a */
 // Unaya Management — scripts du site (sans dépendance)
 (function () {
   // Menu mobile
@@ -9,6 +9,64 @@
       var open = header.classList.toggle('is-open');
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
+  }
+
+  // Date du jour à Bali (Asia/Makassar, UTC+8) : le calendrier ne propose pas une date déjà passée là-bas
+  function baliToday() { return new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10); }
+
+  // Prix du séjour choisi (27/12/2026) : dès que arrivée ET départ sont remplis, /api/sejour lit Beds24.
+  // Sans dates, ou si Beds24 ne répond pas en 4 s : on garde le « à partir de » d'origine, sans message d'erreur.
+  function stayQuote(f) {
+    var box = f.closest('#reserver'), V = { '359816': 'yuga', '359817': 'suma', '359818': 'rj' }[f.dataset.beds24];
+    if (!box || !V || !window.fetch) return;
+    var fr = document.documentElement.lang === 'fr', multi = V !== 'rj';
+    var from = Array.prototype.slice.call(box.querySelectorAll('[data-price]')).map(function (el) { return el.parentNode; });
+    var q = document.createElement('div'); q.className = 'stay-q'; q.setAttribute('aria-live', 'polite');
+    q.style.cssText = 'display:none;flex-direction:column;gap:4px;';
+    if (from[0]) from[0].parentNode.insertBefore(q, from[0]);
+    var num = function (n) { return fr ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') : Number(n).toLocaleString('en-US'); };
+    var idr = function (n) { return 'IDR\u00a0' + num(n); };
+    var nights = function (n) { return n + (fr ? (n > 1 ? ' nuits' : ' nuit') : (n > 1 ? ' nights' : ' night')); };
+    var fx = function (n) {
+      var r = window.UNAYA_FX; if (!r || !r.EUR) return '';
+      var r5 = function (x) { return Math.max(5, Math.round(x / 5) * 5); }, e = num(r5(n * r.EUR)), u = num(r5(n * r.USD)), a = num(r5(n * r.AUD));
+      return fr ? '≈ ' + e + ' € · ' + u + ' US$ · ' + a + ' A$' : '≈ €' + e + ' · US$' + u + ' · A$' + a;
+    };
+    var esc = function (t) { var d = document.createElement('span'); d.textContent = t; return d.innerHTML; };
+    var S = 'font-size:14px;color:#E9DED6;', B = "font-family:'Cormorant Garamond',serif;font-size:34px;line-height:1.1;color:#F7F2EE;", T = 'font-size:13px;letter-spacing:0.16em;text-transform:uppercase;color:#D2A48C;';
+    var line = function (label, o, n, big) {
+      var h = label ? '<span style="' + T + '">' + esc(label) + '</span>' : '';
+      h += '<span style="' + (big ? B : "font-family:'Cormorant Garamond',serif;font-size:26px;line-height:1.1;color:#F7F2EE;") + '">' + esc(nights(n) + (fr ? ' : ' : ': ') + (big ? '' : (fr ? 'à partir de ' : 'from ')) + idr(o.total)) + '</span>';
+      if (o.nr) h += '<span style="' + S + '">' + esc(fr ? 'ou ' + idr(o.nr) + ' non remboursable' : 'or ' + idr(o.nr) + ' non-refundable') + '</span>';
+      var x = fx(o.total); if (x) h += '<span class="fx" style="' + S + '">' + esc(x) + '</span>';
+      return h;
+    };
+    var msg = function (t) { return '<span style="' + B + 'font-size:26px;">' + esc(t) + '</span>'; };
+    var reset = function () { q.style.display = 'none'; q.innerHTML = ''; from.forEach(function (d) { d.style.display = 'flex'; }); };
+    var show = function (h) { q.innerHTML = h; q.style.display = 'flex'; from.forEach(function (d) { d.style.display = 'none'; }); };
+    var seq = 0;
+    var run = function () {
+      var a = f.querySelector('[name=checkin]').value, b = f.querySelector('[name=checkout]').value, g = f.querySelector('[name=numadult]').value, my = ++seq;
+      if (!a || !b || b <= a) { reset(); return; }
+      var ctl = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (ctl) ctl.abort(); if (my === seq) reset(); my = -1; }, 4000);
+      fetch('/api/sejour?v=' + V + '&in=' + a + '&out=' + b + '&g=' + encodeURIComponent(g), ctl ? { signal: ctl.signal } : {})
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          clearTimeout(t);
+          if (my !== seq) return;
+          if (!d) { reset(); return; }
+          var h = '';
+          if (d.villa) h += line(multi ? (fr ? 'Villa entière' : 'Entire villa') : '', d.villa, d.n, true);
+          else if (d.etat === 'min' && d.min) h += msg(fr ? 'Minimum ' + d.min + ' nuits à ces dates' : 'Minimum ' + d.min + ' nights on these dates');
+          else if (multi && d.room) h += '<span style="' + T + '">' + esc(fr ? 'Villa entière' : 'Entire villa') + '</span>' + msg(fr ? 'Pas disponible à ces dates' : 'Not available on these dates');
+          else h += msg(fr ? 'Pas disponible à ces dates' : 'Not available on these dates');
+          if (multi && d.room) h += '<div style="display:flex;flex-direction:column;gap:4px;margin-top:10px;">' + line(fr ? 'Une chambre' : 'One room', d.room, d.n, false) + '</div>';
+          show(h);
+        })
+        .catch(function () { clearTimeout(t); if (my === seq) reset(); });
+    };
+    ['checkin', 'checkout', 'numadult'].forEach(function (n) { var el = f.querySelector('[name=' + n + ']'); if (el) el.addEventListener('change', run); });
+    run();
   }
 
   // Bloc réservation -> moteur Beds24
@@ -27,9 +85,10 @@
       window.open(url, '_blank', 'noopener');
     });
     var i = f.querySelector('[name=checkin]'), o = f.querySelector('[name=checkout]');
-    var today = new Date().toISOString().slice(0, 10);
+    var today = baliToday();
     i.min = today; o.min = today;
     i.addEventListener('change', function () { o.min = i.value; if (o.value && o.value <= i.value) o.value = ''; });
+    stayQuote(f);
   });
 
   // Visionneuse photos des pages villas
@@ -85,7 +144,7 @@
   // Demande de disponibilité sur WhatsApp (tant que la réservation en ligne n'est pas ouverte)
   document.querySelectorAll('form[data-wa]').forEach(function (f) {
     var i = f.querySelector('[name=checkin]'), o = f.querySelector('[name=checkout]');
-    var today = new Date().toISOString().slice(0, 10);
+    var today = baliToday();
     i.min = today; o.min = today;
     i.addEventListener('change', function () { o.min = i.value; if (o.value && o.value <= i.value) o.value = ''; });
     f.addEventListener('submit', function (e) {
@@ -119,6 +178,7 @@ cards.forEach(function(c){var ok=z==='all'||c.getAttribute('data-zone')===z;c.hi
   if (!boxes.length || !window.fetch) return;
   fetch('/api/prices').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
     if (!d) return;
+    if (d.fx) window.UNAYA_FX = d.fx;
     var fr = document.documentElement.lang === 'fr';
     var fmt = function (n) { return 'IDR ' + (fr ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : Number(n).toLocaleString('en-US')); };
     boxes.forEach(function (box) {
