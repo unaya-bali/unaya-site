@@ -1,0 +1,29 @@
+/* « Votre villa dans 5 ans » — fichier fabriqué par tools/age/construire.py */
+main section.va{padding:0!important}
+.va{--or:#d2a48c;--n:#2b1b27;--a:#3f2a3a;--mu:#cdbcc4;background:var(--n);color:#f7f2ee;font:17px/1.45 Jost,"Avenir Next",sans-serif;overflow-x:clip}
+.va *,.va-pts *{box-sizing:border-box;min-width:0}.va p{margin:0;color:inherit;text-wrap:pretty}
+main .va h1,main .va h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.06!important;margin:0;color:#fff;text-wrap:balance}
+.va button,.va a.btn{font:500 17px/1.2 Jost,sans-serif;border:0;cursor:pointer;color:inherit;touch-action:manipulation;text-align:center;text-decoration:none;letter-spacing:0;text-transform:none}
+.va .main,.va a.btn.main,.va a.btn.main:hover{display:block;width:100%;min-height:54px;padding:16px 22px;border-radius:27px;background:var(--or);color:var(--n);font-size:18px}
+.va a.btn.ghost,.va a.btn.ghost:hover{display:block;min-height:54px;padding:16px 22px;border-radius:27px;box-shadow:inset 0 0 0 1.5px #ffffff66;color:#fff;background:none}
+.va :focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.va-h{padding:20px 20px 14px!important;max-width:640px;margin:auto}.va-h h1{font-size:clamp(35px,10.2vw,58px)}.va-h p{margin-top:7px!important;color:var(--mu);font-size:16.5px}
+.va .sc{position:relative;width:100%;height:min(104vw,50svh);min-height:300px;overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;background:#86a9b5}
+.va .co{position:absolute;inset:0}.va .co img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;pointer-events:none}.va #va-sans img:not(:first-child),.va #va-c5{opacity:0}
+.va .tag{position:absolute;top:12px;padding:7px 14px;border-radius:18px;font-weight:500;font-size:15px;line-height:1.2;pointer-events:none;transition:opacity .2s}.va .g{left:12px;background:var(--n);color:#fff}.va .d{right:12px;background:#fff;color:var(--n)}
+.va .li{position:absolute;top:0;bottom:0;width:0;border-left:3px solid #fff;margin-left:-1.5px;pointer-events:none;filter:drop-shadow(0 0 6px #0006)}.va #va-poi{position:absolute;left:-1.5px;top:62%;width:52px;height:52px;margin:-26px;border-radius:50%;background:#fff;color:var(--n);padding:12px;pointer-events:auto;cursor:ew-resize;touch-action:pan-y}.va #va-poi svg{display:block;width:28px;height:28px}
+.va .pa{max-width:640px;margin:auto;padding:14px 18px 0!important}.va .tps{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px}.va .tps h2{font-size:29px}
+.va #va-jouer{flex:none;background:var(--or);color:var(--n);border-radius:23px;min-height:46px;padding:11px 18px;font-size:16.5px}
+.va input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:42px;background:none;margin:2px 0 0;cursor:pointer;touch-action:pan-y}
+.va input[type=range]::-webkit-slider-runnable-track{height:7px;border-radius:4px;background:linear-gradient(90deg,var(--or) var(--p),#ffffff33 var(--p))}.va input[type=range]::-moz-range-track{height:7px;border-radius:4px;background:linear-gradient(90deg,var(--or) var(--p),#ffffff33 var(--p))}
+.va input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11.5px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px #0006}.va input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#fff;border:0}
+.va #va-dates{display:flex;justify-content:space-between;margin:-4px -9px 0}.va #va-dates button{background:none;color:var(--mu);font-size:15px;font-weight:400;min-width:48px;min-height:44px;padding:6px 2px}.va #va-dates button[aria-pressed=true]{color:#fff;font-weight:500}
+.va .tx{display:grid;gap:10px;margin-top:6px}.va .tx p{border-radius:18px;padding:13px 17px;display:grid;gap:2px}.va .tx b{font-weight:500}.va .m{background:var(--a)}.va .m b{color:#e9a27f}.va .b{background:#f7f2ee;color:#2e2429!important}.va .b b{color:#2f7a55}
+.va-f{max-width:640px;margin:auto;padding:30px 18px 40px!important;display:grid;gap:18px}.va .bloc{background:var(--a);border-radius:24px;padding:22px;display:grid;gap:13px;align-content:start}.va .bloc h2{font-size:32px}
+.va textarea{width:100%;height:240px;resize:vertical;background:var(--n);color:#fff;border:0;border-radius:14px;padding:14px;font:16px/1.45 Jost,sans-serif}.va .fine{font-size:14.5px;color:var(--mu)}
+.va-pts{margin:0;padding:0;list-style:none;display:grid;gap:0 44px;counter-reset:p}.va-pts li{counter-increment:p;position:relative;padding:20px 0 20px 56px;border-top:1px solid var(--ligne)}.va-pts li::before{content:counter(p);position:absolute;left:0;top:18px;width:38px;height:38px;border-radius:50%;background:var(--aubergine);color:#fff;font:500 17px/38px Jost,sans-serif;text-align:center;font-variant-numeric:lining-nums}.va-pts h3{font:500 26px/1.1 "Cormorant Garamond",serif;color:var(--aubergine);margin:4px 0 6px}.va-pts p{margin:0;line-height:1.55}.va-src{margin:0;font-size:14.5px;line-height:1.6;opacity:.85}
+@media(min-width:960px){
+.va-h{max-width:1180px;padding:44px 32px 24px!important;display:grid;grid-template-columns:auto 1fr;gap:50px;align-items:end}.va-h h1{font-size:70px}.va-h p{font-size:19px;max-width:30em;justify-self:end}
+.va-g{max-width:1180px;margin:auto;padding:0 32px!important}.va .sc{height:min(620px,66vh);border-radius:26px}.va .co img{object-position:50% 46%}
+.va .pa{max-width:none;padding:18px 0 0!important}.va .tx{grid-template-columns:1fr 1fr;gap:18px}.va-f{max-width:1180px;grid-template-columns:1fr 1fr;padding:44px 32px 64px!important}.va .fine{grid-column:1/-1}.va-pts{grid-template-columns:1fr 1fr}.va #va-dates button:hover{color:#fff}}
+@media(max-height:700px) and (max-width:959px){.va-h{padding-top:12px!important}.va .sc{min-height:240px;height:44svh}}
