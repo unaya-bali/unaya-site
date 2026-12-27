@@ -55,6 +55,23 @@ async function prive(request, url, next) {
   return out;
 }
 
+// « L'école Unaya » (/sekolah/, 27/12/2026) : leçons pour l'équipe. Clé réservée à l'équipe (n'ouvre que cette page) ; la clé générale de Seb marche aussi.
+const EQUIPE_HASH = '40c46065a63d2056232d096f3ee7113aa9aafcbf0c76215835224e592d74009e';
+async function sekolah(request, url, next) {
+  const k = url.searchParams.get('cle');
+  const c = ((request.headers.get('Cookie') || '').match(/(?:^|;\s*)unaya_sekolah=([a-z0-9]+)/) || [])[1];
+  const bonne = async (x) => (await cleOk(x, EQUIPE_HASH)) || (await cleOk(x, JEU_HASH));
+  const parLien = await bonne(k);
+  if (!parLien && !(await bonne(c))) return next(new Request(url.origin + '/page-introuvable/'));
+  const r = await next();
+  const out = new Response(r.body, r);
+  out.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  out.headers.set('Referrer-Policy', 'same-origin');
+  out.headers.set('Cache-Control', 'private, no-store');
+  if (parLien) out.headers.append('Set-Cookie', `unaya_sekolah=${k}; Path=/sekolah; Max-Age=31536000; Secure; HttpOnly; SameSite=Lax`);
+  return out;
+}
+
 export async function onRequest({ request, next }) {
   const url = new URL(request.url);
   const h = url.hostname;
@@ -65,6 +82,7 @@ export async function onRequest({ request, next }) {
   let chemin = url.pathname;
   try { for (let i = 0; i < 5; i++) chemin = decodeURIComponent(chemin); } catch (e) { /* adresse mal formée : on garde ce qui est décodé */ }
   if (/[\\/]jeu([\\/.]|$)/i.test(chemin) && /[\\/](tresor)([\\/.]|$)/i.test(chemin)) return jeu(request, url, chemin, next);
+  if (/[\\/]sekolah([\\/.]|$)/i.test(chemin)) return sekolah(request, url, next);
   if (/[\\/](villa-in-5-years|villa-dans-5-ans)([\\/.]|$)/i.test(chemin)) return prive(request, url, next);
   // Scanner de contrat : passé de /jeu/contrat/ (privé, essais) à la partie propriétaires, public (accord de Seb du 26/12/2026)
   if (/^\/jeu\/contrat(\/|$)/.test(url.pathname)) return Response.redirect('https://unayabali.com' + (url.searchParams.get('lang') === 'fr' ? '/fr/proprietaires/verifier-mon-contrat/' : '/owners/contract-check/'), 301);

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Sekolah Unaya</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="darkreader-lock">
+<link rel="icon" href="/assets/logos/symbole.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+@font-face{font-family:'Cormorant Garamond';font-weight:600;font-display:swap;src:url(/assets/fonts/cormorant-garamond-v21-latin-600.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:400;font-display:swap;src:url(/assets/fonts/jost-v20-latin-regular.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:500 600;font-display:swap;src:url(/assets/fonts/jost-v20-latin-500.woff2) format('woff2')}
+:root{color-scheme:dark;--aub:#3f2a3a;--deep:#2b1b27;--or:#d2a48c;--perle:#f7f2ee;--mute:#cdbcc4;--vert:#2f7a55;--rouge:#b8402b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100svh;background:var(--deep);color:var(--perle);font:18px/1.45 Jost,"Avenir Next",sans-serif;overflow-x:clip}
+h1,h2,h3{font-variant-numeric:lining-nums;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1:focus,h2:focus{outline:0}p,ul,ol{margin:0;text-wrap:pretty}
+button,.btn{font:500 18px/1.25 Jost,sans-serif;min-height:54px;padding:15px 22px;border:0;border-radius:27px;cursor:pointer;text-align:center;text-decoration:none;display:block;width:100%;touch-action:manipulation;color:inherit}
+.main{background:var(--or);color:var(--deep)}.ghost{background:none;color:var(--perle);box-shadow:inset 0 0 0 1.5px #ffffff66}
+button:active,.btn:active{transform:scale(.985)}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}[hidden]{display:none!important}
+.w{max-width:600px;margin:0 auto;padding:0 20px 40px;display:grid;gap:18px}
+.tete{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;max-width:600px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font:600 21px "Cormorant Garamond",Georgia,serif;letter-spacing:.2em}.logo svg{height:28px}
+#lang{width:auto;min-height:44px;padding:8px 16px;font-size:16px;background:var(--aub)}
+#acc h1{font-size:clamp(42px,12vw,60px)}
+#acc .int{color:var(--mute);margin-top:6px}
+label{display:block;font-size:16px;color:var(--mute);margin-bottom:6px}
+#nom{width:100%;min-height:54px;border-radius:14px;border:1.5px solid #ffffff4d;background:#ffffff12;color:var(--perle);font:400 19px Jost,sans-serif;padding:10px 16px}
+#liste{display:grid;gap:12px;list-style:none;padding:0}
+.car{display:grid;grid-template-columns:116px 1fr;align-items:stretch;gap:0;padding:0;border-radius:20px;overflow:hidden;background:var(--aub);text-align:left;min-height:116px}
+.car img{width:116px;height:100%;object-fit:cover;display:block}
+.car span{padding:14px 16px;display:grid;align-content:center;gap:3px}
+.car b{font:600 25px/1.05 "Cormorant Garamond",Georgia,serif}.car small{font:400 16px/1.35 Jost,sans-serif;color:var(--mute)}.car em{font:500 16px Jost,sans-serif;font-style:normal;color:var(--or)}.car em.ok{color:#8fd6ae}
+.urg{border-radius:20px;background:#fff;color:var(--deep);padding:18px 18px 8px}.urg h2{font-size:27px;margin-bottom:6px}
+.urg a{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:50px;border-top:1px solid #2b1b2722;color:inherit;text-decoration:none}.urg a b{font-weight:500;font-size:20px;color:var(--rouge);white-space:nowrap}
+.urg p{border-top:1px solid #2b1b2722;padding:10px 0;font-size:16px;color:#5c4a56}
+#barre{position:sticky;top:0;z-index:3;background:var(--deep);max-width:600px;margin:0 auto;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;display:flex;align-items:center;gap:12px}
+#ferme{width:44px;min-height:44px;padding:0;font-size:26px;line-height:1;background:var(--aub);flex:none}
+#pts{display:flex;gap:6px;flex:1}#pts i{height:7px;flex:1;border-radius:4px;background:#ffffff2e}#pts i.v{background:#5fbf8b}#pts i.r{background:#e2866f}#pts i.a{background:var(--or)}
+#num{font-size:16px;color:var(--mute);font-variant-numeric:tabular-nums}
+#q .im{position:relative;aspect-ratio:4/3;max-height:42svh;width:100%;max-width:600px;margin:0 auto;overflow:hidden}#q .im img{width:100%;height:100%;object-fit:cover;display:block;animation:ent .5s}
+@keyframes ent{from{opacity:0;transform:scale(1.04)}}
+#sit{font-size:29px;padding-top:18px}
+#rep{display:grid;gap:10px}
+.ch{border-radius:18px;text-align:left;background:var(--aub);padding:15px 18px;font-weight:400;font-size:18px;line-height:1.35}
+.ch.bon{background:var(--vert);font-weight:500}.ch.faux{background:var(--rouge)}.ch.gris{opacity:.45}.ch[disabled]{cursor:default}
+#ret{display:grid;gap:14px;border-radius:20px;background:#fff;color:var(--deep);padding:18px;animation:mont .35s;scroll-margin:70px}
+@keyframes mont{from{opacity:0;transform:translateY(14px)}}
+#ret h3{font-size:27px}#ret h3.v{color:var(--vert)}#ret h3.r{color:var(--rouge)}
+.ang{border-radius:16px;background:#f4e9e2;padding:14px 16px;display:grid;gap:6px}.ang small{font-size:16px;color:#6b5360}.ang q{quotes:none;font-weight:500;font-size:20px;line-height:1.3}.ang button{background:var(--deep);color:var(--perle);min-height:48px;padding:10px 18px;margin-top:4px}
+#ret .main{background:var(--deep);color:var(--perle)}
+#fin .med{width:132px;height:132px;border-radius:50%;margin:26px auto 0;display:grid;place-content:center;text-align:center;background:var(--or);color:var(--deep);font:600 50px/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.2)}}
+#fin h2{font-size:38px;text-align:center}
+#fin .pc{text-align:center;color:var(--mute)}
+#ing{border-radius:20px;background:#fff;color:var(--deep);padding:18px 18px 18px}#ing h3{font-size:27px;margin-bottom:8px}#ing ol{padding-left:24px;display:grid;gap:9px}#ing li::marker{font-weight:500;color:#a4624a}
+#conf{position:fixed;inset:0;pointer-events:none;z-index:9;width:100%;height:100%}
+.note{font-size:16px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section id="acc">
+<div class="tete"><div class="logo">@@LOGO@@UNAYA</div><button id="lang" type="button"></button></div>
+<div class="w"><div><h1 tabindex="-1" id="h"></h1><p class="int" id="int"></p></div>
+<div><label for="nom" id="lnom"></label><input id="nom" autocomplete="given-name" maxlength="30"></div>
+<ul id="liste"></ul>
+<div class="urg" id="urg"></div><p class="note" id="note"></p></div>
+</section>
+<section id="q" hidden><div id="barre"><button id="ferme" type="button">×</button><div id="pts" aria-hidden="true"></div><span id="num"></span></div>
+<div class="im"><img id="img" alt="" width="1080" height="810"></div>
+<div class="w"><h2 id="sit" tabindex="-1"></h2><div id="rep"></div><div id="ret" hidden></div></div></section>
+<section id="fin" hidden><div class="w"><div class="med" id="sco"></div><h2 id="ft" tabindex="-1"></h2><p class="pc" id="fp"></p><div id="ing"></div>
+<a class="btn main" id="wa" target="_blank" rel="noopener"></a><button class="ghost" id="suite" type="button"></button><button class="ghost" id="retour" type="button"></button></div></section>
+</main><canvas id="conf" hidden></canvas>
+<script>
+@@LECONS@@
+@@JS@@
+</script>
+</body>
+</html>

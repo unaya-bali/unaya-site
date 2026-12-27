@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Sekolah Unaya</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="darkreader-lock">
+<link rel="icon" href="/assets/logos/symbole.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+@font-face{font-family:'Cormorant Garamond';font-weight:600;font-display:swap;src:url(/assets/fonts/cormorant-garamond-v21-latin-600.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:400;font-display:swap;src:url(/assets/fonts/jost-v20-latin-regular.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:500 600;font-display:swap;src:url(/assets/fonts/jost-v20-latin-500.woff2) format('woff2')}
+:root{color-scheme:dark;--aub:#3f2a3a;--deep:#2b1b27;--or:#d2a48c;--perle:#f7f2ee;--mute:#cdbcc4;--vert:#2f7a55;--rouge:#b8402b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100svh;background:var(--deep);color:var(--perle);font:18px/1.45 Jost,"Avenir Next",sans-serif;overflow-x:clip}
+h1,h2,h3{font-variant-numeric:lining-nums;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1:focus,h2:focus{outline:0}p,ul,ol{margin:0;text-wrap:pretty}
+button,.btn{font:500 18px/1.25 Jost,sans-serif;min-height:54px;padding:15px 22px;border:0;border-radius:27px;cursor:pointer;text-align:center;text-decoration:none;display:block;width:100%;touch-action:manipulation;color:inherit}
+.main{background:var(--or);color:var(--deep)}.ghost{background:none;color:var(--perle);box-shadow:inset 0 0 0 1.5px #ffffff66}
+button:active,.btn:active{transform:scale(.985)}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}[hidden]{display:none!important}
+.w{max-width:600px;margin:0 auto;padding:0 20px 40px;display:grid;gap:18px}
+.tete{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;max-width:600px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font:600 21px "Cormorant Garamond",Georgia,serif;letter-spacing:.2em}.logo svg{height:28px}
+#lang{width:auto;min-height:44px;padding:8px 16px;font-size:16px;background:var(--aub)}
+#acc h1{font-size:clamp(42px,12vw,60px)}
+#acc .int{color:var(--mute);margin-top:6px}
+label{display:block;font-size:16px;color:var(--mute);margin-bottom:6px}
+#nom{width:100%;min-height:54px;border-radius:14px;border:1.5px solid #ffffff4d;background:#ffffff12;color:var(--perle);font:400 19px Jost,sans-serif;padding:10px 16px}
+#liste{display:grid;gap:12px;list-style:none;padding:0}
+.car{display:grid;grid-template-columns:116px 1fr;align-items:stretch;gap:0;padding:0;border-radius:20px;overflow:hidden;background:var(--aub);text-align:left;min-height:116px}
+.car img{width:116px;height:100%;object-fit:cover;display:block}
+.car span{padding:14px 16px;display:grid;align-content:center;gap:3px}
+.car b{font:600 25px/1.05 "Cormorant Garamond",Georgia,serif}.car small{font:400 16px/1.35 Jost,sans-serif;color:var(--mute)}.car em{font:500 16px Jost,sans-serif;font-style:normal;color:var(--or)}.car em.ok{color:#8fd6ae}
+.urg{border-radius:20px;background:#fff;color:var(--deep);padding:18px 18px 8px}.urg h2{font-size:27px;margin-bottom:6px}
+.urg a{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:50px;border-top:1px solid #2b1b2722;color:inherit;text-decoration:none}.urg a b{font-weight:500;font-size:20px;color:var(--rouge);white-space:nowrap}
+.urg p{border-top:1px solid #2b1b2722;padding:10px 0;font-size:16px;color:#5c4a56}
+#barre{position:sticky;top:0;z-index:3;background:var(--deep);max-width:600px;margin:0 auto;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;display:flex;align-items:center;gap:12px}
+#ferme{width:44px;min-height:44px;padding:0;font-size:26px;line-height:1;background:var(--aub);flex:none}
+#pts{display:flex;gap:6px;flex:1}#pts i{height:7px;flex:1;border-radius:4px;background:#ffffff2e}#pts i.v{background:#5fbf8b}#pts i.r{background:#e2866f}#pts i.a{background:var(--or)}
+#num{font-size:16px;color:var(--mute);font-variant-numeric:tabular-nums}
+#q .im{position:relative;aspect-ratio:4/3;max-height:42svh;width:100%;max-width:600px;margin:0 auto;overflow:hidden}#q .im img{width:100%;height:100%;object-fit:cover;display:block;animation:ent .5s}
+@keyframes ent{from{opacity:0;transform:scale(1.04)}}
+#sit{font-size:29px;padding-top:18px}
+#rep{display:grid;gap:10px}
+.ch{border-radius:18px;text-align:left;background:var(--aub);padding:15px 18px;font-weight:400;font-size:18px;line-height:1.35}
+.ch.bon{background:var(--vert);font-weight:500}.ch.faux{background:var(--rouge)}.ch.gris{opacity:.45}.ch[disabled]{cursor:default}
+#ret{display:grid;gap:14px;border-radius:20px;background:#fff;color:var(--deep);padding:18px;animation:mont .35s;scroll-margin:70px}
+@keyframes mont{from{opacity:0;transform:translateY(14px)}}
+#ret h3{font-size:27px}#ret h3.v{color:var(--vert)}#ret h3.r{color:var(--rouge)}
+.ang{border-radius:16px;background:#f4e9e2;padding:14px 16px;display:grid;gap:6px}.ang small{font-size:16px;color:#6b5360}.ang q{quotes:none;font-weight:500;font-size:20px;line-height:1.3}.ang button{background:var(--deep);color:var(--perle);min-height:48px;padding:10px 18px;margin-top:4px}
+#ret .main{background:var(--deep);color:var(--perle)}
+#fin .med{width:132px;height:132px;border-radius:50%;margin:26px auto 0;display:grid;place-content:center;text-align:center;background:var(--or);color:var(--deep);font:600 50px/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.2)}}
+#fin h2{font-size:38px;text-align:center}
+#fin .pc{text-align:center;color:var(--mute)}
+#ing{border-radius:20px;background:#fff;color:var(--deep);padding:18px 18px 18px}#ing h3{font-size:27px;margin-bottom:8px}#ing ol{padding-left:24px;display:grid;gap:9px}#ing li::marker{font-weight:500;color:#a4624a}
+#conf{position:fixed;inset:0;pointer-events:none;z-index:9;width:100%;height:100%}
+.note{font-size:16px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section id="acc">
+<div class="tete"><div class="logo"><svg viewBox="17.5 11.5 65 75" aria-hidden="true"><g fill="none" stroke="#D2A48C" stroke-linecap="round"><path d="M20 14V54A30 30 0 0 0 80 54V14" stroke-width="5"/><path d="M34 14V53A16 16 0 0 0 66 53V14" stroke-width="2.4"/></g><circle cx="50" cy="30" r="5" fill="#D2A48C"/></svg>UNAYA</div><button id="lang" type="button"></button></div>
+<div class="w"><div><h1 tabindex="-1" id="h"></h1><p class="int" id="int"></p></div>
+<div><label for="nom" id="lnom"></label><input id="nom" autocomplete="given-name" maxlength="30"></div>
+<ul id="liste"></ul>
+<div class="urg" id="urg"></div><p class="note" id="note"></p></div>
+</section>
+<section id="q" hidden><div id="barre"><button id="ferme" type="button">×</button><div id="pts" aria-hidden="true"></div><span id="num"></span></div>
+<div class="im"><img id="img" alt="" width="1080" height="810"></div>
+<div class="w"><h2 id="sit" tabindex="-1"></h2><div id="rep"></div><div id="ret" hidden></div></div></section>
+<section id="fin" hidden><div class="w"><div class="med" id="sco"></div><h2 id="ft" tabindex="-1"></h2><p class="pc" id="fp"></p><div id="ing"></div>
+<a class="btn main" id="wa" target="_blank" rel="noopener"></a><button class="ghost" id="suite" type="button"></button><button class="ghost" id="retour" type="button"></button></div></section>
+</main><canvas id="conf" hidden></canvas>
+<script>
+// L'école Unaya : 3 leçons de 6 situations. id = indonésien (équipe), fr = pour Seb. Pour chaque situation :
+// i image · s situation · c 3 choix, LE PREMIER EST LE BON (mélangés à l'écran) · w pourquoi · e phrase à dire en anglais · t son sens
+const LECONS=[
+{k:'tamu',i:'hote',n:{id:'Menyambut tamu',fr:'Accueillir les clients'},d:{id:'Dari pintu gerbang sampai kunci di tangan tamu',fr:'Du portail jusqu’aux clés dans la main du client'},
+r:{id:['Cek vila sebelum jam 14.00: lampu, AC, air panas, Wi-Fi.','Senyum dan bantu bawa koper dulu. Paspor nanti.','Belum tahu jawabannya? Jangan janji. Tanya tim Unaya.'],fr:['Contrôler la villa avant 14 h : lampes, clim, eau chaude, Wi-Fi.','D’abord le sourire et les valises. Le passeport après.','Pas sûr de la réponse ? Ne rien promettre. Demander à l’équipe Unaya.']},
+q:[
+{i:'yuga',s:{id:'Jam 13.30. Tamu datang jam 14.00. Apa yang dilakukan dulu?',fr:'Il est 13 h 30. Les clients arrivent à 14 h. Que faire en premier ?'},
+ c:{id:['Keliling vila: coba lampu, AC, air panas, dan Wi-Fi','Tunggu di depan gerbang','Kirim pesan ke tamu: “Sudah sampai mana?”'],fr:['Faire le tour de la villa : essayer les lampes, la clim, l’eau chaude et le Wi-Fi','Attendre devant le portail','Écrire au client : « Vous êtes où ? »']},
+ w:{id:'Kalau AC mati, masih ada 30 menit untuk memperbaiki atau menelepon. Kalau tamu yang menemukan, sudah terlambat.',fr:'Si la clim ne marche pas, il reste 30 minutes pour réparer ou appeler. Si c’est le client qui le découvre, c’est trop tard.'}},
+{i:'hote',s:{id:'Tamu turun dari mobil. Kelihatan capek, kopernya banyak. Apa yang pertama?',fr:'Les clients descendent de voiture, fatigués, avec beaucoup de valises. Que faire en premier ?'},
+ c:{id:['Senyum, sebut nama sendiri, dan bantu bawa koper','Minta paspor','Langsung jelaskan semua aturan vila'],fr:['Sourire, dire son prénom et aider avec les valises','Demander les passeports','Expliquer tout de suite les règles de la villa']},
+ w:{id:'Tamu baru turun dari pesawat. Biarkan duduk dan minum dulu. Yang lain bisa menunggu lima menit.',fr:'Ils sortent de l’avion. On les laisse s’asseoir et boire. Le reste peut attendre cinq minutes.'},
+ e:'Welcome! Can I help you with your bags?',t:{id:'Selamat datang! Boleh saya bantu bawa kopernya?',fr:'Bienvenue ! Je peux vous aider avec vos valises ?'}},
+{i:'rj',s:{id:'Tamu sudah duduk. Sekarang soal paspor. Apa yang benar?',fr:'Les clients sont assis. Et les passeports ?'},
+ c:{id:['Minta izin, foto halaman datanya, kirim ke Unaya saja, lalu hapus dari HP','Simpan paspor sampai tamu check-out','Tidak perlu, nama tamu sudah ada di Airbnb'],fr:['Demander la permission, photographier la page d’identité, l’envoyer seulement à Unaya, puis l’effacer du téléphone','Garder les passeports jusqu’au départ','Pas besoin, le nom est déjà sur Airbnb']},
+ w:{id:'Data tamu asing harus siap kalau imigrasi atau polisi bertanya. Paspornya sendiri selalu tetap di tangan tamu, dan fotonya bukan untuk orang lain.',fr:'Il faut pouvoir donner les informations des clients étrangers si l’immigration ou la police les demande. Le passeport, lui, reste toujours avec le client, et la photo n’est pour personne d’autre.'},
+ e:'May I take a photo of your passport? It’s for the guest registration.',t:{id:'Boleh saya foto paspornya? Ini untuk pendaftaran tamu.',fr:'Je peux prendre votre passeport en photo ? C’est pour l’enregistrement des clients.'}},
+{i:'chambre',s:{id:'Bagaimana cara menunjukkan vila?',fr:'Comment faire visiter la villa ?'},
+ c:{id:['Nyalakan AC dan air panas di depan tamu, lalu sambungkan HP-nya ke Wi-Fi','Bilang “semua ada di buku panduan”, lalu pulang','Jelaskan semuanya selama 30 menit'],fr:['Allumer la clim et l’eau chaude devant eux, puis connecter leur téléphone au Wi-Fi','Dire « tout est dans le livret » et partir','Tout expliquer pendant 30 minutes']},
+ w:{id:'AC, air panas, dan Wi-Fi: tiga hal ini dipakai di malam pertama. Kalau tamu sudah melihat caranya, HP kita tidak berbunyi jam 11 malam.',fr:'La clim, l’eau chaude et le Wi-Fi servent dès le premier soir. S’ils ont vu comment faire, le téléphone ne sonne pas à 23 h.'},
+ e:'Let me show you the AC, the hot water and the Wi-Fi.',t:{id:'Saya tunjukkan AC, air panas, dan Wi-Fi, ya.',fr:'Je vous montre la clim, l’eau chaude et le Wi-Fi.'}},
+{i:'eau',s:{id:'Tamu bertanya dalam bahasa Inggris dan kita tidak mengerti.',fr:'Le client pose une question en anglais et on ne comprend pas.'},
+ c:{id:['Minta tamu menulisnya di HP, lalu terjemahkan','Jawab “yes, yes”','Tertawa, lalu pergi'],fr:['Lui demander de l’écrire sur le téléphone, puis traduire','Répondre « yes, yes »','Rire et s’en aller']},
+ w:{id:'Tidak mengerti itu tidak apa-apa. “Yes, yes” itu berbahaya: tamu menunggu sesuatu yang tidak akan datang.',fr:'Ne pas comprendre, ce n’est pas grave. « Yes, yes » est un piège : le client attend une chose qui ne viendra jamais.'},
+ e:'Sorry, can you write it here, please?',t:{id:'Maaf, bisa ditulis di sini?',fr:'Pardon, vous pouvez l’écrire ici ?'}},
+{i:'suma',s:{id:'Check-out jam 11.00. Tamu minta keluar jam 15.00 besok.',fr:'Le départ est à 11 h. Le client demande à partir à 15 h demain.'},
+ c:{id:['Bilang mau tanya tim dulu, lalu langsung WhatsApp Unaya','“OK, no problem!”','“Tidak bisa.”'],fr:['Dire qu’on demande à l’équipe, et écrire tout de suite à Unaya','« OK, no problem ! »','« Impossible. »']},
+ w:{id:'Mungkin ada tamu lain yang masuk jam 14.00 di hari yang sama. Hanya Unaya yang melihat kalendernya.',fr:'D’autres clients arrivent peut-être à 14 h le même jour. Seule Unaya voit le calendrier.'},
+ e:'Let me check with the team. I’ll tell you very soon.',t:{id:'Saya tanya tim dulu, ya. Segera saya kabari.',fr:'Je demande à l’équipe et je vous dis très vite.'}}
+]},
+{k:'kolam',i:'bersih',n:{id:'Kolam renang',fr:'La piscine'},d:{id:'Lima menit setiap pagi, dan apa yang tidak boleh disentuh',fr:'Cinq minutes chaque matin, et ce qu’on ne touche pas'},
+r:{id:['Setiap pagi: daun, tinggi air, suara pompa, dasar kolam.','Dasar kolam tidak kelihatan? Tidak boleh berenang.','Obat kolam tidak pernah dicampur. Belum dilatih, jangan sentuh.'],fr:['Chaque matin : les feuilles, le niveau de l’eau, le bruit de la pompe, le fond.','On ne voit pas le fond ? Personne ne se baigne.','On ne mélange jamais les produits. Pas formé, on n’y touche pas.']},
+q:[
+{i:'bersih',s:{id:'Pagi hari. Kolam kelihatan bagus. Apa tugas kita?',fr:'Le matin, la piscine a l’air propre. Qu’est-ce qu’on fait ?'},
+ c:{id:['Ambil daun, lihat tinggi air dan dasar kolam, dengarkan pompa','Tidak ada, tunggu tukang kolam','Tambah sedikit klorin supaya aman'],fr:['Enlever les feuilles, regarder le niveau de l’eau et le fond, écouter la pompe','Rien, attendre le pisciniste','Ajouter un peu de chlore pour être sûr']},
+ w:{id:'Lima menit cukup. Masalah kolam yang ketahuan pagi hari biasanya masih kecil.',fr:'Cinq minutes suffisent. Un problème vu le matin est en général encore petit.'}},
+{i:'keruh',s:{id:'Air keruh, dasar kolam tidak kelihatan. Anak-anak tamu mau berenang.',fr:'L’eau est trouble, on ne voit pas le fond. Les enfants des clients veulent se baigner.'},
+ c:{id:['Minta mereka jangan berenang dulu, foto, kirim ke Unaya','Biarkan, airnya cuma sedikit keruh','Suruh berenang di bagian dangkal saja'],fr:['Leur demander de ne pas se baigner, prendre une photo, l’envoyer à Unaya','Laisser faire, l’eau est juste un peu trouble','Leur dire de rester du côté peu profond']},
+ w:{id:'Kalau dasar kolam tidak kelihatan, orang yang tenggelam juga tidak kelihatan. Air keruh juga bisa berarti klorinnya kurang.',fr:'Si on ne voit pas le fond, on ne voit pas non plus quelqu’un qui coule. Une eau trouble peut aussi manquer de chlore.'},
+ e:'Please don’t swim yet. The water isn’t clear. We’re fixing it.',t:{id:'Mohon jangan berenang dulu. Airnya belum jernih, sedang kami perbaiki.',fr:'Ne vous baignez pas encore, s’il vous plaît. L’eau n’est pas claire. On s’en occupe.'}},
+{i:'chlore',s:{id:'Tukang kolam tidak datang. Ada klorin dan cairan asam di gudang.',fr:'Le pisciniste n’est pas venu. Il y a du chlore et de l’acide dans la réserve.'},
+ c:{id:['Jangan sentuh, telepon tukang kolam dan kabari Unaya','Campur keduanya di satu ember, lebih cepat','Tuang air ke dalam ember klorin'],fr:['Ne pas y toucher, appeler le pisciniste et prévenir Unaya','Mélanger les deux dans un seau, c’est plus rapide','Verser de l’eau dans le seau de chlore']},
+ w:{id:'Klorin yang dicampur asam mengeluarkan gas beracun. Air yang dituang ke klorin bisa meledak. Obat kolam hanya untuk orang yang sudah dilatih.',fr:'Le chlore mélangé à l’acide dégage un gaz toxique. L’eau versée sur le chlore peut provoquer une explosion. Les produits sont réservés à ceux qui sont formés.'}},
+{i:'chlore',s:{id:'Ember klorin terbuka di pinggir kolam. Tamu masih di vila.',fr:'Un seau de chlore est resté ouvert au bord de la piscine. Les clients sont là.'},
+ c:{id:['Jauhkan tamu, telepon tukang kolam, minta ia menutup dan menyimpannya','Pindahkan isinya ke botol air bekas','Biarkan, besok dipakai lagi'],fr:['Éloigner les clients, appeler le pisciniste, lui demander de fermer et ranger le seau','Vider le reste dans une vieille bouteille d’eau','Laisser, on s’en sert demain']},
+ w:{id:'Obat kolam disimpan di wadah aslinya: tertutup, kering, terkunci, jauh dari anak-anak. Di botol air, orang bisa salah minum.',fr:'Un produit de piscine se garde dans son emballage d’origine : fermé, au sec, sous clé, loin des enfants. Dans une bouteille d’eau, quelqu’un peut le boire par erreur.'},
+ e:'Please stay away from this bucket. It’s pool chemicals.',t:{id:'Mohon jangan dekat ember ini. Isinya obat kolam.',fr:'N’approchez pas de ce seau, s’il vous plaît. Ce sont des produits de piscine.'}},
+{i:'yuga',s:{id:'Air turun jauh, dan pompa berbunyi aneh.',fr:'Le niveau de l’eau a beaucoup baissé et la pompe fait un bruit bizarre.'},
+ c:{id:['Matikan pompa dengan tangan kering, foto tinggi air, kirim ke Unaya','Biarkan pompa menyala, nanti normal sendiri','Buka pompanya untuk melihat ke dalam'],fr:['Éteindre la pompe avec les mains sèches, photographier le niveau, envoyer à Unaya','La laisser tourner, ça va passer','Ouvrir la pompe pour regarder dedans']},
+ w:{id:'Kalau air terlalu rendah, pompa menghisap udara dan bisa rusak. Mengganti pompa jauh lebih mahal daripada mengisi air.',fr:'Quand l’eau est trop basse, la pompe aspire de l’air et peut casser. Une pompe neuve coûte bien plus cher qu’un peu d’eau.'}},
+{i:'enfant',s:{id:'Anak kecil sendirian di pinggir kolam. Orang tuanya di kamar.',fr:'Un petit enfant est seul au bord de la piscine. Ses parents sont dans la chambre.'},
+ c:{id:['Tetap di dekat anak itu dan panggil orang tuanya keras-keras','Lanjut kerja, bukan anak kita','Pergi ke kamar mencari orang tuanya'],fr:['Rester près de l’enfant et appeler ses parents à voix haute','Continuer son travail, ce n’est pas notre enfant','Aller chercher les parents dans la chambre']},
+ w:{id:'Anak bisa tenggelam tanpa suara, dalam waktu singkat. Jangan tinggalkan dia, satu menit pun.',fr:'Un enfant peut se noyer sans bruit, en très peu de temps. On ne le quitte pas, même une minute.'},
+ e:'Please stay with your child near the pool.',t:{id:'Mohon temani anaknya di dekat kolam.',fr:'Restez avec votre enfant près de la piscine, s’il vous plaît.'}}
+]},
+{k:'rusak',i:'noir',n:{id:'Ada yang rusak',fr:'Quelque chose est en panne'},d:{id:'Listrik, AC, air, gas: apa yang dilakukan dulu',fr:'Électricité, clim, eau, gaz : quoi faire en premier'},
+r:{id:['Bau gas: jangan sentuh sakelar, buka pintu, semua keluar.','Air bocor: tutup keran dulu. Foto belakangan.','Lapor lengkap: vila, masalah, foto, apa yang sudah dilakukan.'],fr:['Odeur de gaz : ne toucher à aucun interrupteur, ouvrir, faire sortir tout le monde.','Fuite d’eau : fermer le robinet d’abord. La photo après.','Prévenir avec tout : la villa, le problème, une photo, ce qui est déjà fait.']},
+q:[
+{i:'noir',s:{id:'Jam 20.00, vila gelap. Apa yang dicek dulu?',fr:'Il est 20 h, la villa est dans le noir. Que regarder en premier ?'},
+ c:{id:['Lihat rumah tetangga: gelap juga atau tidak?','Langsung panggil tukang listrik','Suruh tamu menunggu sampai nyala'],fr:['Regarder chez les voisins : c’est noir aussi, ou pas ?','Appeler tout de suite l’électricien','Dire aux clients d’attendre que ça revienne']},
+ w:{id:'Kalau semua gelap, itu gangguan PLN: cek di PLN Mobile atau telepon 123. Kalau hanya vila kita, lihat MCB dan sisa token.',fr:'Si tout le quartier est noir, c’est PLN : regarder dans PLN Mobile ou appeler le 123. Si c’est seulement la villa, regarder le disjoncteur et le reste du « token » (l’électricité prépayée).'},
+ e:'I’m checking the power now. I’ll be back in five minutes.',t:{id:'Saya cek listriknya sekarang. Lima menit lagi saya kembali.',fr:'Je vérifie l’électricité. Je reviens dans cinq minutes.'}},
+{i:'mcb',s:{id:'Hanya vila kita yang gelap. Satu MCB turun.',fr:'Il n’y a que la villa dans le noir. Un disjoncteur est baissé.'},
+ c:{id:['Matikan AC dan alat besar, tangan kering, naikkan satu kali saja','Naikkan terus sampai menyala','Ganjal MCB dengan lakban'],fr:['Éteindre la clim et les gros appareils, mains sèches, le relever une seule fois','Le relever encore et encore jusqu’à ce que ça tienne','Le bloquer avec du scotch']},
+ w:{id:'Kalau turun lagi, ada yang korsleting. Berhenti, dan panggil tukang listrik. MCB yang dipaksa bisa menyebabkan kebakaran.',fr:'S’il retombe, il y a un court-circuit. On arrête et on appelle l’électricien. Un disjoncteur qu’on force peut mettre le feu.'}},
+{i:'clim',s:{id:'Malam hari, AC bocor di atas tempat tidur tamu.',fr:'La nuit, la clim goutte au-dessus du lit des clients.'},
+ c:{id:['Matikan AC, taruh ember, keringkan lantai, kabari Unaya','Bilang itu biasa di Bali','Naik ke kasur dan bongkar AC-nya'],fr:['Éteindre la clim, poser un seau, sécher le sol, prévenir Unaya','Dire que c’est normal à Bali','Monter sur le lit et démonter la clim']},
+ w:{id:'Sering kali filter atau selangnya tersumbat. Teknisi datang besok, tapi tamu harus bisa tidur malam ini: tawarkan kipas atau kamar lain kalau ada.',fr:'Souvent, le filtre ou le tuyau est bouché. Le technicien viendra demain, mais les clients doivent dormir ce soir : proposer un ventilateur ou une autre chambre s’il y en a une.'},
+ e:'I’m sorry about that. I’ll turn it off and call the technician.',t:{id:'Maaf atas gangguannya. Saya matikan dulu dan telepon teknisi.',fr:'Je suis désolé. Je l’éteins et j’appelle le technicien.'}},
+{i:'sdb',s:{id:'Air keluar dari bawah wastafel, lantai sudah basah.',fr:'De l’eau coule sous le lavabo, le sol est déjà mouillé.'},
+ c:{id:['Tutup keran air di bawah wastafel, atau keran utama','Foto dulu, lalu tunggu jawaban','Lilit pipanya dengan lakban'],fr:['Fermer le robinet sous le lavabo, ou le robinet principal','Prendre d’abord une photo et attendre la réponse','Entourer le tuyau de scotch']},
+ w:{id:'Airnya dihentikan dulu, baru foto dan pel lantai. Setiap orang di tim harus tahu letak keran utama. Sudah tahu di vila ini?',fr:'On arrête l’eau, puis on photographie et on sèche. Toute l’équipe doit savoir où est le robinet principal. Et toi, tu sais où il est dans ta villa ?'}},
+{i:'gaz',s:{id:'Bau gas di dapur.',fr:'Ça sent le gaz dans la cuisine.'},
+ c:{id:['Jangan sentuh sakelar, buka pintu dan jendela, ajak semua keluar','Nyalakan kipas supaya baunya hilang','Nyalakan korek untuk mencari bocornya'],fr:['Ne toucher à aucun interrupteur, ouvrir portes et fenêtres, faire sortir tout le monde','Allumer un ventilateur pour chasser l’odeur','Allumer un briquet pour trouver la fuite']},
+ w:{id:'Satu percikan kecil dari sakelar sudah cukup untuk meledak. Telepon dari luar rumah. Lepas regulator dan bawa tabung ke luar hanya kalau aman. Ada api: 113 atau 112.',fr:'La petite étincelle d’un interrupteur suffit pour une explosion. On téléphone depuis dehors. On n’enlève le détendeur et on ne sort la bouteille que si c’est sans danger. S’il y a le feu : 113 ou 112.'},
+ e:'Please come outside now. There is a gas smell.',t:{id:'Mohon keluar sekarang. Ada bau gas.',fr:'Sortez maintenant, s’il vous plaît. Ça sent le gaz.'}},
+{i:'clim',s:{id:'Sekarang lapor ke Unaya. Pesan mana yang paling membantu?',fr:'Il faut prévenir Unaya. Quel message aide le plus ?'},
+ c:{id:['“Yuga, kamar 1: AC bocor. Sudah saya matikan. Tamu tahu. Ini fotonya.”','“AC rusak”','Tidak usah malam ini, besok pagi saja'],fr:['« Yuga, chambre 1 : la clim goutte. Je l’ai éteinte. Le client est au courant. Voici la photo. »','« Clim cassée »','Pas ce soir, on verra demain matin']},
+ w:{id:'Vila, tempat, masalah, foto, dan apa yang sudah dilakukan. Dengan itu Unaya bisa langsung menelepon orang yang tepat.',fr:'La villa, l’endroit, le problème, la photo et ce qui est déjà fait. Avec ça, Unaya appelle tout de suite la bonne personne.'}}
+]}];
+
+const T={
+id:{b:'Français',h:'Sekolah Unaya',int:'Tiga menit per pelajaran. Di HP, kapan saja.',nom:'Nama Anda',new:'Mulai',ok:'Selesai',num:(a,b)=>a+' dari '+b,vrai:'Betul!',faux:'Belum tepat',en:'Dalam bahasa Inggris:',ecoute:'Dengarkan',lent:'Lebih pelan',next:'Lanjut',fin:'Lihat hasil',again:'Pertanyaan yang salah tadi, sekali lagi.',ferme:'Tutup pelajaran',
+ ft:n=>n?`Bagus, ${n}!`:'Bagus!',fp:(a,b)=>a==b?'Semua betul di percobaan pertama.':`${a} dari ${b} betul di percobaan pertama. Yang salah sudah diulang.`,ing:'Ingat tiga hal ini',cap:'Ambil screenshot supaya tidak lupa.',wa:'Kirim hasil ke Unaya',suite:n=>'Pelajaran berikutnya: '+n,ret:'Kembali ke daftar',
+ men:['Kebersihan sempurna','Cari yang kurang di kamar, 60 detik per ruangan'],urg:'Nomor penting',u:[['Darurat (semua)','112'],['Pemadam kebakaran','113'],['Ambulans','119'],['Polisi','110'],['Listrik PLN','123'],['WhatsApp','+62 851-9021-1324']],un:'112 tidak tersambung? Langsung telepon 113, 119 atau 110.',note:'Gambar 3D untuk latihan. Kalau ragu di vila, tanya Unaya dulu.'},
+fr:{b:'Indonesia',h:'L’école Unaya',int:'Trois minutes par leçon. Sur le téléphone, quand on veut.',nom:'Ton prénom',new:'Commencer',ok:'Fini',num:(a,b)=>a+' sur '+b,vrai:'C’est ça !',faux:'Pas tout à fait',en:'En anglais :',ecoute:'Écouter',lent:'Plus lentement',next:'Continuer',fin:'Voir le résultat',again:'La question ratée tout à l’heure, encore une fois.',ferme:'Fermer la leçon',
+ ft:n=>n?`Bravo, ${n} !`:'Bravo !',fp:(a,b)=>a==b?'Tout juste du premier coup.':`${a} sur ${b} du premier coup. Les erreurs ont été refaites.`,ing:'Trois choses à retenir',cap:'Fais une capture d’écran pour ne pas oublier.',wa:'Envoyer le résultat à Unaya',suite:n=>'Leçon suivante : '+n,ret:'Retour à la liste',
+ men:['Le ménage parfait','Trouver ce qui cloche, 60 secondes par pièce'],urg:'Numéros utiles',u:[['Urgence (tout)','112'],['Pompiers','113'],['Ambulance','119'],['Police','110'],['Électricité PLN','123'],['WhatsApp','+62 851-9021-1324']],un:'Le 112 ne répond pas ? Appeler directement le 113, le 119 ou le 110.',note:'Images 3D pour s’entraîner. En cas de doute dans la villa, demander d’abord à Unaya.'}};
+const $=i=>document.getElementById(i),lis=(k,d)=>{try{return JSON.parse(localStorage.getItem('sekolah-'+k))??d}catch(e){return d}},ecr=(k,v)=>{try{localStorage.setItem('sekolah-'+k,JSON.stringify(v))}catch(e){}};
+let l=new URLSearchParams(location.search).get('lang')==='fr'?'fr':'id',L=null,file=[],pos=0,res=[],score=lis('score',{}),der=null;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},im=(k,s='')=>`/assets/images/ecole/${k}${s}.webp`;
+function voir(v){for(const s of['acc','q','fin'])$(s).hidden=s!==v;scrollTo(0,0)}
+function accueil(){const t=T[l];document.documentElement.lang=l;document.title=t.h;$('lang').textContent=t.b;$('h').textContent=t.h;$('int').textContent=t.int;$('lnom').textContent=t.nom;$('nom').value=lis('nom','');$('note').textContent=t.note;
+ const u=$('liste');u.textContent='';
+ const carte=(img,n,d,e,ok,act)=>{const li=el('li'),b=el(typeof act==='string'?'a':'button','car btn'),i=el('img');i.src=im(img,'-400');i.alt='';i.width=400;i.height=300;const s=el('span');s.append(el('b','',n),el('small','',d),el('em',ok?'ok':'',e));b.append(i,s);if(typeof act==='string')b.href=act;else{b.type='button';b.onclick=act}li.append(b);u.append(li)};
+ for(const x of LECONS){const s=score[x.k];carte(x.i,x.n[l],x.d[l],s==null?t.new:`${t.ok} · ${s}/${x.q.length}`,s!=null,()=>commence(x))}
+ carte('sdb',t.men[0],t.men[1],t.new,false,'/jeu/menage/?lang='+l);
+ const g=$('urg');g.textContent='';g.append(el('h2','',t.urg));t.u.forEach(([n,v],i)=>{const a=el('a');a.href=i==5?'https://wa.me/6285190211324':'tel:'+v;a.append(el('span','',n),el('b','',v));g.append(a)});g.append(el('p','',t.un));voir('acc')}
+function commence(x){L=x;file=x.q.map((_,i)=>i);pos=0;res=[];question();history.pushState({q:1},'')}
+function question(){const t=T[l],n=L.q.length,i=file[pos],q=L.q[i],rep=pos>=n;stop();$('ferme').setAttribute('aria-label',t.ferme);
+ const p=$('pts');p.textContent='';L.q.forEach((_,k)=>p.append(el('i',res[k]===1?'v':res[k]===0&&k!==i?'r':k===i?'a':'')));
+ $('num').textContent=rep?'↻':t.num(pos+1,n);const g=$('img');g.src=im(q.i);$('sit').textContent=q.s[l];
+ const z=$('rep');z.textContent='';$('ret').hidden=true;if(rep)z.append(el('p','note',t.again));
+ const o=[0,1,2];for(let a=2;a;a--){const b=Math.random()*(a+1)|0;[o[a],o[b]]=[o[b],o[a]]}
+ for(const k of o){const b=el('button','ch',q.c[l][k]);b.type='button';b.dataset.k=k;b.onclick=()=>choisir(k,b);z.append(b)}
+ voir('q');$('sit').focus({preventScroll:true});const s=L.q[file[pos+1]];if(s)new Image().src=im(s.i)}
+function choisir(k,b){const t=T[l],i=file[pos],q=L.q[i],ok=k===0;for(const c of $('rep').querySelectorAll('.ch')){c.disabled=true;c.classList.add(c.dataset.k==='0'?'bon':c===b?'faux':'gris')}
+ if(res[i]==null)res[i]=ok?1:0;if(!ok)file.push(i);try{navigator.vibrate&&navigator.vibrate(ok?30:[40,60,40])}catch(e){}
+ const r=$('ret');r.textContent='';const h=el('h3',ok?'v':'r',ok?t.vrai:t.faux);h.tabIndex=-1;r.append(h,el('p','',q.w[l]));
+ if(q.e){const a=el('div','ang'),p=el('q','',q.e);p.lang='en';a.append(el('small','',t.en),p,el('small','',q.t[l]));
+  if('speechSynthesis'in window){let m=0;const s=el('button','',t.ecoute);s.type='button';s.onclick=()=>{dire(q.e,m?.6:.9);m^=1;s.textContent=m?t.lent:t.ecoute};a.append(s)}r.append(a)}
+ const s=el('button','main',pos+1<file.length?t.next:t.fin);s.type='button';s.onclick=()=>{pos++;pos<file.length?question():fini()};r.append(s);r.hidden=false;
+ h.focus({preventScroll:true});r.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})}
+const stop=()=>{try{speechSynthesis.cancel()}catch(e){}};
+function dire(x,v){stop();try{const u=new SpeechSynthesisUtterance(x),a=speechSynthesis.getVoices().filter(z=>/^en/i.test(z.lang));u.lang='en-US';u.voice=a.find(z=>/en[-_]US/i.test(z.lang))||a[0]||null;u.rate=v;speechSynthesis.speak(u)}catch(e){}}
+function fini(){stop();const t=T[l],n=L.q.length,a=res.filter(x=>x===1).length;score[L.k]=Math.max(a,score[L.k]??0);ecr('score',score);der=a;bilan();voir('fin');$('ft').focus({preventScroll:true});fete()}
+function bilan(){const t=T[l],n=L.q.length,nom=lis('nom','').trim();$('sco').textContent=der+'/'+n;$('ft').textContent=t.ft(nom);$('fp').textContent=t.fp(der,n);
+ const g=$('ing');g.textContent='';g.append(el('h3','',t.ing));const o=el('ol');L.r[l].forEach(x=>o.append(el('li','',x)));g.append(o);const c=el('p','',t.cap);c.style.cssText='margin-top:12px;font-size:16px;color:#6b5360';g.append(c);
+ $('wa').textContent=t.wa;$('wa').href='https://wa.me/6285190211324?text='+encodeURIComponent(`Sekolah Unaya${nom?' · '+nom:''}\n${L.n.id} (${L.n.fr}): ${der}/${n} ✅`);
+ const s=LECONS.find(x=>score[x.k]==null);$('suite').hidden=!s;if(s){$('suite').textContent=t.suite(s.n[l]);$('suite').onclick=()=>commence(s)}$('retour').textContent=t.ret}
+function fete(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=$('conf'),x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight,P=[...Array(110)].map(()=>({x:W/2,y:H*.22,a:Math.random()*6.28,v:3+Math.random()*8,r:3+Math.random()*5,c:['#d2a48c','#f7f2ee','#5fbf8b','#ff62bd','#ffd23f'][Math.random()*5|0],s:Math.random()*.3}));c.hidden=false;let n=0;P.forEach(p=>{p.vx=Math.cos(p.a)*p.v;p.vy=Math.sin(p.a)*p.v-4});
+ (function f(){x.clearRect(0,0,W,H);for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.18;p.vx*=.985;p.a+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore()}if(++n<170)requestAnimationFrame(f);else c.hidden=true})()}
+$('nom').oninput=e=>ecr('nom',e.target.value);$('lang').onclick=()=>{l=l==='id'?'fr':'id';accueil()};
+$('ferme').onclick=()=>{history.state&&history.state.q?history.back():(stop(),accueil())};$('retour').onclick=()=>{accueil();$('h').focus({preventScroll:true})};addEventListener('popstate',()=>{stop();accueil()});
+if(history.state&&history.state.q)history.replaceState(null,'');accueil();
+
+</script>
+</body>
+</html>
