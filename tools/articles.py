@@ -279,7 +279,8 @@ A['GuideOuLoger'] = dict(img='suma-g1.jpg', min=5, fr=dict(
  links=['Villas', 'ZoneUluwatu', 'ZoneTanahLot'],
  src=[('Nos villas à Bali', '/fr/villas/'), ('Services voyageurs : transfert, chauffeur, scooter', '/fr/services-voyageurs/')]),
  en=dict(
- title='Where to Rent a Villa in Bali: Uluwatu, Canggu, Seminyak or Tanah Lot?',
+ title='Best Areas to Rent a Villa in Bali: Where to Stay | Unaya',
+ crumb='Where to Rent a Villa in Bali',
  desc="Where to rent a villa in Bali? Uluwatu, Jimbaran, Canggu, Seminyak, Tanah Lot: the feel of each area, who it suits, and our tips for choosing your villa.",
  kick='Guests', h1='Where to rent a villa in Bali: Uluwatu, Canggu, Seminyak or Tanah Lot?',
  lead="Bali is bigger than you think, and traffic can turn 20 km into an hour’s drive. Choosing the right area matters as much as choosing the right villa. Here are the main areas to rent a villa, and who they suit.",

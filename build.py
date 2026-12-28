@@ -610,9 +610,9 @@ for _m in (_ZN.META, _AR.META, _YS.META):
     for _k, (_t, _d) in _m.items(): SEO_TITLES[_k] = _t; DESC[_k] = _d
 ORG_ID = SITE + '/#organisation'
 LODGING = {
- 'VillaSuma': dict(name='SUMA Bali', loc='Balangan, Uluwatu', img='suma-g1.jpg', rooms=5, guests=10),
- 'VillaYuga': dict(name='YUGA Bali', loc='Nyanyi, Tanah Lot', img='yuga-g1.jpg', rooms=4, guests=8),
- 'VillaRumahJambu': dict(name='Rumah Jambu', loc='Balangan, Uluwatu', img='rj-g1.jpg', rooms=2, guests=4),
+ 'VillaSuma': dict(name='SUMA Bali', loc='Balangan, Uluwatu', img='suma-g1.jpg', rooms=5, guests=10, checkin='15:00'),
+ 'VillaYuga': dict(name='YUGA Bali', loc='Nyanyi, Tanah Lot', img='yuga-g1.jpg', rooms=4, guests=8, checkin='14:00'),
+ 'VillaRumahJambu': dict(name='Rumah Jambu', loc='Balangan, Uluwatu', img='rj-g1.jpg', rooms=2, guests=4, checkin='15:00'),
 }
 PARENT = {'NuitsJeudi':'Villas','VillaCinqAns':'Proprietaires','VraiCout':'Investir','VillaYugaVente':'VillasAVendre','HeartOfBinginVente':'VillasAVendre','VillaSuma':'Villas','VillaYuga':'Villas','VillaRumahJambu':'Villas','TerrainMelasti':'Terrains','TerrainMelasti795':'Terrains','ArawaVillas':'VillasAVendre','ArawaVillaB':'ArawaVillas','ArawaVillaD':'ArawaVillas',
           'ProprietairesServices':'Proprietaires','ProprietairesTarifs':'Proprietaires','ConfierMaVilla':'Proprietaires','VerifierContrat':'Proprietaires','SiteWeb':'Proprietaires','GuideLeasehold':'Guides','GuideRendement':'Guides','GuideGestion':'Guides','GuideCout':'Guides','GuideOuLoger':'Guides'}
@@ -628,7 +628,7 @@ def jsonld(lang, page, title, body):
         v = LODGING[page]
         graph.append({'@type': 'LodgingBusiness', '@id': canon + '#villa', 'name': v['name'], 'url': canon, 'image': SITE + '/assets/images/' + v['img'],
                       'description': DESC.get((lang, page), ''), 'address': {'@type': 'PostalAddress', 'addressLocality': v['loc'], 'addressRegion': 'Bali', 'addressCountry': 'ID'},
-                      'numberOfRooms': v['rooms'], 'petsAllowed': page == 'VillaRumahJambu', 'checkinTime': '14:00', 'checkoutTime': '11:00',
+                      'numberOfRooms': v['rooms'], 'petsAllowed': page == 'VillaRumahJambu', 'checkinTime': v['checkin'], 'checkoutTime': '11:00',
                       'amenityFeature': [{'@type': 'LocationFeatureSpecification', 'name': n, 'value': True} for n in ('Private pool', 'Wi-Fi', 'Air conditioning', 'Kitchen', 'Free parking')],
                       'telephone': '+62 851 9021 1324', 'priceRange': 'IDR', 'parentOrganization': {'@id': ORG_ID}})
     if page in _AR.A:
@@ -643,7 +643,7 @@ def jsonld(lang, page, title, body):
         home = T[lang]['nav'] and ('Accueil' if lang == 'fr' else 'Home')
         items = [(home, SITE + url('Main', lang))]
         if page in PARENT: items.append((dict(T[lang]['nav']).get(PARENT[page]) or {'VillasAVendre': ('Villas à vendre', 'Villas for sale'), 'Terrains': ('Terrains', 'Land for sale'), 'Villas': ('Villas', 'Villas'), 'ArawaVillas': ('Arawa Villas', 'Arawa Villas')}.get(PARENT[page], (PARENT[page],) * 2)[lang == 'en'], SITE + url(PARENT[page], lang)))
-        items.append((re.split(r' — | \| | ?: ', title)[0], canon))
+        items.append((_AR.A.get(page, {}).get(lang, {}).get('crumb') or re.split(r' — | \| | ?: ', title)[0], canon))  # « crumb » : fil d'Ariane gardé quand le title SEO change (28/12/2026)
         graph.append({'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(items)]})
     return '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False).replace('</', '<\\/') + '</script>'
 
