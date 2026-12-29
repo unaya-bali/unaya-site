@@ -48,8 +48,8 @@ DESC = {
 ('en','Terrains'):"Land in Bali selected and checked by Unaya Build: land title, zoning, access. Leasehold or PT PMA, construction and renting out.",
 ('fr','VillasAVendre'):"Villas à vendre à Bali choisies par Unaya : villas avec piscine à Uluwatu, en bail (leasehold), à habiter ou à louer, gestion locative possible.",
 ('en','VillasAVendre'):"Villas for sale in Bali chosen by Unaya: pool villas in Uluwatu, leasehold, to live in or rent out, with rental management available.",
-('fr','HeartOfBinginVente'):"Heart of Bingin Villa, au cœur de Bingin (Uluwatu) : 3 chambres, 4 salles de bain, 250 m² bâtis sur 500 m² de terrain, piscine 11 × 5 m, puits foré privé, vendue meublée. 4,5 milliards IDR (≈ 245 000 USD), bail de 15 ans + 10 ans.",
-('en','HeartOfBinginVente'):"Heart of Bingin Villa, in the centre of Bingin (Uluwatu): 3 bedrooms, 4 bathrooms, 250 m² built on 500 m² of land, 11 × 5 m pool, private bore well, sold furnished. IDR 4.5 billion (≈ USD 245,000), leasehold 15 years + 10.",
+('fr','HeartOfBinginVente'):"Villa de 3 chambres à vendre au cœur de Bingin, Uluwatu : 250 m² sur 500 m² de terrain, piscine 11 × 5 m, meublée. 4,5 milliards IDR, bail 15 + 10 ans.",
+('en','HeartOfBinginVente'):"3-bedroom villa for sale in the heart of Bingin, Uluwatu: 250 m² on 500 m² of land, 11 × 5 m pool, furnished. IDR 4.5 billion, leasehold 15 + 10 years.",
 ('fr','ArawaVillas'):"Arawa Villas à Balangan, Uluwatu : 2 villas de 2 chambres avec piscine privée, livrées meublées fin décembre 2026, dès 3,1 milliards IDR (≈ 170 000 USD) en bail.",
 ('en','ArawaVillas'):"Arawa Villas in Balangan, Uluwatu: two 2-bedroom villas with private pool, handed over furnished end of December 2026, from IDR 3.1 billion (≈ USD 170,000) leasehold.",
 ('fr','ArawaVillaB'):"Arawa Villas, villa B à Balangan : 2 chambres en suite, piscine privée, parcelle de 91,80 m², livrée meublée fin décembre 2026, dès 3,1 milliards IDR (≈ 170 000 USD).",
@@ -614,6 +614,8 @@ LODGING = {
  'VillaYuga': dict(name='YUGA Bali', loc='Nyanyi, Tanah Lot', img='yuga-g1.jpg', rooms=4, guests=8, checkin='14:00'),
  'VillaRumahJambu': dict(name='Rumah Jambu', loc='Balangan, Uluwatu', img='rj-g1.jpg', rooms=2, guests=4, checkin='15:00'),
 }
+# Fil d'Ariane gardé quand le title SEO change (29/12/2026)
+CRUMB = {'HeartOfBinginVente': {'fr': 'Heart of Bingin Villa', 'en': 'Heart of Bingin Villa'}}
 PARENT = {'NuitsJeudi':'Villas','VillaCinqAns':'Proprietaires','VraiCout':'Investir','VillaYugaVente':'VillasAVendre','HeartOfBinginVente':'VillasAVendre','VillaSuma':'Villas','VillaYuga':'Villas','VillaRumahJambu':'Villas','TerrainMelasti':'Terrains','TerrainMelasti795':'Terrains','ArawaVillas':'VillasAVendre','ArawaVillaB':'ArawaVillas','ArawaVillaD':'ArawaVillas',
           'ProprietairesServices':'Proprietaires','ProprietairesTarifs':'Proprietaires','ConfierMaVilla':'Proprietaires','VerifierContrat':'Proprietaires','SiteWeb':'Proprietaires','GuideLeasehold':'Guides','GuideRendement':'Guides','GuideGestion':'Guides','GuideCout':'Guides','GuideOuLoger':'Guides'}
 
@@ -643,7 +645,7 @@ def jsonld(lang, page, title, body):
         home = T[lang]['nav'] and ('Accueil' if lang == 'fr' else 'Home')
         items = [(home, SITE + url('Main', lang))]
         if page in PARENT: items.append((dict(T[lang]['nav']).get(PARENT[page]) or {'VillasAVendre': ('Villas à vendre', 'Villas for sale'), 'Terrains': ('Terrains', 'Land for sale'), 'Villas': ('Villas', 'Villas'), 'ArawaVillas': ('Arawa Villas', 'Arawa Villas')}.get(PARENT[page], (PARENT[page],) * 2)[lang == 'en'], SITE + url(PARENT[page], lang)))
-        items.append((_AR.A.get(page, {}).get(lang, {}).get('crumb') or re.split(r' — | \| | ?: ', title)[0], canon))  # « crumb » : fil d'Ariane gardé quand le title SEO change (28/12/2026)
+        items.append((_AR.A.get(page, {}).get(lang, {}).get('crumb') or CRUMB.get(page, {}).get(lang) or re.split(r' — | \| | ?: ', title)[0], canon))  # « crumb » : fil d'Ariane gardé quand le title SEO change (28/12/2026)
         graph.append({'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(items)]})
     return '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False).replace('</', '<\\/') + '</script>'
 
