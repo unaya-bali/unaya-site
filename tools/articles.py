@@ -11,8 +11,9 @@ ISO = '2026-11-16'
 A = {}
 # ---------------------------------------------------------------- 1. Leasehold
 A['GuideLeasehold'] = dict(img='arawa-allee.jpg', min=7, fr=dict(
- title='Leasehold à Bali : comment ça marche et que vérifier avant de signer | Unaya',
- desc="Le leasehold à Bali expliqué simplement : durée, prolongation, taxes, rôle du notaire, ce qu’il faut faire écrire dans le bail et les pièges à éviter en 2026.",
+ title='Leasehold à Bali : comment ça marche, que vérifier | Unaya',
+ desc="Le leasehold à Bali expliqué simplement : durée, prolongation, taxes, rôle du notaire, ce qu’il faut écrire dans le bail et les pièges à éviter.",
+ card="Le leasehold à Bali expliqué simplement : durée, prolongation, taxes, rôle du notaire, ce qu’il faut faire écrire dans le bail et les pièges à éviter en 2026.",  # carte de /fr/guides/ inchangée (30/12/2026)
  kick='Acheter à Bali', h1='Leasehold à Bali : comment ça marche, et que vérifier avant de signer',
  lead="La plupart des étrangers qui « achètent » une villa à Bali signent en réalité un leasehold : un bail de longue durée sur le terrain. C’est légal, courant et solide, à condition de savoir ce qu’on signe. Voici l’essentiel, sans jargon.",
  body=[
@@ -45,7 +46,7 @@ A['GuideLeasehold'] = dict(img='arawa-allee.jpg', min=7, fr=dict(
  links=['VraiCout', 'Investir', 'VillasAVendre', 'GuideRendement', 'Terrains'],
  src=[('Guide Unaya : investir à Bali (sources officielles citées)', '/fr/investir-a-bali/#sources'), ('NusaBali — 18 codes d’activité fermés aux nouvelles PT PMA (22/07/2026)', 'https://www.nusabali.com/berita/226314/gubernur-koster-batasi-akses-oss-bagi-pma-lindungi-ruang-usaha-umkm-bali')]),
  en=dict(
- title='Leasehold in Bali: How It Works and What to Check Before Signing | Unaya',
+ title='Leasehold in Bali: How It Works & What to Check | Unaya',
  desc="Leasehold in Bali explained simply: length, extension, taxes, the notary’s role, what to put in the lease and the pitfalls to avoid in 2026.",
  kick='Buying in Bali', h1='Leasehold in Bali: how it works, and what to check before signing',
  lead="Most foreigners who “buy” a villa in Bali actually sign a leasehold: a long lease on the land. It is legal, common and solid, as long as you know what you are signing. Here are the essentials, without jargon.",
