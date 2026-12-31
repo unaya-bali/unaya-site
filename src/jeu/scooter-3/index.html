@@ -2,7 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8"><title>Le check-in, le jeu de scooter à Bali</title>
 <meta name="description" content="The guests land at sunset. Grab the scooter, pick up the keys, towels and flowers, and get there first.">
 <link rel="canonical" href="https://unayabali.com/jeu/scooter-3/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Unaya Bali"><meta property="og:title" content="The check-in, a Bali scooter game"><meta property="og:description" content="The guests land at sunset. Grab the scooter and get there first."><meta property="og:url" content="https://unayabali.com/jeu/scooter-3/"><meta property="og:image" content="https://unayabali.com/jeu/partage/scooter-3.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Unaya Bali"><meta property="og:title" content="The check-in, a Bali scooter game"><meta property="og:description" content="The guests land at sunset. Grab the scooter and get there first."><meta property="og:url" content="https://unayabali.com/jeu/scooter-3/"><meta property="og:image" content="https://unayabali.com/jeu/partage/scooter-3.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/logos/symbole.svg" type="image/svg+xml">
 <meta name="darkreader-lock"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -73,27 +73,28 @@ button:active,a.btn:active{transform:scale(.98)}
 #stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 78% at 50% 46%,#2b1b2700 58%,#1d0f1c88)}
 .et{font-size:44px;letter-spacing:.08em;line-height:1;color:var(--or)}.et i{font-style:normal;color:#ffffff33}
 .in h1{white-space:pre-line;font-size:clamp(44px,13vw,64px)}#msg small{padding:0 10px;text-wrap:balance}.how p{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:center}.how svg{width:26px;height:26px}
+.logo{top:14px;left:14px;font-size:25px;padding:9px 18px 9px 15px;border-radius:28px}.logo svg{height:32px}.logo.fin{position:static;justify-content:center;background:none;padding:0 0 14px}.score{padding-top:28px}
 </style></head><body>
 <div id="stage">
-  <canvas id="c3"></canvas><canvas id="c"></canvas><img class="affiche" id="aff" src="affiche.jpg" alt="">
+  <canvas id="c3"></canvas><canvas id="c"></canvas><img class="affiche" id="aff" src="affiche.jpg?v=2" alt="">
   <div class="top"><button id="ps" type="button" hidden>II</button><button id="snd" type="button"></button><button id="lang" type="button"></button></div>
   <div id="hud" hidden><div class="li" id="li"></div><div class="tm"><span id="ou"></span><span id="time"></span></div><i><b id="bar"></b></i></div>
   <div id="msg" aria-live="polite"></div><p id="aide" hidden></p>
   <button id="kl" type="button" hidden><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16v8h6l11 7V9L11 16Z" fill="currentColor"/><path d="M27 14q4 6 0 12M32 9q8 11 0 22"/></svg></button>
 
-  <main id="home" class="panel"><div class="in"><h1 data-t="titre"></h1><p data-t="sub"></p><div class="how" id="how"></div><button id="start" class="main" type="button" data-t="play"></button><button id="defi" class="ghost" type="button"></button><p id="best" class="fine" hidden></p></div></main>
+  <main id="home" class="panel"><div class="logo"><svg viewBox="17.5 11.5 65 75" aria-hidden="true"><g fill="none" stroke="#D2A48C" stroke-linecap="round"><path d="M20 14 V54 A30 30 0 0 0 80 54 V14" stroke-width="4.5"/><path d="M34 14 V53 A16 16 0 0 0 66 53 V14" stroke-width="1.62"/></g><circle cx="50" cy="30" r="4.5" fill="#D2A48C"/></svg><span>UNAYA</span></div><div class="in"><h1 data-t="titre"></h1><p data-t="sub"></p><div class="how" id="how"></div><button id="start" class="main" type="button" data-t="play"></button><button id="defi" class="ghost" type="button"></button><p id="best" class="fine" hidden></p></div></main>
 
-  <main id="stop" class="panel solid" hidden><div class="pic"><img id="sp" alt=""><h2 id="st"></h2></div>
+  <main id="stop" class="panel solid" hidden><div class="pic"><img id="sp" alt=""><div class="logo"><svg viewBox="17.5 11.5 65 75" aria-hidden="true"><g fill="none" stroke="#D2A48C" stroke-linecap="round"><path d="M20 14 V54 A30 30 0 0 0 80 54 V14" stroke-width="4.5"/><path d="M34 14 V53 A16 16 0 0 0 66 53 V14" stroke-width="1.62"/></g><circle cx="50" cy="30" r="4.5" fill="#D2A48C"/></svg><span>UNAYA</span></div><h2 id="st"></h2></div>
     <div class="in"><div id="et" class="et"></div><p id="sx"></p><div id="ss" class="stats"></div><button id="go" class="main" type="button"></button></div></main>
 
   <main id="pause" class="panel" hidden style="background:#2b1b27cc;justify-content:center"><div class="in" style="text-align:center"><h2 style="font-size:46px" data-t="paused"></h2><button id="res" class="main" type="button" data-t="resume"></button></div></main>
 
-  <main id="end" class="panel solid" hidden><div class="score"><b id="total"></b><span data-t="pts"></span><h2 id="rank"></h2><p id="rankp"></p></div>
+  <main id="end" class="panel solid" hidden><div class="score"><div class="logo fin"><svg viewBox="17.5 11.5 65 75" aria-hidden="true"><g fill="none" stroke="#2b1b27" stroke-linecap="round"><path d="M20 14 V54 A30 30 0 0 0 80 54 V14" stroke-width="4.5"/><path d="M34 14 V53 A16 16 0 0 0 66 53 V14" stroke-width="1.62"/></g><circle cx="50" cy="30" r="4.5" fill="#2b1b27"/></svg><span>UNAYA</span></div><b id="total"></b><span data-t="pts"></span><h2 id="rank"></h2><p id="rankp"></p></div>
     <div class="in"><button id="story" class="main" type="button" data-t="story"></button><p id="help" class="fine" data-t="help" hidden></p><img id="prev" alt="" hidden>
       <button id="friend" class="ghost" type="button"></button><textarea id="txt" readonly hidden></textarea><button id="again" class="ghost" type="button" data-t="again"></button><button id="acc" class="ghost" type="button" data-t="acc"></button>
       <p class="fine" data-t="safe"></p><p class="fine">Carte / Map: <a style="color:inherit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></p></div></main>
 </div>
-<script src="monde.js?v=2"></script>
+<script src="monde.js?v=3"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -240,7 +241,7 @@ document.addEventListener('contextmenu',e=>{if(scr==='play')e.preventDefault()})
 // ---------------- Image 1080 × 1920 pour la story ----------------
 let blob=null,job=0;const img=u=>new Promise((o,n)=>{const i=new Image;i.onload=()=>o(i);i.onerror=n;i.src=u});
 async function makeStory(){const n=++job;blob=null;$('story').disabled=true;
- try{await Promise.all(['600 120px "Cormorant Garamond"','500 40px Jost'].map(f=>document.fonts.load(f)));const a=await img('affiche.jpg'),c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');x.drawImage(a,0,0,1080,1920);let g=x.createLinearGradient(0,0,0,560);g.addColorStop(0,'#2b1b27e6');g.addColorStop(1,'#2b1b2700');x.fillStyle=g;x.fillRect(0,0,1080,560);g=x.createLinearGradient(0,1080,0,1920);g.addColorStop(0,'#2b1b2700');g.addColorStop(.45,'#2b1b27e6');g.addColorStop(1,'#2b1b27');x.fillStyle=g;x.fillRect(0,1080,1080,840);
+ try{await Promise.all(['600 120px "Cormorant Garamond"','500 40px Jost'].map(f=>document.fonts.load(f)));const a=await img('affiche.jpg?v=2'),c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');x.drawImage(a,0,0,1080,1920);let g=x.createLinearGradient(0,0,0,560);g.addColorStop(0,'#2b1b27e6');g.addColorStop(1,'#2b1b2700');x.fillStyle=g;x.fillRect(0,0,1080,560);g=x.createLinearGradient(0,1080,0,1920);g.addColorStop(0,'#2b1b2700');g.addColorStop(.45,'#2b1b27e6');g.addColorStop(1,'#2b1b27');x.fillStyle=g;x.fillRect(0,1080,1080,840);
   x.textAlign='center';x.fillStyle='#fff8ee';x.font='600 104px "Cormorant Garamond"';T[l].titre.split('\n').forEach((t,i)=>x.fillText(t,540,250+i*104));x.font='500 42px Jost';x.fillText(jour?T[l].defi:T[l].mine,540,1400);x.fillStyle='#ffd48a';x.font='600 210px "Cormorant Garamond"';x.fillText(num(total()),540,1580);x.fillStyle='#fff8ee';x.font='600 62px "Cormorant Garamond"';x.fillText($('rank').textContent,540,1668);
   x.font='500 40px Jost';x.fillStyle='#d2a48c';x.fillText('unayabali.com/jeu/scooter-3',540,1800);
   const b=await new Promise(o=>c.toBlob(o,'image/jpeg',.9));if(n===job)blob=b}catch(e){console.warn(e)}

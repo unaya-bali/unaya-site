@@ -1,8 +1,10 @@
-// Scooter Bali 3 « Le check-in » : le monde en 3D. Moteur repris de Scooter Bali 2. Règles : index.html. Pilote et son scooter : pilote.js (exporté de Blender, voir LISEZMOI.md).
+// « Le check-in », nouveau décor : le monde en 3D. Moteur repris de Scooter Bali 2. Règles : index.html. le pilote et son scooter : pilote.js (exporté de Blender, voir LISEZMOI.md).
 // Refaire le fichier en ligne : voir LISEZMOI.md dans ce dossier.
 import * as T from 'three';
-import { carte } from './vrai.js';
+import { carte, symbole } from './vrai.js';
+import DOS from './dos.json';
 import PILOTE from './pilote.js';
+import OBJ from './objets.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 const V = (x, y, z) => new T.Vector3(x, y, z), C = h => new T.Color(h), PI = Math.PI;
@@ -66,7 +68,7 @@ function pieces() {
     cone: (a, h, c, p, r, n = 14) => o.add(new T.ConeGeometry(a, h, n), c, p, r),
     tor: (R, r, c, p, ro, arc = PI * 2) => o.add(new T.TorusGeometry(R, r, 8, 22, arc), c, p, ro),
     cap(a, b, r, c, s = [1, 1, 1]) { const A = V(...a), B = V(...b), d = B.clone().sub(A), g = new T.CapsuleGeometry(r, d.length(), r < .03 ? 1 : 3, r < .03 ? 5 : r < .07 ? 8 : 12); g.scale(...s); g.applyQuaternion(new T.Quaternion().setFromUnitVectors(V(0, 1, 0), d.normalize())); return o.add(g, c, A.add(B).multiplyScalar(.5).toArray()); },
-    L: g => { L.push(g); return o; }, vide: () => !L.length, fin: () => mergeGeometries(L)
+    L: g => { L.push(g); return o; }, vide: () => !L.length, fin: () => mergeGeometries(L), deux: () => { const g = [], f = []; for (const q of L) { q.computeBoundingSphere(); (q.boundingSphere.radius < .42 ? f : g).push(q); } return [g.length ? mergeGeometries(g) : null, f.length ? mergeGeometries(f) : null]; }
   }; return o;
 }
 const LUM = { vdecl: 'attribute float lum;varying float vLum;\n', fdecl: 'varying float vLum;\n' };
@@ -126,7 +128,7 @@ function modeles() {
   o = pieces(); { const a = '#8b7664', b = '#d8c3ab', f = '#e6b99c'; o.cap([0, .3, 0], [0, .58, .02], .2, a); o.sph(.145, .22, .1, b, [0, .43, .14]); o.sph(.215, .205, .19, a, [0, .93, .04]); for (const s of [-1, 1]) { o.sph(.105, .095, .06, f, [s * .068, .965, .185]); o.sph(.07, .085, .03, f, [s * .215, .95, .04]); o.sph(.03, .037, .016, '#231a22', [s * .068, .965, .242]); o.sph(.01, .011, .006, '#fff', [s * .06, .98, .257]); o.cap([s * .19, .66, .04], [s * .32, .42, .16], .06, a); o.cap([s * .32, .42, .16], [s * .24, .22, .28], .05, a); o.sph(.055, .05, .06, f, [s * .24, .19, .31]); o.cap([s * .15, .22, .04], [s * .27, .3, .22], .08, a); o.sph(.065, .04, .12, f, [s * .22, .05, .26]); o.cap([s * .27, .28, .22], [s * .22, .08, .2], .05, a); } o.sph(.115, .085, .085, f, [0, .855, .2]); o.sph(.05, .018, .012, '#7c4a3c', [0, .845, .283]); o.cone(.07, .17, '#5f4d40', [0, 1.17, .02], [0, 0, 0], 7); o.add(new T.TorusGeometry(.33, .032, 7, 18, PI * 1.15), a, [.27, .42, -.12], [0, 0, -.6]); } G.monkey = [o.fin().scale(1.05, 1.05, 1.05), mat(.85)];
   o = pieces(); for (let k = 0; k < 4; k++) o.add(new T.ConeGeometry(.2, .52, 3), k % 2 ? '#8fbf4d' : '#a9d162', [.2 * Math.cos(k * PI / 2 + .785), .04, .2 * Math.sin(k * PI / 2 + .785)], [PI / 2, 0, -k * PI / 2 + .785], [1, 1, .16]); o.box(.56, .07, .56, '#7cae42', [0, .06, 0]); o.box(.48, .03, .48, '#cde58a', [0, .1, 0]); for (let k = 0; k < 17; k++) { const a = k * 2.399, r = .055 * Math.sqrt(k); o.add(new T.DodecahedronGeometry(.062), ['#fff8ee', '#ffc933', '#ee4a83', '#7a78dc', '#ff7a3d'][k % 5], [r * Math.cos(a), .15, r * Math.sin(a)], [k, k, 0], [1, .7, 1]); } o.cap([.12, .14, 0], [.24, .52, .03], .009, '#a5572f'); o.sph(.018, .018, .018, '#ff7a33', [.245, .54, .03], [0, 0, 0], 3); G.canang = [o.fin().scale(1.25, 1.25, 1.25), mat(.7)];
   o = pieces(); o.sph(.25, .27, .25, '#5fae3a', [0, .3, 0]); o.cyl(.165, .19, .05, '#fffaf0', [0, .53, 0], [0, 0, 0], .15, 20); o.cyl(.13, .13, .02, '#dff1f4', [0, .55, 0], [0, 0, 0], .3, 20); o.cyl(.014, .014, .36, '#ff5b8f', [.05, .7, 0], [0, 0, -.35], .2, 8); o.add(new T.ConeGeometry(.17, .09, 10), '#ffb02e', [-.1, .7, 0], [0, 0, .5], 1, .2); G.nut = [o.fin().scale(1.15, 1.15, 1.15), mat(.35)];
-  // Ce que Pilote ramasse : clé, serviettes, bouquet
+  // Ce que le pilote ramasse : clé, serviettes, bouquet
   o = pieces(); o.tor(.15, .042, '#e8b23e', [0, .78, 0]); o.cyl(.036, .036, .44, '#e8b23e', [0, .42, 0]); o.box(.13, .05, .045, '#e8b23e', [.08, .28, 0]); o.box(.1, .05, .045, '#e8b23e', [.07, .37, 0]); o.sph(.06, .06, .05, '#fff2c0', [0, .63, 0]); o.cap([-.12, .74, .03], [-.24, .52, .08], .012, '#c9503c'); o.box(.17, .25, .035, '#c9503c', [-.28, .38, .09], [0, .2, -.25]); o.cyl(.03, .03, .04, '#fbf0dc', [-.27, .44, .11], [PI / 2, 0, 0]); G.cle = [o.fin().scale(1.35, 1.35, 1.35), mat(.25, .25)];
   o = pieces(); for (let k = 0; k < 3; k++) { const y = .17 + k * .155, c = ['#fdfaf3', '#e9b7a2', '#fdfaf3'][k]; o.box(.56 - k * .03, .055, .4, c, [0, y - .04, 0]); o.box(.56 - k * .03, .055, .4, c, [0, y + .03, 0]); for (const q of [-.04, .03]) o.cyl(.0285, .0285, .56 - k * .03, c, [0, y + q, .2], [0, 0, PI / 2]); o.box(.575 - k * .03, .118, .05, '#b8925a', [0, y - .005, -.06], [0, 0, 0]); } for (let k = 0; k < 5; k++) o.sph(.075, .022, .045, '#fffdf4', [.075 * Math.cos(k * 1.257), .6, .075 * Math.sin(k * 1.257)], [0, -k * 1.257, .25]); o.sph(.035, .025, .035, '#ffc933', [0, .61, 0]); G.serv = [o.fin().scale(1.25, 1.25, 1.25), mat(.85)];
   o = pieces(); o.add(new T.CylinderGeometry(.15, .05, .42, 14, 1), '#f1dfc2', [0, .26, 0]); o.tor(.085, .02, '#c9503c', [0, .27, 0], [PI / 2, 0, 0]); for (let k = 0; k < 13; k++) { const a = k * 2.4, q = .058 * Math.sqrt(k), y = .6 - q * .55; o.add(new T.IcosahedronGeometry(.078, 1), ['#ee4a83', '#ffc933', '#fff8ee', '#ff7a3d', '#d43a7e'][k % 5], [q * Math.cos(a), y, q * Math.sin(a)], [k, k, 0], [1, .8, 1]); if (k % 2) o.sph(.05, .11, .02, '#4b9247', [q * 1.25 * Math.cos(a), y - .08, q * 1.25 * Math.sin(a)], [0, a, .5]); } G.fleur = [o.fin().scale(1.45, 1.45, 1.45), mat(.7)];
@@ -135,6 +137,22 @@ function modeles() {
   // Nid-de-poule : anneau de terre et eau qui reflète le ciel
   { const g = new T.CircleGeometry(1, 30, 0); const p = g.attributes.position; for (let i = 1; i < p.count; i++) { const a = Math.atan2(p.getY(i), p.getX(i)), r = .8 + .13 * Math.sin(a * 3 + 1) + .09 * Math.sin(a * 5); p.setXY(i, Math.cos(a) * r * .72, Math.sin(a) * r * .5); } g.rotateX(-PI / 2); g.translate(0, .02, 0); G.hole = [g, plie(new T.MeshStandardMaterial({ roughness: 1, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }), { key: 'trou', vdecl: 'varying vec3 vP;\n', fdecl: 'varying vec3 vP;\n', begin: 'vP=position;', color: `float r=length(vP.xz/vec2(.72,.5));diffuseColor.rgb=mix(vec3(.035,.026,.03),vec3(.3,.24,.2),smoothstep(.62,.78,r));`, sortie: `float eau=1.-smoothstep(.52,.6,r+.03*sin(vP.x*14.));vec3 rf=mix(uTop,uHor,.35+.3*sin(vP.x*9.+uT*2.));outgoingLight=mix(outgoingLight,rf*.8+uSunC*.5*smoothstep(.93,1.,sin(vP.x*7.+vP.z*12.+uT*3.)),eau);` })]; }
 }
+
+// ---------- Objets sculptés dans Blender (objets.py) ----------
+const GENS = { ibu: 0, bapak: [.165, 1.25], petani: 0, anak: [.125, .95], warga: 0, penjual: 0 }, TEINTES = { ibu: ['#fbf6ee', '#f0c64a', '#eaa7b8', '#9fcabb', '#fbf6ee'], moto: ['#c8402f', '#2f8f98', '#f1ece4', '#30363d', '#dfa23a'], x: ['#f4efe8', '#4a8a94', '#cf7352', '#6b80ad', '#dcaa4c', '#8b9c66', '#f4efe8'] };
+const FEU = { sanse: ['.3', '.02'], helico: ['.2', '.12'], feuil: ['.2', '.12'],  palm: ['1.5', '.075'], arbre: ['2.', '.05'], frangi: ['1.', '.06'], banane: ['.8', '.14'], bush: ['.2', '.13'], penjor: ['1.', '.09'] }, ECH = { cle: 1.35, serv: 1.25, fleur: 1.4, dog: 1.15, queue: 1.15, hen: 1.2, monkey: 1.3, nut: 1.1, canang: 1.25 };
+const NFB = T.ShaderChunk.normal_fragment_begin.replace('gl_FrontFacing ? 1.0 : - 1.0', '1.0');
+function matObj(k) {
+  const f = FEU[k], m = plie(new T.MeshStandardMaterial({ vertexColors: true, side: f || k in GENS || ['gerobak', 'moto', 'bike', 'nut', 'canang', 'monkey'].includes(k) || k === 'shrine' || k === 'hen' || k === 'fleur' || k === 'serv' || k === 'dog' ? T.DoubleSide : T.FrontSide, metalness: k === 'cle' ? .5 : 0 }), { key: 'obj' + (f || k in GENS ? k : k === 'cle' ? 'm' : k === 'moto' ? 't' : ''), vdecl: 'attribute vec4 mt;varying vec4 vM;\n', fdecl: CIELF + 'varying vec4 vM;\n', begin: 'vM=mt;' + (k in GENS || k === 'moto' ? `if(mt.w<.5)vColor.rgb=color.rgb;` + (GENS[k] ? `if((mt.w>.2&&mt.w<.5)||mt.w>.9){float an=.2*sin(uT*6.5);vec2 pv=vec2(${GENS[k].map(x => x.toFixed(3))}),q=transformed.xy-pv;float ks=smoothstep(0.,.12,length(q));transformed.xy=mix(transformed.xy,pv+mat2(cos(an),sin(an),-sin(an),cos(an))*q,ks);}` : '') + (k === 'moto' ? '' : 'transformed.x+=.014*sin(uT*1.6)*position.y;') : '') + (f ? VENT.replace('VH', f[0]).replace('VK', f[1]) : ''),
+    sortie: `{vec3 vv=normalize(vViewPosition);float nd=abs(dot(normal,vv));${f ? `vec3 sl=normalize((viewMatrix*vec4(uSun,0.)).xyz);float tr=pow(max(0.,dot(-vv,sl)*.5+.5),3.);outgoingLight+=diffuseColor.rgb*vec3(1.,1.05,.55)*uSunC*(.10+.5*tr)*(1.-.7*uNuit);` : `outgoingLight+=mix(uHor,uSunC,.5)*pow(1.-nd,3.)*.16*(1.-.6*uNuit);`}if(vM.y>.2){vec3 rf=reflect(-vv,normal);outgoingLight+=diffuseColor.rgb*mix(uHor,uTop,clamp(rf.y,0.,1.))*vM.y*.8;}outgoingLight+=diffuseColor.rgb*vM.z*(.5+3.*uNuit);}` });
+  const ob = m.onBeforeCompile; m.onBeforeCompile = q => { ob(q); q.fragmentShader = q.fragmentShader.replace('#include <normal_fragment_begin>', NFB).replace('#include <roughnessmap_fragment>', 'float roughnessFactor=max(.08,vM.x);').replace('#include <metalnessmap_fragment>', 'float metalnessFactor=vM.y*.6;'); }; return m;
+}
+function depuisBlender(o, e = 1) {
+  const b = Uint8Array.from(atob(o.d), c => c.charCodeAt(0)).buffer, n = o.n, p = new Uint16Array(b, 0, n * 4), P = new Float32Array(n * 3), c8 = new Uint8Array(b, n * 12, n * 4), c = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { const ao = c8[i * 4 + 3] / 255; for (let k = 0; k < 3; k++) { P[i * 3 + k] = (o.mn[k] + p[i * 4 + k] / 65535 * (o.mx[k] - o.mn[k])) * e; const v = c8[i * 4 + k] / 255; c[i * 3 + k] = (v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4) * ao; } }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('normal', new T.BufferAttribute(new Int8Array(b, n * 8, n * 4), 4, true)); g.setAttribute('color', new T.BufferAttribute(c, 3)); g.setAttribute('mt', new T.BufferAttribute(new Uint8Array(b, n * 16, n * 4), 4, true)); g.setIndex(new T.BufferAttribute(o.u32 ? new Uint32Array(b, n * 20, o.i) : new Uint16Array(b, n * 20, o.i), 1)); return g;
+}
+const objets = () => { for (const k in OBJ) G[k] = [depuisBlender(OBJ[k], ECH[k] || 1), matObj(k.replace('2', ''))]; };
 
 // ---------- Matières du monde ----------
 const BRUIT = `float h2(vec2 p){p=fract(p*vec2(.1031,.1130));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
@@ -149,7 +167,7 @@ function construit(canvas) {
   R = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   R.toneMapping = T.NeutralToneMapping; R.toneMappingExposure = 1.02; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap;
   S = new T.Scene(); S.fog = new T.Fog('#fca', 45, 185); cam = new T.PerspectiveCamera(62, .5, .1, 900);
-  modeles();
+  modeles(); objets();
   lumS = new T.DirectionalLight('#fff', 3); lumS.castShadow = true; lumS.shadow.mapSize.set(2048, 2048); Object.assign(lumS.shadow.camera, { left: -26, right: 26, top: 26, bottom: -22, near: 1, far: 120 }); lumS.shadow.bias = -.0012; lumS.shadow.normalBias = .04; S.add(lumS, lumS.target);
   lumH = new T.HemisphereLight('#fff', '#874', 1.5); lumF = new T.DirectionalLight('#fff', 1); S.add(lumH, lumF, lumF.target);
 
@@ -217,8 +235,8 @@ function construit(canvas) {
       }` })); mer.position.y = -2.7; mer.frustumCulled = false; S.add(mer); }
 
   // Objets répétés
-  const nb = { palm: 44, arbre: 44, bush: 34, palm2: 60, arbre2: 70, bush2: 40, hut: 10, shrine: 14, penjor: 14, flag: 14, dog: 14, queue: 14, hen: 14, monkey: 14, hole: 14, canang: 14, bike: 8, nut: 40, cle: 8, serv: 24, fleur: 24, dos: 8 };
-  for (const k in nb) { const m = new T.InstancedMesh(G[k][0], G[k][1], nb[k]); m.count = 0; m.frustumCulled = false; m.castShadow = k !== 'hole' && !k.endsWith('2'); m.receiveShadow = !['palm', 'arbre', 'bush', 'penjor', 'flag'].includes(k); m.instanceMatrix.setUsage(T.DynamicDrawUsage); inst[k] = m; S.add(m); }
+  const nb = { ibu2: 10, bapak2: 10, petani2: 12, anak2: 10, warga2: 12, penjual2: 5, moto2: 16, dog2: 14, hen2: 14, ibu: 10, bapak: 10, petani: 10, anak: 10, warga: 12, penjual: 5, gerobak: 5, moto: 16, sanse: 14, helico: 22, feuil: 18, frangi: 26, frangi2: 40, banane: 30, banane2: 40, palm: 44, arbre: 44, bush: 34, palm2: 60, arbre2: 70, bush2: 40, hut: 10, shrine: 14, penjor: 14, flag: 14, dog: 14, queue: 14, hen: 14, monkey: 14, hole: 14, canang: 14, bike: 8, nut: 40, cle: 8, serv: 24, fleur: 24, dos: 8 };
+  for (const k in nb) { const m = new T.InstancedMesh(G[k][0], G[k][1], nb[k]); m.count = 0; m.frustumCulled = false; m.castShadow = k !== 'hole' && !k.endsWith('2'); m.receiveShadow = !['palm', 'arbre', 'bush', 'penjor', 'flag', 'frangi', 'banane'].includes(k); m.instanceMatrix.setUsage(T.DynamicDrawUsage); inst[k] = m; if (k.replace('2', '') in GENS || k.startsWith('moto')) m.setColorAt(0, C('#fff')); S.add(m); }
 
   // Pilote
   moi = new T.Group();
@@ -230,6 +248,11 @@ function construit(canvas) {
     const co = new T.Mesh(lit(PILOTE.corps), M('b', '')); co.castShadow = true; moi.add(co);
     gdn = new T.Group(); { const g = lit(PILOTE.avant); g.translate(0, 0, .6); const a = new T.Mesh(g, M('a', '')); a.castShadow = true; gdn.add(a); gdn.position.set(0, 0, -.6); } moi.add(gdn);
     const ch = new T.Mesh(lit(PILOTE.cheveux), M('c', '{float h=clamp((position.z+.02)/.4,0.,1.);h*=h;float w=uT*(5.+9.*uVit)+position.x*9.;transformed.y+=h*(.035*sin(w)+.02*sin(w*1.7+position.x*20.)-.1*(1.-uVit)+.03);transformed.x+=h*.04*sin(w*.8+position.y*8.);transformed.z-=h*.12*(1.-uVit);}')); ch.material.side = T.DoubleSide; ch.frustumCulled = false; moi.add(ch);
+    // Logo Unaya : plaque émaillée sur la caisse et symbole dans le dos
+    { const c = document.createElement('canvas'); c.width = 512; c.height = 512; const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; const de = () => { const x = c.getContext('2d'); x.clearRect(0, 0, 512, 512); x.fillStyle = '#4a2b40'; x.beginPath(); x.roundRect(4, 4, 504, 264, 40); x.fill(); x.strokeStyle = '#d9ae92'; x.lineWidth = 9; x.stroke(); symbole(x, 108, 138, 176, '#e6bd94'); x.fillStyle = '#fbf3ea'; x.textAlign = 'left'; x.textBaseline = 'middle'; x.letterSpacing = '7px'; x.font = '600 106px "Cormorant Garamond",Georgia,serif'; x.fillText('UNAYA', 190, 144, 306); symbole(x, 128, 396, 200, '#f3cfae'); t.needsUpdate = true; }; de(); document.fonts && document.fonts.load('600 90px "Cormorant Garamond"').then(de).catch(() => 0);
+      const uv = (g, a, b, c2, d) => { const u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, (a + u.getX(i) * c2) / 512, 1 - (b + (1 - u.getY(i)) * d) / 512); return g; }, m = plie(new T.MeshStandardMaterial({ map: t, transparent: true, roughness: .45, polygonOffset: true, polygonOffsetFactor: -2 }), { key: 'logo', sortie: 'outgoingLight+=diffuseColor.rgb*(.1+.5*uNuit);' });
+      const a = new T.Mesh(uv(new T.PlaneGeometry(.385, .205), 0, 0, 512, 272), m); a.position.set(0, .935, 1.128); moi.add(a);
+      const g = uv(new T.PlaneGeometry(1, 1, 8, 8), 20, 288, 216, 216), p = g.attributes.position; for (let j = 0; j < 9; j++) for (let i = 0; i < 9; i++) { const k = ((8 - j) * 9 + i) * 3; p.setXYZ(j * 9 + i, DOS[k], DOS[k + 1], DOS[k + 2]); } g.computeVertexNormals(); moi.add(new T.Mesh(g, m)); }
     charge = new T.Group(); charge.position.set(0, .835, .93); moi.add(charge); }
   // Foulard : petit tissu simulé (points reliés, vent, gravité)
   if (0) { const nx = 4, ny = 9, g = new T.PlaneGeometry(1, 1, nx - 1, ny - 1); tissu = { nx, ny, p: [], o: [], m: new T.Mesh(g, plie(new T.MeshStandardMaterial({ color: '#f2a92e', side: T.DoubleSide, roughness: .8 }), { key: 'foulard', sortie: 'outgoingLight+=diffuseColor.rgb*uSunC*.15;' })) }; for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const v = V((i - 1.5) * .06, -j * .02, j * .085); tissu.p.push(v); tissu.o.push(v.clone()); } tissu.m.frustumCulled = false; tissu.m.castShadow = true; S.add(tissu.m); }
@@ -277,7 +300,7 @@ function qualite(n) { niveau = n; dpr = [2, 1.35, 1, 1][n]; for (const h of vr.h
 function dessine(canvas, g, L, w, h, dt, accueil) {
   if (w !== W || h !== H) taille(canvas, w, h);
   // Qualité automatique : si le téléphone peine, on baisse la finesse puis les ombres
-  if (horloge < 2.5) cadence = []; else if (!verrou && !essaiFixe && dt > 0 && dt < .2) { cadence.push(dt); if (cadence.length > 70) { const m = cadence.sort((a, b) => a - b)[35]; cadence = []; // image du milieu : un à-coup isolé ne compte pas
+  if (horloge < 2.5) cadence = []; else if (!verrou && !essaiFixe && dt > 0 && dt < .5) { cadence.push(dt); if (cadence.length > (dt > .045 ? 24 : 70)) { const m = cadence.sort((a, b) => a - b)[cadence.length >> 1]; cadence = []; // image du milieu : un à-coup isolé ne compte pas
       if (!niveau) m0 = m;
       if (niveau === 2 && m > m0 * .88) { qualite(0); verrou = true; } // baisser n'a rien changé (téléphone bridé à 30 images) : on remet la belle image
       else if (m > .024 && niveau < 3) qualite(niveau + 1); } }
@@ -296,16 +319,16 @@ function dessine(canvas, g, L, w, h, dt, accueil) {
   // Caméra (à l'arrivée, elle recule pour montrer toute la façade)
   const arv = ss(0, 1.5, g.done || 0);
   if (g.hits > prev.hits) secousse = 1; if (g.saut > (prev.saut || 0)) secousse = Math.max(secousse, .45); prev.saut = g.saut; secousse = Math.max(0, secousse - dt * 2.6); const vit = g.v / 34, sec = secousse * secousse;
-  cam.fov = (accueil ? 58 : 60) + vit * 4 + (w / h > .6 ? 3 : 0); cam.position.set(px * .62 + sec * .22 * Math.sin(horloge * 61), 3.75 + sec * .16 * Math.sin(horloge * 47) + .018 * Math.sin(horloge * 17) * vit, d + 6.9 + 6.5 * arv); cam.position.y += .2 * arv; cam.rotation.set(-.215 + .07 * arv + sec * .02 * Math.sin(horloge * 53), 0, -g.lean * .22); if (accueil) cam.setViewOffset(w, h, 0, h * .2, w, h); else cam.clearViewOffset(); cam.updateProjectionMatrix(); ciel.position.copy(cam.position);
+  cam.fov = (accueil ? 58 : 60) + vit * 4 + (w / h > .6 ? 3 : 0); cam.position.set(px * .62 + sec * .22 * Math.sin(horloge * 61), 3.2 + sec * .16 * Math.sin(horloge * 47) + .018 * Math.sin(horloge * 17) * vit, d + 5.75 + 7.4 * arv); cam.position.y += .75 * arv; cam.rotation.set(-.118 - .03 * arv + sec * .02 * Math.sin(horloge * 53), 0, -g.lean * .22); if (accueil) cam.setViewOffset(w, h, 0, h * .2, w, h); else cam.clearViewOffset(); cam.updateProjectionMatrix(); ciel.position.copy(cam.position);
   sol.position.z = Math.floor(d / 3) * 3; route.position.z = d; mer.position.z = Math.floor(d / 2) * 2; U.uPhare.value.set(px, d - 1);
   // Décor au bord de la route (mêmes emplacements à chaque partie)
   for (const k in inst) inst[k].count = 0;
-  for (const q of vr.deco) { const [x, z] = vr.versCadre(q.x, q.y); if (z > d + 9 || z < d - 150 || Math.abs(x - px) > 12 + (d + 14 - z) * .75) continue; pose(q.n + (z < d - 42 && inst[q.n + '2'] ? '2' : ''), x, q.h - .04, z, q.r + cd.t, q.s, 0, 0, true); }
+  for (const q of vr.deco) { const [x, z] = vr.versCadre(q.x, q.y); if (z > d + 9 || z < d - (q.n in GENS || q.n === 'moto' || q.n === 'gerobak' ? 95 : 150) || Math.abs(x - px) > 12 + (d + 14 - z) * .75) continue; const nq = q.n + (z < d - (q.n in GENS || q.n === 'moto' || q.n === 'gerobak' ? 24 : 42) && inst[q.n + '2'] ? '2' : ''); pose(nq, x, q.h - .04, z, q.v ? Math.max(-1.1, Math.min(1.1, tourne(Math.atan2(px - x, d + 1 - z) - q.r - cd.t))) + q.r + cd.t : q.r + cd.t, q.s, 0, 0, true); if (q.n in GENS || q.n === 'moto') { const m = inst[nq], te = TEINTES[q.n] || TEINTES.x; m.setColorAt(Math.max(0, m.count - 1), c0.set(te[(q.c || 0) % te.length])); m.instanceColor.needsUpdate = true; } }
   // Obstacles
   for (const o of g.ob) { if (o.gone) continue; const rel = (o.d - D) * (o.k === 'bike' ? 1.8 : 1); if (rel < -7 || rel > 170) continue; const ti = g.time * 7 + o.d; let x = (o.l - 1) * LW, y = .012, z = d - rel, ry = o.f ? .55 : -.55, s = 1, rx = 0, rz = 0;
     if (o.fuite) { o.fu = Math.min(1, (o.fu || 0) + dt * 1.7); x += o.fuite * o.fu * 4.2; y += Math.abs(Math.sin(horloge * 16)) * .16; ry = o.fuite * 1.45; }
     if (o.k === 'dos') { ry = 0; x = 0; } else if (o.k === 'cle' || o.k === 'serv' || o.k === 'fleur') { y = .34 + .1 * Math.sin(ti * .5); ry = g.time * 2.2 + o.d; if (rel < 80) lueur(x, .5, z, o.k === 'cle' ? '#ffd76a' : '#fff1d0', .34, 1.9); } else if (o.k === 'nut') { y = .2 + .09 * Math.sin(ti * .6); ry = g.time * 2.4 + o.d; } else if (o.k === 'hen' && !o.fuite) { x += Math.sin(ti * .35) * .3; ry = Math.cos(ti * .35) > 0 ? 1.1 : -1.1; y += Math.abs(Math.sin(ti)) * .09; rx = .16 * Math.sin(ti * 2); } else if (o.k === 'monkey') { y += Math.abs(Math.sin(ti * .4)) * .2; rz = .09 * Math.sin(ti * .4); ry *= .4; } else if (o.k === 'hole') { ry = o.f ? 0 : PI; s = 1; } else if (o.k === 'canang') { ry = .4; if (rel < 45 && Math.random() < dt * 9) point(V(x + .3, .72, z), V(.1 * Math.random(), .5, .15), '#e9e2ea', .32, .5, 1.5); } else if (o.k === 'bike') { ry = 0; rz = .04 * Math.sin(ti * .5); if (rel < 120) lueur(x, 1.18, z + .75, '#fff0c4', .5 + .5 * nuit + .4 * av, 1.5 + 1.8 * nuit + av); } else if (o.k === 'dog') { if (!o.fuite) ry *= .8; y += Math.abs(Math.sin(ti * .5)) * .03; const c = Math.cos(ry), n = Math.sin(ry); pose('queue', x - n * .55, .64, z - c * .55, ry + .7 * Math.sin(ti * 1.5)); }
-    pose(o.k, x, y, z, ry, s, rx, rz); }
+    pose(rel > 34 && inst[o.k + '2'] ? o.k + '2' : o.k, x, y, z, ry, s, rx, rz); }
   for (const k in inst) { inst[k].instanceMatrix.needsUpdate = true; }
   // Ce qui vient de se passer dans le jeu → effets
   const pied = V(px, .5, d - .4);
@@ -334,9 +357,11 @@ function dessine(canvas, g, L, w, h, dt, accueil) {
   part = part.filter(e => { e.t -= dt; if (e.t <= 0) return false; e.v.y -= e.g * dt; e.p.addScaledVector(e.v, dt); const u = e.t / e.t0; met(e.p, e.c, e.a * Math.min(1, u * 2.5) * Math.min(1, (1 - u) * 8 + .15), e.s * (1.6 - .6 * u)); return true; });
   for (const l of lueurs) met(l.p, l.c, l.a, l.s); lueurs.length = 0; if (nuit > .05 && moi.visible) met(V(px, .72, d + .98), C('#ff4a2a'), .4 * nuit, 1.1);
   pts.geometry.setDrawRange(0, n); gp.position.needsUpdate = gp.co.needsUpdate = gp.ta.needsUpdate = true;
+  if (window.__cam) window.__cam(cam, inst);
   R.render(S, cam);
 }
+const tourne = a => { while (a > PI) a -= 2 * PI; while (a < -PI) a += 2 * PI; return a; };
 const lueurs = [], lueur = (x, y, z, c, a, s) => { if (vr) { const q = vr.surRoute(x, -z); x = q[0]; z = q[1]; }  lueurs.push({ p: V(x, y, z), c: C(c), a: Math.min(1, a), s }); }; let essaiFixe = false;
 
-const MC_ = {}, MC = k => MC_[k] ??= new T.MeshStandardMaterial({ vertexColors: true, roughness: G[k][1].roughness });
+const MC_ = {}, MC = k => MC_[k] ??= new T.MeshStandardMaterial({ vertexColors: true, roughness: k === 'cle' ? .25 : .75, side: T.DoubleSide });
 window.Monde = { init(c) { try { construit(c); c.addEventListener('webglcontextlost', e => { e.preventDefault(); window.Monde.ok = false; }); window.Monde.ok = true; } catch (e) { console.warn('3D indisponible', e); window.Monde.ok = false; } return window.Monde.ok; }, dessine, police() {}, route: n => routes[n], prepare: n => routes[n] && routes[n].batir(), fixe(d) { essaiFixe = true; if (d) { dpr = d; W = 0; } }, info: () => ({ niveau, verrou, dpr, ombres: ombreOk, appels: R.info.render.calls, tri: R.info.render.triangles }) };
