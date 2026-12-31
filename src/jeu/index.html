@@ -72,7 +72,7 @@ let l=/^fr/i.test(navigator.language)?'fr':'en';
 function draw(){const L=T[l],b=l==='fr'?'/fr':'';document.documentElement.lang=l;document.title=L.t;
  for(const e of document.querySelectorAll('[data-t]'))e.textContent=L[e.dataset.t];
  $('lang').textContent=l==='fr'?'EN':'FR';$('lang').setAttribute('aria-label',l==='fr'?'Switch to English':'Passer en français');
- $('g').innerHTML=J.map((k,i)=>`<a href="/jeu/${k}/"><img src="/jeu/partage/c-${k}.jpg?v=2?v=5" alt="" width="480" height="636"><div><h2>${L.j[i][0]}</h2><p>${L.j[i][1]}</p></div></a>`).join('');
+ $('g').innerHTML=J.map((k,i)=>`<a href="/jeu/${k}/"><img src="/jeu/partage/c-${k}.jpg?v=6" alt="" width="480" height="636"><div><h2>${L.j[i][0]}</h2><p>${L.j[i][1]}</p></div></a>`).join('');
  $('home').href=b+'/';$('v').href=b+'/villas/';$('o').href=l==='fr'?'/fr/proprietaires/confier-ma-villa/':'/owners/list-your-villa/'}
 $('lang').onclick=()=>{l=l==='fr'?'en':'fr';draw()};draw();
 }
