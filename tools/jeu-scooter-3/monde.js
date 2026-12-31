@@ -282,7 +282,7 @@ function dessine(canvas, g, L, w, h, dt, accueil) {
       if (niveau === 2 && m > m0 * .88) { qualite(0); verrou = true; } // baisser n'a rien changé (téléphone bridé à 30 images) : on remet la belle image
       else if (m > .024 && niveau < 3) qualite(niveau + 1); } }
   horloge += dt; const t = clamp(g.clock / L.t), P = pal(t), D = g.dist, fin = clamp((L.len - 20 - D) / 170), d = -D;
-  if (prev.g !== g) { prev = { g, saut: 0, frole: 0, nuts: 0, hits: 0, off: 0, inv: 0 }; bio = BIO[1]; part = []; eclats = []; U.uB.value.set(bio.ter, bio.fal); U.uA.value.set(bio.sol[0]); U.uB2.value.set(bio.sol[1]); U.uH1.value.set(bio.herbe[0]); U.uH2.value.set(bio.herbe[1]); U.uHh.value = bio.h; U.uVr.value = 1; U.uFin.value = L.len; chutes = []; prev.tas = ''; }
+  if (prev.g !== g) { prev = { g, saut: 0, frole: 0, nuts: 0, hits: 0, off: 0, inv: 0 }; bio = BIO[1]; part = []; eclats = []; U.uB.value.set(bio.ter, bio.fal); U.uA.value.set(bio.sol[0]); U.uB2.value.set(bio.sol[1]); U.uH1.value.set(bio.herbe[0]); U.uH2.value.set(bio.herbe[1]); U.uHh.value = bio.h; U.uVr.value = 1; U.uFin.value = L.len; chutes = []; prev.tas = null; }
   va(L.u); const cd = vr.place(D, g.px * LW); U.uCap.value = cd.t;
   // Averse tropicale au milieu du dernier trajet
   const av = L.pluie && !accueil ? ss(.24, .32, D / L.len) * (1 - ss(.58, .7, D / L.len)) : 0; U.uPluie.value = av; pluie.visible = av > .02;
