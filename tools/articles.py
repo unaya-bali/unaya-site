@@ -111,7 +111,7 @@ A['GuideRendement'] = dict(img='suma-piscine.jpg', min=6, fr=dict(
  links=['ProprietairesTarifs', 'Investir', 'GuideGestion'],
  src=[('Guide Unaya : investir à Bali, rendement et revenu net', '/fr/investir-a-bali/#sources'), ('Simulateur de rendement Unaya', '/fr/investir-a-bali/#simulateur')]),
  en=dict(
- title='How Much Does a Villa in Bali Earn? An Honest Calculation | Unaya Bali',
+ title='Bali Villa Rental Yield: An Honest Calculation | Unaya',
  desc="What a villa in Bali really earns: gross income, commissions, 10% tax, management, running costs, net yield. A worked example and the pitfalls to avoid.",
  kick='Investing in Bali', h1='How much does a villa in Bali earn? An honest calculation',
  lead="You often read “15 to 20% yield a year”. The reality is more modest, but still attractive when the villa is well located and well run. Here is the full calculation, with a real price example, leaving nothing out.",
