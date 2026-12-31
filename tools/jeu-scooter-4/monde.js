@@ -300,7 +300,7 @@ function qualite(n) { niveau = n; dpr = [2, 1.35, 1, 1][n]; for (const h of vr.h
 function dessine(canvas, g, L, w, h, dt, accueil) {
   if (w !== W || h !== H) taille(canvas, w, h);
   // Qualité automatique : si le téléphone peine, on baisse la finesse puis les ombres
-  if (horloge < 2.5) cadence = []; else if (!verrou && !essaiFixe && dt > 0 && dt < .2) { cadence.push(dt); if (cadence.length > 70) { const m = cadence.sort((a, b) => a - b)[35]; cadence = []; // image du milieu : un à-coup isolé ne compte pas
+  if (horloge < 2.5) cadence = []; else if (!verrou && !essaiFixe && dt > 0 && dt < .5) { cadence.push(dt); if (cadence.length > (dt > .045 ? 24 : 70)) { const m = cadence.sort((a, b) => a - b)[cadence.length >> 1]; cadence = []; // image du milieu : un à-coup isolé ne compte pas
       if (!niveau) m0 = m;
       if (niveau === 2 && m > m0 * .88) { qualite(0); verrou = true; } // baisser n'a rien changé (téléphone bridé à 30 images) : on remet la belle image
       else if (m > .024 && niveau < 3) qualite(niveau + 1); } }
