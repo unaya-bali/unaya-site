@@ -665,6 +665,10 @@ def layout(lang, page, title, desc, body):
         out = out.replace(f'/assets/css/{css}"', f'/assets/css/{css}?v={hashlib.md5(open(f, "rb").read()).hexdigest()[:8]}"')
     return out
 
+# Pages qui s'ouvrent plus vite (01/01/2027) : le navigateur télécharge la page suivante quand la souris ou le doigt s'approche du lien.
+# « prefetch » seulement : la page n'est pas exécutée (aucun appel prix, compteur ou réservation). Ignoré par les navigateurs qui ne connaissent pas.
+SPECULATION = '<script type="speculationrules">' + json.dumps({'prefetch': [{'where': {'and': [{'href_matches': '/*'}] + [{'not': {'href_matches': x}} for x in ('/api/*', '/jeu/*', '/sekolah/*', '/payment/*', '/fr/paiement/*', '/assets/*', '/villa/*', '/*\\?(.+)')]}, 'eagerness': 'moderate'}]}) + '</script>'
+
 def _layout(lang, page, title, desc, body):
     other = 'en' if lang == 'fr' else 'fr'
     canon = SITE + url(page, lang)
@@ -695,6 +699,7 @@ def _layout(lang, page, title, desc, body):
 {footer(lang, page)}
 {bk_bar(lang, page)}{wa_float(lang, page)}
 <script src="/assets/js/site.js?v={ASSET_V}" defer></script>{TS_LAZY if TURNSTILE_SITEKEY and 'cf-turnstile' in body else ''}
+{SPECULATION}
 </body>
 </html>
 '''
