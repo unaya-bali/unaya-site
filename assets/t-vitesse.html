@@ -1,8 +1,0 @@
-<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>test</title>
-<p><a id="a" href="/assets/t-vitesse?b">lien test</a> <a href="/owners/">lien owners</a></p><pre id="r">…</pre>
-<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*\\?b"},"eagerness":"moderate"},{"urls":["/owners/"],"eagerness":"immediate"}]}</script>
-<script>
-const n=performance.getEntriesByType('navigation')[0],r=document.getElementById('r');
-r.textContent='page='+location.search+' deliveryType=['+n.deliveryType+'] reponse='+Math.round(n.responseStart)+'ms\n';
-(async()=>{for(const u of ['/villas/?x=1','/robots.txt?x=3']){const l=document.createElement('link');l.rel='prefetch';l.href=u;const e=await new Promise(k=>{l.onload=()=>k('ok');l.onerror=()=>k('erreur');document.head.append(l);setTimeout(()=>k('delai'),8000)});await new Promise(k=>setTimeout(k,300));const p=performance.getEntriesByName(new URL(u,location).href).pop();r.textContent+=u+' '+e+' statut='+(p&&p.responseStatus)+'\n'}r.textContent+='fini'})()
-</script>
