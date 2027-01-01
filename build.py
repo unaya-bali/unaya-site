@@ -617,7 +617,7 @@ LODGING = {
 # Fil d'Ariane gardé quand le title SEO change (29/12/2026)
 CRUMB = {'HeartOfBinginVente': {'fr': 'Heart of Bingin Villa', 'en': 'Heart of Bingin Villa'}}
 PARENT = {'NuitsJeudi':'Villas','VillaCinqAns':'Proprietaires','VraiCout':'Investir','VillaYugaVente':'VillasAVendre','HeartOfBinginVente':'VillasAVendre','VillaSuma':'Villas','VillaYuga':'Villas','VillaRumahJambu':'Villas','TerrainMelasti':'Terrains','TerrainMelasti795':'Terrains','ArawaVillas':'VillasAVendre','ArawaVillaB':'ArawaVillas','ArawaVillaD':'ArawaVillas',
-          'ProprietairesServices':'Proprietaires','ProprietairesTarifs':'Proprietaires','ConfierMaVilla':'Proprietaires','VerifierContrat':'Proprietaires','SiteWeb':'Proprietaires','GuideLeasehold':'Guides','GuideRendement':'Guides','GuideGestion':'Guides','GuideCout':'Guides','GuideOuLoger':'Guides'}
+          'ProprietairesServices':'Proprietaires','ProprietairesTarifs':'Proprietaires','ConfierMaVilla':'Proprietaires','VerifierContrat':'Proprietaires','SiteWeb':'Proprietaires','GuideLeasehold':'Guides','GuideRendement':'Guides','GuideGestion':'Guides','GuideCout':'Guides','GuideOuLoger':'Guides','GuideTerrain':'Guides'}
 
 def jsonld(lang, page, title, body):
     canon = SITE + url(page, lang)
@@ -637,7 +637,7 @@ def jsonld(lang, page, title, body):
         a = _AR.A[page]; t = a[lang]
         graph.append({'@type': 'Article', '@id': canon + '#article', 'headline': t['h1'], 'description': t['desc'], 'image': SITE + '/assets/images/' + a['img'],
                       'datePublished': a.get('pub', _AR.ISO) + 'T00:00:00+08:00', 'dateModified': a.get('iso', _AR.ISO) + 'T00:00:00+08:00', 'inLanguage': lang, 'mainEntityOfPage': canon, 'author': {'@id': ORG_ID}, 'publisher': {'@id': ORG_ID}})
-    if page in ('FAQ', 'Investir', 'Proprietaires', 'ConfierMaVilla', 'Terrains', 'GuideCout', 'VraiCout') or page.startswith('Zone'):
+    if page in ('FAQ', 'Investir', 'Proprietaires', 'ConfierMaVilla', 'Terrains', 'GuideCout', 'GuideTerrain', 'VraiCout') or page.startswith('Zone'):
         qa = re.findall(r'<details(?![^>]*f-more)[^>]*>\s*<summary[^>]*>(.*?)</summary>(.*?)</details>', body, re.S)
         clean = lambda x: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', html.unescape(x))).strip()
         if qa: graph.append({'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': clean(q), 'acceptedAnswer': {'@type': 'Answer', 'text': clean(a)}} for q, a in qa]})
