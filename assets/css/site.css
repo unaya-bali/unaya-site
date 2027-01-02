@@ -1484,3 +1484,10 @@ a.ow-zone{display:block;text-decoration:none}
 /* Propriétaires : renvoi vers le scanner de contrat (26/12/2026) */
 .ow-scan{max-width:1040px;margin:20px auto 0;background:#fff;border:1px solid var(--ligne);border-radius:22px;padding:28px 34px;display:flex;align-items:center;justify-content:space-between;gap:28px}.ow-scan h3{font:500 30px/1.1 'Cormorant Garamond',serif;margin:0 0 6px;color:var(--aubergine)}.ow-scan p{margin:0;max-width:620px}.ow-scan .u-btn{flex:none}@media(max-width:760px){.ow-scan{flex-direction:column;align-items:flex-start;padding:24px}.ow-scan .u-btn{width:100%;text-align:center}}
 .gd-rel img[src*="cout-ile"]{object-position:50% 10%}
+/* Tarif par chambre (19 %) — 02/01/2027 */
+.pr-card__pct .pr-card__room{width:100%;font-style:normal;font-size:13.5px;line-height:1.45;color:var(--prune);margin-top:4px}
+.pr-card--pop .pr-card__pct .pr-card__room{color:#E2D3CB}
+.hm-gar--5{grid-template-columns:repeat(6,1fr)!important}
+.hm-gar--5>*{grid-column:span 2}
+.hm-gar--5>:nth-child(4){grid-column:2/span 2}
+@media (max-width:900px){.hm-gar--5{grid-template-columns:1fr!important}.hm-gar--5>*,.hm-gar--5>:nth-child(4){grid-column:auto}}
